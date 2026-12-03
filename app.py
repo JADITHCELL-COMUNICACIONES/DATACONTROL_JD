@@ -724,149 +724,260 @@ def mostrar_seguimiento_publico(token):
     st.markdown('<div class="tracking-footer">Consulta protegida con número de orden y últimos 4 dígitos de la cédula.<br>No se muestran precios, abonos, IMEI, firma ni notas internas.</div></div>', unsafe_allow_html=True)
 
 
-# --- ESTILOS VISUALES Y MÓDULOS EN VERDE CON ACTIVO EN ROJO ---
+# --- TEMA VISUAL DATACONTROL JD: ADAPTACIÓN DE LA VERSIÓN DE ESCRITORIO ---
+# Este bloque contiene únicamente estilos CSS. No modifica la lógica, consultas,
+# formularios, sesiones, base de datos ni acciones de la aplicación.
 st.markdown("""
-    <style>
-    .stApp {
-        background-color: #0b1220;
-        color: #ffffff !important;
-        font-size: 16px !important;
-    }
-    .jd-card {
-        background-color: #111822;
-        border: 2px solid #1f293d;
-        border-radius: 8px;
-        padding: 12px;
-        margin-bottom: 10px;
-    }
-    .jd-card-inner {
-        background-color: #162032;
-        border-radius: 6px;
-        padding: 10px;
-        margin-top: 8px;
-        margin-bottom: 8px;
-    }
-    .lbl-amarillo {
-        color: #facc15;
-        font-weight: bold;
-        font-size: 13px;
-        margin-bottom: 8px;
-    }
-    .val-subtotal {
-        font-family: 'Consolas', monospace;
-        font-size: 18px;
-        color: #00ffcc;
-        font-weight: bold;
-        text-align: right;
-    }
-    .val-total {
-        font-family: 'Consolas', monospace;
-        font-size: 26px;
-        color: #00ffcc;
-        font-weight: bold;
-        text-align: right;
-    }
-    .status-bar {
-        position: fixed;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        background-color: #0f172a;
-        color: #10b981;
-        padding: 6px 20px;
-        font-weight: bold;
-        font-size: 12px;
-        border-top: 1px solid #1f293d;
-        z-index: 999;
-    }
-    div.stButton > button {
-        background-color: #1f293d !important;
-        color: #ffffff !important;
-        font-weight: bold !important;
-        border: 1px solid #38bdf8 !important;
-        border-radius: 4px !important;
-        height: 30px !important;
-        font-size: 11px !important;
-        padding: 0px 4px !important;
-    }
-    div.stButton > button[kind="primary"] {
-        background-color: #16a34a !important;
-        color: white !important;
-        font-size: 16px !important;
-        height: 45px !important;
-        border: none !important;
-    }
-    .stTabs [data-baseweb="tab-list"] button div p,
-    .stTabs [data-baseweb="tab-list"] button,
-    .stTabs [data-baseweb="tab-list"] button * {
-        color: #4ade80 !important;
-        -webkit-text-fill-color: #4ade80 !important;
-        font-weight: bold !important;
-        font-size: 15px !important;
-    }
-    .stTabs [data-baseweb="tab-list"] button[aria-selected="false"],
-    .stTabs [data-baseweb="tab-list"] button[aria-selected="false"] *,
-    .stTabs [data-baseweb="tab-list"] button[aria-selected="false"] div,
-    .stTabs [data-baseweb="tab-list"] button[aria-selected="false"] div p,
-    .stTabs [data-baseweb="tab-list"] button[role="tab"][aria-selected="false"] {
-        color: #4ade80 !important;
-        -webkit-text-fill-color: #4ade80 !important;
-    }
-    .stTabs [data-baseweb="tab-list"] button[aria-selected="true"] div p,
-    .stTabs [data-baseweb="tab-list"] button[aria-selected="true"],
-    .stTabs [data-baseweb="tab-list"] button[aria-selected="true"] * {
-        color: #ff4d4d !important;
-        -webkit-text-fill-color: #ff4d4d !important;
-        font-weight: bold !important;
-    }
-    .stTabs [data-baseweb="tab-highlight"] {
-        background-color: #ff4d4d !important;
-    }
-    /* Refuerzo para versiones de Streamlit que pintan las pestañas con role=tab. */
-    button[role="tab"][aria-selected="false"],
-    button[role="tab"][aria-selected="false"] p,
-    button[role="tab"][aria-selected="false"] span,
-    button[role="tab"][aria-selected="false"] div,
-    button[role="tab"][aria-selected="false"] * {
-        color: rgb(74, 222, 128) !important;
-        -webkit-text-fill-color: rgb(74, 222, 128) !important;
-        opacity: 1 !important;
-        text-shadow: none !important;
-    }
-    button[role="tab"][aria-selected="true"],
-    button[role="tab"][aria-selected="true"] p,
-    button[role="tab"][aria-selected="true"] span,
-    button[role="tab"][aria-selected="true"] div,
-    button[role="tab"][aria-selected="true"] * {
-        color: rgb(255, 77, 77) !important;
-        -webkit-text-fill-color: rgb(255, 77, 77) !important;
-        opacity: 1 !important;
-    }
-    /* Contraste uniforme para textos y campos del formulario en móviles y escritorio. */
-    div[data-testid="stTextArea"] label,
-    div[data-testid="stTextInput"] label,
-    div[data-testid="stNumberInput"] label,
-    div[data-testid="stSelectbox"] label {
-        color: #ffffff !important;
-        font-weight: 700 !important;
-        opacity: 1 !important;
-    }
-    div[data-testid="stTextArea"] textarea,
-    div[data-testid="stTextInput"] input,
-    div[data-testid="stNumberInput"] input,
-    div[data-testid="stSelectbox"] [role="combobox"] {
-        color: #ffffff !important;
-        -webkit-text-fill-color: #ffffff !important;
-        background-color: #1b2638 !important;
-        border: 1px solid #64748b !important;
-        opacity: 1 !important;
-    }
-    div[data-testid="stTextArea"] textarea::placeholder,
-    div[data-testid="stTextInput"] input::placeholder {
-        color: #cbd5e1 !important;
-        opacity: 1 !important;
-    }
-    </style>
+<style>
+:root {
+    --dc-bg: #081321;
+    --dc-panel: #101d30;
+    --dc-panel-2: #17283f;
+    --dc-panel-3: #0c192a;
+    --dc-line: #2a3c54;
+    --dc-text: #edf4fb;
+    --dc-muted: #9aadc2;
+    --dc-cyan: #4bd0dc;
+    --dc-cyan-strong: #27b9c8;
+    --dc-green: #1cab7a;
+    --dc-green-dark: #12865f;
+    --dc-blue: #347ff0;
+    --dc-yellow: #efbb5c;
+    --dc-red: #ed6573;
+    --dc-shadow: 0 16px 38px rgba(1, 8, 20, .28);
+}
+
+/* Fondo, tipografía y ancho general */
+.stApp {
+    background:
+        radial-gradient(900px 460px at 10% -12%, rgba(75,208,220,.13), transparent 68%),
+        var(--dc-bg) !important;
+    color: var(--dc-text) !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    line-height: 1.45;
+}
+.main .block-container {
+    max-width: 1480px;
+    padding-top: 1.25rem;
+    padding-bottom: 3.5rem;
+}
+
+/* Barra lateral y control de sesión */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0d1727 0%, #081321 100%) !important;
+    border-right: 1px solid rgba(75,208,220,.16);
+}
+section[data-testid="stSidebar"] > div {
+    background: transparent !important;
+}
+
+/* Tarjetas y paneles */
+.jd-card,
+div[data-testid="stExpander"],
+div[data-testid="stForm"] {
+    background: linear-gradient(145deg, rgba(17,31,50,.98), rgba(15,27,45,.98)) !important;
+    border: 1px solid var(--dc-line) !important;
+    border-radius: 14px !important;
+    box-shadow: var(--dc-shadow);
+}
+.jd-card {
+    padding: 16px !important;
+    margin: 10px 0 !important;
+}
+.jd-card-inner {
+    background: var(--dc-panel-2) !important;
+    border: 1px solid rgba(42,60,84,.75) !important;
+    border-radius: 10px !important;
+    padding: 12px !important;
+}
+
+/* Encabezados y etiquetas visuales */
+h1, h2, h3, h4, h5, h6,
+[data-testid="stMarkdownContainer"] strong {
+    color: var(--dc-text);
+}
+.lbl-amarillo {
+    color: var(--dc-yellow) !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    letter-spacing: .01em;
+}
+.val-subtotal,
+.val-total {
+    font-family: Consolas, "Courier New", monospace !important;
+    color: #72e0b7 !important;
+    font-weight: 800 !important;
+}
+.val-subtotal { font-size: 18px !important; }
+.val-total { font-size: 26px !important; }
+
+/* Pestañas: inactivas gris azulado, activa cian como en CustomTkinter */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px !important;
+    background: rgba(8,19,33,.90) !important;
+    border: 1px solid rgba(42,60,84,.78) !important;
+    border-radius: 14px !important;
+    padding: 8px !important;
+    box-shadow: 0 8px 26px rgba(0,0,0,.14);
+}
+.stTabs [data-baseweb="tab"] {
+    height: 42px !important;
+    padding: 0 14px !important;
+    border-radius: 10px !important;
+    color: var(--dc-muted) !important;
+    background: #17263b !important;
+    font-weight: 700 !important;
+    transition: all .16s ease;
+}
+.stTabs [data-baseweb="tab"] p,
+.stTabs [data-baseweb="tab"] span,
+.stTabs [data-baseweb="tab"] div,
+.stTabs [data-baseweb="tab"] * {
+    color: var(--dc-muted) !important;
+    -webkit-text-fill-color: var(--dc-muted) !important;
+    font-weight: 700 !important;
+}
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, var(--dc-cyan), var(--dc-cyan-strong)) !important;
+    color: #071521 !important;
+    box-shadow: 0 5px 16px rgba(39,185,200,.18);
+}
+.stTabs [data-baseweb="tab"][aria-selected="true"] p,
+.stTabs [data-baseweb="tab"][aria-selected="true"] span,
+.stTabs [data-baseweb="tab"][aria-selected="true"] div,
+.stTabs [data-baseweb="tab"][aria-selected="true"] * {
+    color: #071521 !important;
+    -webkit-text-fill-color: #071521 !important;
+}
+.stTabs [data-baseweb="tab-highlight"] {
+    background: transparent !important;
+}
+
+/* Botones: colores equivalentes a la versión de escritorio */
+div.stButton > button,
+.stDownloadButton > button,
+button[kind="secondary"],
+button[kind="primary"] {
+    border-radius: 10px !important;
+    min-height: 36px !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-weight: 700 !important;
+    transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+}
+div.stButton > button,
+.stDownloadButton > button,
+button[kind="secondary"] {
+    background: #22344a !important;
+    color: var(--dc-text) !important;
+    border: 1px solid #344a63 !important;
+    box-shadow: none !important;
+}
+div.stButton > button:hover,
+.stDownloadButton > button:hover,
+button[kind="secondary"]:hover,
+button[kind="primary"]:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+div.stButton > button[kind="primary"],
+button[kind="primary"] {
+    background: linear-gradient(135deg, var(--dc-green), var(--dc-green-dark)) !important;
+    color: #fff !important;
+    border: 0 !important;
+    box-shadow: 0 5px 15px rgba(18,134,95,.18) !important;
+    min-height: 42px !important;
+}
+
+/* Campos de entrada y selectores */
+div[data-testid="stTextInput"] label,
+div[data-testid="stTextArea"] label,
+div[data-testid="stNumberInput"] label,
+div[data-testid="stSelectbox"] label,
+div[data-testid="stFileUploader"] label,
+div[data-testid="stDateInput"] label {
+    color: #b7c7d8 !important;
+    font-weight: 700 !important;
+    opacity: 1 !important;
+}
+div[data-testid="stTextInput"] input,
+div[data-testid="stTextArea"] textarea,
+div[data-testid="stNumberInput"] input,
+div[data-testid="stSelectbox"] [role="combobox"],
+div[data-testid="stDateInput"] input {
+    background: var(--dc-panel-3) !important;
+    color: var(--dc-text) !important;
+    -webkit-text-fill-color: var(--dc-text) !important;
+    border: 1px solid #30445e !important;
+    border-radius: 10px !important;
+}
+div[data-testid="stTextInput"] input:focus,
+div[data-testid="stTextArea"] textarea:focus,
+div[data-testid="stNumberInput"] input:focus,
+div[data-testid="stSelectbox"] [role="combobox"]:focus {
+    border-color: var(--dc-cyan) !important;
+    box-shadow: 0 0 0 3px rgba(75,208,220,.12) !important;
+}
+div[data-testid="stTextInput"] input::placeholder,
+div[data-testid="stTextArea"] textarea::placeholder {
+    color: #9aadc2 !important;
+    opacity: 1 !important;
+}
+
+/* Tablas y datos */
+div[data-testid="stDataFrame"],
+div[data-testid="stTable"] {
+    border: 1px solid var(--dc-line) !important;
+    border-radius: 12px !important;
+    overflow: hidden;
+}
+[data-testid="stDataFrame"] th,
+[data-testid="stTable"] th {
+    background: var(--dc-panel-2) !important;
+    color: var(--dc-cyan) !important;
+}
+
+/* Alertas, avisos y separadores */
+div[data-testid="stAlert"] {
+    border-radius: 10px !important;
+    border-left-width: 3px !important;
+}
+hr {
+    border-color: rgba(42,60,84,.75) !important;
+}
+
+/* Barra inferior existente */
+.status-bar {
+    background: #0c192a !important;
+    color: #72e0b7 !important;
+    border-top: 1px solid var(--dc-line) !important;
+    box-shadow: 0 -8px 22px rgba(0,0,0,.14);
+}
+
+/* Diálogos de Streamlit */
+div[data-testid="stDialog"] > div {
+    background: linear-gradient(145deg, #14233a, #0f1c2e) !important;
+    border: 1px solid #344b66 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 24px 70px rgba(0,0,0,.42) !important;
+}
+
+/* Logo y elementos multimedia sin alterar su contenido */
+[data-testid="stImage"] img {
+    border-radius: 10px;
+}
+
+/* Adaptación para pantallas pequeñas */
+@media (max-width: 850px) {
+    .main .block-container { padding: 1rem .75rem 3.5rem; }
+    .stTabs [data-baseweb="tab"] { padding: 0 10px !important; font-size: 13px !important; }
+    .jd-card { padding: 13px !important; }
+}
+@media (max-width: 480px) {
+    .stTabs [data-baseweb="tab-list"] { overflow-x: auto !important; }
+    .stTabs [data-baseweb="tab"] { white-space: nowrap !important; min-width: max-content !important; }
+    .main .block-container { padding-left: .55rem; padding-right: .55rem; }
+}
+</style>
 """, unsafe_allow_html=True)
 
 def asegurar_tokens_seguimiento(df_ordenes):
