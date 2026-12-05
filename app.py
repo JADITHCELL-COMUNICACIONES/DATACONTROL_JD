@@ -62,11 +62,13 @@ _HTML_PATRON_CONTENIDO = """<!DOCTYPE html>
     function draw() {
       ctx.clearRect(0,0,canvas.width,canvas.height);
       if (sequence.length > 1) {
-        const coords = sequence.map(id => nodes.find(n => n.id === id));
-        ctx.beginPath(); ctx.moveTo(coords[0].x, coords[0].y);
-        coords.slice(1).forEach(n => ctx.lineTo(n.x,n.y));
-        ctx.strokeStyle='#0284c7'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
-        ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2.5; ctx.stroke();
+        const coords = sequence.map(id => nodes.find(n => n.id === id)).filter(Boolean);
+        if (coords.length > 1) {
+          ctx.beginPath(); ctx.moveTo(coords[0].x,coords[0].y);
+          coords.slice(1).forEach(n => ctx.lineTo(n.x,n.y));
+          ctx.strokeStyle='#0284c7'; ctx.lineWidth=5; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.stroke();
+          ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2.5; ctx.stroke();
+        }
       }
       nodes.forEach(n => {
         const active = sequence.includes(n.id);
@@ -76,23 +78,54 @@ _HTML_PATRON_CONTENIDO = """<!DOCTYPE html>
         ctx.fillStyle=active?'white':'#94a3b8'; ctx.font='bold 10px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n.id,n.x,n.y);
       });
     }
-    function findPoint(e) {
+    function pointerPosition(e) {
       const r=canvas.getBoundingClientRect();
-      const x=(e.clientX-r.left)*canvas.width/r.width, y=(e.clientY-r.top)*canvas.height/r.height;
-      return nodes.find(n => Math.abs(x-n.x)<25 && Math.abs(y-n.y)<25);
+      return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+    }
+    function findPoint(e) {
+      const p=pointerPosition(e);
+      // Distancia circular real: evita que una diagonal active el punto vecino.
+      const hitRadius=15;
+      let closest=null, closestDistance=Infinity;
+      nodes.forEach(n => {
+        const distance=Math.hypot(p.x-n.x,p.y-n.y);
+        if(distance<=hitRadius && distance<closestDistance) { closest=n; closestDistance=distance; }
+      });
+      return closest;
+    }
+    let activePointerId=null;
+    function stopDrawing() {
+      if(drawing) { drawing=false; setValue(); }
+      try { if(activePointerId!==null) canvas.releasePointerCapture(activePointerId); } catch(_) {}
+      activePointerId=null;
     }
     canvas.addEventListener('pointerdown', e => {
-      e.preventDefault(); drawing=true; sequence=[]; const n=findPoint(e); if(n) sequence.push(n.id); draw(); setValue();
+      e.preventDefault(); activePointerId=e.pointerId;
+      try { canvas.setPointerCapture(activePointerId); } catch(_) {}
+      drawing=true; sequence=[];
+      const n=findPoint(e); if(n) sequence.push(n.id);
+      draw(); setValue();
     });
     canvas.addEventListener('pointermove', e => {
-      if(!drawing) return; e.preventDefault(); const n=findPoint(e);
+      if(!drawing || (activePointerId!==null && e.pointerId!==activePointerId)) return;
+      e.preventDefault(); const n=findPoint(e);
       if(n && !sequence.includes(n.id)) { sequence.push(n.id); draw(); setValue(); }
     });
-    window.addEventListener('pointerup', () => { if(drawing){ drawing=false; setValue(); } });
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+    canvas.addEventListener('lostpointercapture', stopDrawing);
+    window.addEventListener('blur', stopDrawing);
+    let lastResetToken='';
     window.addEventListener('message', e => {
       if(e.data && e.data.type===RENDER) {
-        const incoming=String((e.data.args||{}).sequence||'').replace(/[^1-9]/g,'');
-        if(!drawing) sequence=incoming.split(''); draw();
+        const args=e.data.args||{};
+        const incoming=String(args.sequence||'').replace(/[^1-9]/g,'');
+        // El token permite limpiar aunque el iframe conserve el valor anterior.
+        if(Object.prototype.hasOwnProperty.call(args,'reset_token')) {
+          const token=String(args.reset_token ?? '');
+          if(token!==lastResetToken) { lastResetToken=token; sequence=[]; drawing=false; draw(); return; }
+        }
+        if(!drawing) { sequence=incoming.split(''); draw(); }
       }
     });
     send(READY, {apiVersion:1});
@@ -1232,6 +1265,7 @@ if 'recibo_generado' not in st.session_state: st.session_state.recibo_generado =
 if 'recibo_taller' not in st.session_state: st.session_state.recibo_taller = None
 if 'ficha_orden_id' not in st.session_state: st.session_state.ficha_orden_id = None
 if 'patron_secuencia' not in st.session_state: st.session_state.patron_secuencia = ""
+if 'patron_reset_token' not in st.session_state: st.session_state.patron_reset_token = 0
 if 'firma_secuencia' not in st.session_state: st.session_state.firma_secuencia = ""
 if 'form_counter' not in st.session_state: st.session_state.form_counter = 0
 if 'venta_form_counter' not in st.session_state: st.session_state.venta_form_counter = 0
@@ -2508,7 +2542,8 @@ if cfg['modo_taller'] == 1:
             )
             secuencia = pattern_drawer_component(
                 sequence=secuencia_inicial,
-                key=f"pattern_drawer_{st.session_state.form_counter}"
+                reset_token=st.session_state.get("patron_reset_token", 0),
+                key=f"pattern_drawer_{st.session_state.form_counter}_{st.session_state.get('patron_reset_token', 0)}"
             )
             if secuencia is None:
                 secuencia = secuencia_inicial
@@ -2691,6 +2726,7 @@ if cfg['modo_taller'] == 1:
         with patron_col_2:
             if st.button("🧹 Limpiar Patrón", key=f"btn_limpiar_pat_{fc}", use_container_width=True):
                 st.session_state.patron_secuencia = ""
+                st.session_state.patron_reset_token = int(st.session_state.get("patron_reset_token", 0)) + 1
                 st.rerun()
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -2862,6 +2898,7 @@ if cfg['modo_taller'] == 1:
                     st.success("¡Orden de servicio guardada con éxito!")
                     
                     st.session_state.patron_secuencia = ""
+                    st.session_state.patron_reset_token = int(st.session_state.get("patron_reset_token", 0)) + 1
                     st.session_state.firma_secuencia = ""
                     st.session_state.val_ced = ""
                     st.session_state.val_nom = ""
