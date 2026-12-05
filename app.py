@@ -1186,6 +1186,29 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5
     -webkit-text-fill-color:#ffffff !important;
     font-weight:900 !important;
 }
+/* Navegación principal: cápsulas compactas por módulo. */
+.st-key-barra_modulos_principales > div button {
+    width:auto !important;
+    min-width:0 !important;
+    max-width:190px !important;
+    border-radius:999px !important;
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+    border-width:2px !important;
+}
+.st-key-barra_modulos_principales > div:nth-child(1) button { background:#176a78 !important; border-color:#4bd0dc !important; }
+.st-key-barra_modulos_principales > div:nth-child(2) button { background:#24568c !important; border-color:#72a9ff !important; }
+.st-key-barra_modulos_principales > div:nth-child(3) button { background:#765518 !important; border-color:#efbb5c !important; }
+.st-key-barra_modulos_principales > div:nth-child(4) button { background:#79421b !important; border-color:#ffb27d !important; }
+.st-key-barra_modulos_principales > div:nth-child(5) button { background:#176b4f !important; border-color:#72e0b7 !important; }
+.st-key-barra_modulos_principales > div:nth-child(6) button { background:#124d3c !important; border-color:#1cab7a !important; }
+.st-key-barra_modulos_principales > div:nth-child(7) button { background:#3a4a61 !important; border-color:#94a3b8 !important; }
+.st-key-barra_modulos_principales > div button * {
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+}
 
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
@@ -1659,18 +1682,37 @@ with enc_col2:
     ):
         st.rerun(scope="app")
 
-tabs_labels = ["🛒 Módulo de Ventas", "📊 Historial de Ventas", "⭐ Puntos", "📦 Inventario"]
-if cfg['modo_taller'] == 1:
-    tabs_labels.append("➕ Crear Orden")
-    tabs_labels.append("🛠️ Servicios")
-tabs_labels.append("⚙️ Configuración Negocio")
+if "modulo_principal_activo" not in st.session_state:
+    st.session_state.modulo_principal_activo = "ventas"
 
-tabs = st.tabs(tabs_labels)
+modulos_principales = [
+    ("ventas", "🛒  VENTAS", "Módulo de ventas"),
+    ("historial", "📊  HISTORIAL", "Historial de ventas"),
+    ("puntos", "⭐  PUNTOS", "Programa de puntos"),
+    ("inventario", "📦  INVENTARIO", "Control de inventario"),
+]
+if cfg['modo_taller'] == 1:
+    modulos_principales.extend([
+        ("crear_orden", "➕  CREAR ORDEN", "Crear orden de servicio"),
+        ("servicios", "🛠️  SERVICIOS", "Banco de reparación"),
+    ])
+modulos_principales.append(("configuracion", "⚙️  CONFIGURACIÓN", "Configuración del negocio"))
+
+with st.container(key="barra_modulos_principales", horizontal=True, horizontal_alignment="left", gap="small"):
+    for modulo_id, modulo_label, modulo_help in modulos_principales:
+        if st.button(
+            modulo_label,
+            key=f"nav_modulo_{modulo_id}",
+            help=modulo_help,
+            type="secondary",
+        ):
+            st.session_state.modulo_principal_activo = modulo_id
+            st.rerun(scope="app")
 
 # =========================================================
 # 🛒 MÓDULO DE VENTAS
 # =========================================================
-with tabs[0]:
+if st.session_state.modulo_principal_activo == "ventas":
     if cfg['logo_path'] and os.path.exists(cfg['logo_path']):
         col_lg1, col_lg2, col_lg3 = st.columns([2, 1, 2])
         with col_lg2:
@@ -2052,7 +2094,7 @@ with tabs[0]:
 # =========================================================
 # 📊 PESTAÑA: HISTORIAL DE VENTAS
 # =========================================================
-with tabs[1]:
+if st.session_state.modulo_principal_activo == "historial":
     st.markdown('<div class="jd-card">', unsafe_allow_html=True)
     st.subheader("📊 Historial de Ventas")
     st.caption("Consulta las ventas registradas en Turso y controla los productos vendidos, clientes y totales.")
@@ -2237,7 +2279,7 @@ with tabs[1]:
 # =========================================================
 # ⭐ PESTAÑA: PUNTOS DE CLIENTES
 # =========================================================
-with tabs[2]:
+if st.session_state.modulo_principal_activo == "puntos":
     st.markdown('<div class="jd-card">', unsafe_allow_html=True)
     st.subheader("⭐ Puntos de Clientes")
     st.caption("2 puntos por cada $10.000 efectivamente pagados en ventas y abonos de reparaciones.")
@@ -2457,7 +2499,7 @@ with tabs[2]:
 # =========================================================
 # 📦 PESTAÑA: INVENTARIO
 # =========================================================
-with tabs[3]:
+if st.session_state.modulo_principal_activo == "inventario":
     st.markdown('<div class="jd-card">', unsafe_allow_html=True)
     st.markdown("##### 🔍 BUSCAR PRODUCTO")
     inv_busqueda = st.text_input("Nombre o código...", placeholder="Nombre o código...", label_visibility="collapsed", key="inv_busq_input")
@@ -2884,7 +2926,7 @@ with tabs[3]:
 # ➕ PESTAÑA: CREAR ORDEN DE SERVICIO (AUTORRELLENO BLINDADO CON STATE)
 # =========================================================
 if cfg['modo_taller'] == 1:
-    with tabs[4]:
+    if st.session_state.modulo_principal_activo == "crear_orden":
         if cfg['logo_path'] and os.path.exists(cfg['logo_path']):
             col_tlg1, col_tlg2, col_tlg3 = st.columns([2, 1, 2])
             with col_tlg2:
@@ -3493,7 +3535,7 @@ if cfg['modo_taller'] == 1:
 # 🛠️ PESTAÑA: SERVICIOS (GESTIÓN Y BANCO DE REPARACIÓN)
 # =========================================================
 if cfg['modo_taller'] == 1:
-    with tabs[5]:
+    if st.session_state.modulo_principal_activo == "servicios":
         if cfg['logo_path'] and os.path.exists(cfg['logo_path']):
             col_tlg1, col_tlg2, col_tlg3 = st.columns([2, 1, 2])
             with col_tlg2:
@@ -4368,7 +4410,7 @@ if cfg['modo_taller'] == 1:
 # =========================================================
 # ⚙️ PESTAÑA: CONFIGURACIÓN
 # =========================================================
-with tabs[-1]:
+if st.session_state.modulo_principal_activo == "configuracion":
     st.markdown('<div class="jd-card">', unsafe_allow_html=True)
     st.subheader("⚙️ Configuración del Negocio")
     
