@@ -1058,6 +1058,45 @@ div.stButton > button[kind="primary"] {
     font-weight:900 !important;
     letter-spacing:.01em !important;
 }
+.st-key-barra_filtros_servicios div[data-testid="column"] button {
+    width:auto !important;
+    min-width:138px !important;
+    margin:0 auto !important;
+    padding:0 13px !important;
+    border-radius:999px !important;
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+    border-width:2px !important;
+    box-shadow:0 0 10px rgba(255,255,255,.12) !important;
+}
+.st-key-barra_filtros_servicios div[data-testid="column"]:nth-child(1) button {
+    background:#8f3342 !important; border-color:#ed6573 !important;
+    box-shadow:0 0 13px rgba(237,101,115,.55) !important;
+}
+.st-key-barra_filtros_servicios div[data-testid="column"]:nth-child(2) button {
+    background:#176a78 !important; border-color:#4bd0dc !important;
+    box-shadow:0 0 13px rgba(75,208,220,.55) !important;
+}
+.st-key-barra_filtros_servicios div[data-testid="column"]:nth-child(3) button {
+    background:#167451 !important; border-color:#1cab7a !important;
+    box-shadow:0 0 13px rgba(28,171,122,.55) !important;
+}
+.st-key-barra_filtros_servicios div[data-testid="column"]:nth-child(4) button {
+    background:#563795 !important; border-color:#a78bfa !important;
+    box-shadow:0 0 13px rgba(167,139,250,.55) !important;
+}
+.st-key-barra_filtros_servicios div[data-testid="column"]:nth-child(5) button {
+    background:#3a4a61 !important; border-color:#94a3b8 !important;
+    box-shadow:0 0 13px rgba(148,163,184,.45) !important;
+}
+.st-key-barra_filtros_servicios div[data-testid="column"] button p,
+.st-key-barra_filtros_servicios div[data-testid="column"] button span,
+.st-key-barra_filtros_servicios div[data-testid="column"] button * {
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+}
 
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
@@ -3482,7 +3521,6 @@ if cfg['modo_taller'] == 1:
                 st.session_state.servicios_filtro_activo = "proceso"
 
             filtro_activo = st.session_state.servicios_filtro_activo
-            filtro_cols = st.columns(5, gap="small")
             filtros_superiores = [
                 ("proceso", "🔴  EN PROCESO", "Órdenes pendientes, en revisión o esperando repuesto"),
                 ("reparadas", "🔵  REPARADAS", "Órdenes reparadas"),
@@ -3490,19 +3528,23 @@ if cfg['modo_taller'] == 1:
                 ("garantias", "🟣  GARANTÍAS", "Órdenes en garantía"),
                 ("todas", "⚪  TODAS", "Mostrar todas las órdenes"),
             ]
-            for filtro_col, (filtro_id, filtro_label, filtro_help) in zip(filtro_cols, filtros_superiores):
-                with filtro_col:
-                    if st.button(
-                        filtro_label,
-                        key=f"filtro_servicios_{filtro_id}",
-                        help=filtro_help,
-                        use_container_width=True,
-                        type="primary" if filtro_activo == filtro_id else "secondary",
-                    ):
-                        st.session_state.servicios_filtro_activo = filtro_id
-                        # Solo se vuelve a ejecutar este fragmento; no se
-                        # recargan Ventas, Inventario ni Configuración.
-                        st.rerun(scope="fragment")
+            # La clave del contenedor permite colorear únicamente estos cinco
+            # botones, sin alterar los botones de Ventas o Inventario.
+            with st.container(key="barra_filtros_servicios"):
+                filtro_cols = st.columns(5, gap="small")
+                for filtro_col, (filtro_id, filtro_label, filtro_help) in zip(filtro_cols, filtros_superiores):
+                    with filtro_col:
+                        if st.button(
+                            filtro_label,
+                            key=f"filtro_servicios_{filtro_id}",
+                            help=filtro_help,
+                            use_container_width=True,
+                            type="secondary",
+                        ):
+                            st.session_state.servicios_filtro_activo = filtro_id
+                            # Solo se vuelve a ejecutar este fragmento; no se
+                            # recargan Ventas, Inventario ni Configuración.
+                            st.rerun(scope="fragment")
 
             def mostrar_tabla_con_seleccion(df_sub, sufijo):
                 if df_sub.empty:
