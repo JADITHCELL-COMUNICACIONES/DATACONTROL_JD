@@ -1097,6 +1097,37 @@ div.stButton > button[kind="primary"] {
     -webkit-text-fill-color:#ffffff !important;
     font-weight:900 !important;
 }
+/* Streamlit asigna la clase st-key-* a cada widget con clave; esta vía es
+   más directa que intentar localizar el botón dentro de las columnas. */
+.st-key-filtro_servicios_proceso button,
+.st-key-filtro_servicios_reparadas button,
+.st-key-filtro_servicios_entregadas button,
+.st-key-filtro_servicios_garantias button,
+.st-key-filtro_servicios_todas button {
+    width:auto !important;
+    min-width:0 !important;
+    max-width:180px !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    border-radius:999px !important;
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+}
+.st-key-filtro_servicios_proceso button { background:#8f3342 !important; border:2px solid #ed6573 !important; }
+.st-key-filtro_servicios_reparadas button { background:#176a78 !important; border:2px solid #4bd0dc !important; }
+.st-key-filtro_servicios_entregadas button { background:#167451 !important; border:2px solid #1cab7a !important; }
+.st-key-filtro_servicios_garantias button { background:#563795 !important; border:2px solid #a78bfa !important; }
+.st-key-filtro_servicios_todas button { background:#3a4a61 !important; border:2px solid #94a3b8 !important; }
+.st-key-filtro_servicios_proceso button *,
+.st-key-filtro_servicios_reparadas button *,
+.st-key-filtro_servicios_entregadas button *,
+.st-key-filtro_servicios_garantias button *,
+.st-key-filtro_servicios_todas button * {
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+}
 
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
@@ -3538,7 +3569,6 @@ if cfg['modo_taller'] == 1:
                             filtro_label,
                             key=f"filtro_servicios_{filtro_id}",
                             help=filtro_help,
-                            use_container_width=True,
                             type="secondary",
                         ):
                             st.session_state.servicios_filtro_activo = filtro_id
