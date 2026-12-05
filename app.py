@@ -3300,16 +3300,37 @@ if cfg['modo_taller'] == 1:
                 c_pen = c_tot - c_abo
 
                 st.markdown(f"""
-                    <div style="background-color: #111822; padding: 20px; border-radius: 10px; border: 2px solid #38bdf8; margin-top: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.6);">
-                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f293d; padding-bottom: 10px; margin-bottom: 15px;">
-                            <h3 style="color: #38bdf8; margin: 0;">🛠️ BANCO DE REPARACIÓN - ORDEN #{ord_data[0]:04d}</h3>
+                    <div style="background:linear-gradient(145deg,#14233a,#0f1c2e); padding:22px; border-radius:16px; border:2px solid #4bd0dc; margin-top:20px; box-shadow:0 12px 32px rgba(0,0,0,.35);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #2a3c54; padding-bottom:13px; margin-bottom:16px; flex-wrap:wrap;">
+                            <h3 style="color:#4bd0dc; margin:0; font-size:24px; line-height:1.2; font-weight:850; letter-spacing:.01em;">🛠️ BANCO DE REPARACIÓN</h3>
+                            <span style="display:inline-block; background:#347ff0; color:#fff; padding:7px 13px; border-radius:9px; font-size:20px; font-weight:850; letter-spacing:.04em; box-shadow:0 4px 12px rgba(52,127,240,.24);">ORDEN #{ord_data[0]:04d}</span>
                         </div>
-                        <p style="margin: 4px 0;"><b>Fecha:</b> {ord_data[13]} &nbsp;|&nbsp; <b>Cliente:</b> {ord_data[1]} (CC: {ord_data[2]})</p>
-                        <p style="margin: 4px 0;"><b>Teléfono:</b> {ord_data[3]} &nbsp;|&nbsp; <b>Dirección:</b> {ord_data[4]}</p>
-                        <p style="margin: 4px 0;"><b>Equipo:</b> {ord_data[5]} &nbsp;|&nbsp; <b>IMEI:</b> {ord_data[6]}</p>
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px;">
+                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #efbb5c; border-radius:10px; padding:10px 12px;">
+                                <div style="color:#efbb5c; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Fecha de ingreso</div>
+                                <div style="color:#ffffff; font-size:18px; font-weight:800; margin-top:3px;">{ord_data[13]}</div>
+                            </div>
+                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #4bd0dc; border-radius:10px; padding:10px 12px;">
+                                <div style="color:#4bd0dc; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Cliente</div>
+                                <div style="color:#ffffff; font-size:19px; font-weight:850; margin-top:3px;">{ord_data[1]}</div>
+                                <div style="color:#b7c7d8; font-size:13px; margin-top:2px;">CC: {ord_data[2] or 'No registrada'}</div>
+                            </div>
+                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #1cab7a; border-radius:10px; padding:10px 12px;">
+                                <div style="color:#72e0b7; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Teléfono</div>
+                                <div style="color:#ffffff; font-size:19px; font-weight:850; margin-top:3px;">{ord_data[3] or 'No registrado'}</div>
+                            </div>
+                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #8b5cf6; border-radius:10px; padding:10px 12px;">
+                                <div style="color:#c4b5fd; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Equipo / modelo</div>
+                                <div style="color:#ffffff; font-size:21px; font-weight:900; line-height:1.2; margin-top:3px;">{ord_data[5] or 'Sin equipo registrado'}</div>
+                            </div>
+                        </div>
+                        <div style="margin-top:12px; padding:12px 14px; background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #64748b; border-radius:10px; color:#dbeafe;">
+                            <div style="color:#93c5fd; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">IMEI / referencia</div>
+                            <div style="color:#ffffff; font-size:16px; font-weight:700; margin-top:3px;">{ord_data[6] or 'No registrado'}</div>
+                        </div>
                         <div style="margin-top: 14px; padding: 12px 14px; background-color: #3b1118; border: 2px solid #ef4444; border-radius: 8px; color: #fecaca;">
-                            <div style="color: #f87171; font-size: 16px; font-weight: 800; text-transform: uppercase; margin-bottom: 5px;">⚠️ FALLA REPORTADA</div>
-                            <div style="color: #ff4d4d; font-size: 24px; line-height: 1.35; font-weight: 900;">{ord_data[7] or 'Sin descripción registrada'}</div>
+                            <div style="color: #f87171; font-size: 17px; font-weight: 850; text-transform: uppercase; margin-bottom: 5px; letter-spacing:.04em;">⚠️ FALLA REPORTADA</div>
+                            <div style="color: #ff6b6b; font-size: 27px; line-height: 1.3; font-weight: 900;">{ord_data[7] or 'Sin descripción registrada'}</div>
                         </div>
                         <div style="margin-top: 12px; padding: 11px 14px; background-color: #172554; border: 1px solid #60a5fa; border-radius: 8px; color: #dbeafe;">
                             <div style="color: #93c5fd; font-size: 14px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px;">📝 NOTAS ADICIONALES / CHEQUEO FÍSICO</div>
