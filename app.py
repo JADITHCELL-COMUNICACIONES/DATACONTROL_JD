@@ -3500,7 +3500,9 @@ if cfg['modo_taller'] == 1:
                         type="primary" if filtro_activo == filtro_id else "secondary",
                     ):
                         st.session_state.servicios_filtro_activo = filtro_id
-                        st.rerun()
+                        # Solo se vuelve a ejecutar este fragmento; no se
+                        # recargan Ventas, Inventario ni Configuración.
+                        st.rerun(scope="fragment")
 
             def mostrar_tabla_con_seleccion(df_sub, sufijo):
                 if df_sub.empty:
