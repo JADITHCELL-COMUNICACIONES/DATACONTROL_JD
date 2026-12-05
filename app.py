@@ -1161,6 +1161,31 @@ div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5
     -webkit-text-fill-color:#ffffff !important;
     font-weight:900 !important;
 }
+/* Fila horizontal actual: los botones ya no están dentro de columnas. */
+.st-key-barra_filtros_servicios > div:nth-child(1) button,
+.st-key-barra_filtros_servicios > div:nth-child(2) button,
+.st-key-barra_filtros_servicios > div:nth-child(3) button,
+.st-key-barra_filtros_servicios > div:nth-child(4) button,
+.st-key-barra_filtros_servicios > div:nth-child(5) button {
+    width:auto !important;
+    min-width:0 !important;
+    max-width:170px !important;
+    border-radius:999px !important;
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+    border-width:2px !important;
+}
+.st-key-barra_filtros_servicios > div:nth-child(1) button { background:#8f3342 !important; border-color:#ed6573 !important; box-shadow:0 0 13px rgba(237,101,115,.55) !important; }
+.st-key-barra_filtros_servicios > div:nth-child(2) button { background:#176a78 !important; border-color:#4bd0dc !important; box-shadow:0 0 13px rgba(75,208,220,.55) !important; }
+.st-key-barra_filtros_servicios > div:nth-child(3) button { background:#167451 !important; border-color:#1cab7a !important; box-shadow:0 0 13px rgba(28,171,122,.55) !important; }
+.st-key-barra_filtros_servicios > div:nth-child(4) button { background:#563795 !important; border-color:#a78bfa !important; box-shadow:0 0 13px rgba(167,139,250,.55) !important; }
+.st-key-barra_filtros_servicios > div:nth-child(5) button { background:#3a4a61 !important; border-color:#94a3b8 !important; box-shadow:0 0 13px rgba(148,163,184,.45) !important; }
+.st-key-barra_filtros_servicios > div button * {
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+}
 
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
