@@ -52,6 +52,11 @@ _HTML_PATRON_CONTENIDO = """<!DOCTYPE html>
       {id:'4',x:40,y:100},{id:'5',x:110,y:100},{id:'6',x:180,y:100},
       {id:'7',x:40,y:160},{id:'8',x:110,y:160},{id:'9',x:180,y:160}
     ];
+    const nodeColors = {
+      '1':'#ef4444', '2':'#f97316', '3':'#facc15',
+      '4':'#22c55e', '5':'#14b8a6', '6':'#06b6d4',
+      '7':'#3b82f6', '8':'#8b5cf6', '9':'#ec4899'
+    };
     let sequence = [];
     let drawing = false;
 
@@ -72,10 +77,11 @@ _HTML_PATRON_CONTENIDO = """<!DOCTYPE html>
       }
       nodes.forEach(n => {
         const active = sequence.includes(n.id);
-        if (active) { ctx.beginPath(); ctx.arc(n.x,n.y,18,0,Math.PI*2); ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2; ctx.stroke(); }
+        const color = nodeColors[n.id] || '#38bdf8';
+        if (active) { ctx.beginPath(); ctx.arc(n.x,n.y,18,0,Math.PI*2); ctx.strokeStyle=color; ctx.lineWidth=3; ctx.stroke(); }
         ctx.beginPath(); ctx.arc(n.x,n.y,active?14:9,0,Math.PI*2);
-        ctx.fillStyle=active?'#22c55e':'#1e293b'; ctx.fill(); ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2; ctx.stroke();
-        ctx.fillStyle=active?'white':'#94a3b8'; ctx.font='bold 10px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n.id,n.x,n.y);
+        ctx.fillStyle=active?color:'#17283f'; ctx.fill(); ctx.strokeStyle=color; ctx.lineWidth=2; ctx.stroke();
+        ctx.fillStyle=active?'#ffffff':color; ctx.font='bold 10px Arial'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(n.id,n.x,n.y);
       });
     }
     function pointerPosition(e) {
