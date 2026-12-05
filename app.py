@@ -1128,6 +1128,39 @@ div.stButton > button[kind="primary"] {
     -webkit-text-fill-color:#ffffff !important;
     font-weight:900 !important;
 }
+/* Compatibilidad con Streamlit que no expone las clases st-key-* en el DOM. */
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) {
+    justify-content:flex-start !important;
+    gap:6px !important;
+}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) > div[data-testid="column"] {
+    flex:0 0 auto !important;
+    width:auto !important;
+    min-width:0 !important;
+    padding-left:0 !important;
+    padding-right:0 !important;
+}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) > div[data-testid="column"] button[data-testid^="stBaseButton"] {
+    width:auto !important;
+    min-width:0 !important;
+    max-width:154px !important;
+    margin:0 !important;
+    padding:0 10px !important;
+    border-radius:999px !important;
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+}
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) > div[data-testid="column"]:nth-child(1) button[data-testid^="stBaseButton"] { background:#8f3342 !important; border:2px solid #ed6573 !important; }
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) > div[data-testid="column"]:nth-child(2) button[data-testid^="stBaseButton"] { background:#176a78 !important; border:2px solid #4bd0dc !important; }
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) > div[data-testid="column"]:nth-child(3) button[data-testid^="stBaseButton"] { background:#167451 !important; border:2px solid #1cab7a !important; }
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) > div[data-testid="column"]:nth-child(4) button[data-testid^="stBaseButton"] { background:#563795 !important; border:2px solid #a78bfa !important; }
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) > div[data-testid="column"]:nth-child(5) button[data-testid^="stBaseButton"] { background:#3a4a61 !important; border:2px solid #94a3b8 !important; }
+div[data-testid="stHorizontalBlock"]:has(> div[data-testid="column"]:nth-child(5)) > div[data-testid="column"] button[data-testid^="stBaseButton"] * {
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+}
 
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
