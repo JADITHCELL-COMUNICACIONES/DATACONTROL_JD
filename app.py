@@ -1112,6 +1112,10 @@ elif st.session_state.autenticado:
             st.rerun()
 
 # --- INICIALIZACIÓN Y MIGRACIÓN SEGURA DE BD ---
+# Streamlit vuelve a ejecutar el archivo después de muchas interacciones.
+# Cachear solo esta operación evita repetir migraciones e índices en cada rerun;
+# no cachea datos ni modifica la lógica de ventas, órdenes o inventario.
+@st.cache_resource(show_spinner=False)
 def inicializar_bd():
     conn = obtener_conexion()
     cursor = conn.cursor()
@@ -1221,6 +1225,26 @@ def inicializar_bd():
             cursor.execute(col_sql)
             conn.commit()
         except:
+            pass
+
+    # Índices no destructivos: aceleran búsquedas y filtros sin cambiar ningún dato.
+    indices_sql = [
+        "CREATE INDEX IF NOT EXISTS idx_ordenes_estado_fecha ON ordenes_servicio(estado, fecha)",
+        "CREATE INDEX IF NOT EXISTS idx_ordenes_seguimiento_token ON ordenes_servicio(seguimiento_token)",
+        "CREATE INDEX IF NOT EXISTS idx_ordenes_cedula ON ordenes_servicio(cedula)",
+        "CREATE INDEX IF NOT EXISTS idx_ordenes_cliente ON ordenes_servicio(cliente)",
+        "CREATE INDEX IF NOT EXISTS idx_productos_codigo ON productos(codigo)",
+        "CREATE INDEX IF NOT EXISTS idx_productos_nombre ON productos(nombre)",
+        "CREATE INDEX IF NOT EXISTS idx_ventas_fecha ON ventas(fecha)",
+        "CREATE INDEX IF NOT EXISTS idx_ventas_orden_tipo ON ventas(orden_id, tipo_venta)",
+        "CREATE INDEX IF NOT EXISTS idx_evidencias_orden ON evidencias_orden(orden_id)",
+        "CREATE INDEX IF NOT EXISTS idx_movimientos_puntos_cedula ON movimientos_puntos(cedula)",
+    ]
+    for indice_sql in indices_sql:
+        try:
+            cursor.execute(indice_sql)
+        except Exception:
+            # Un índice que ya exista o una base antigua no debe impedir el arranque.
             pass
 
     conn.commit()
