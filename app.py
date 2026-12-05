@@ -893,6 +893,58 @@ h1, h2, h3, h4, h5, h6,
     background: transparent !important;
 }
 
+/* Pestañas del Banco de Reparación: cada categoría conserva su color de estado.
+   El selector identifica el grupo de cinco pestañas y evita modificar las
+   pestañas principales de Ventas, Inventario y Configuración. */
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(1) {
+    background: linear-gradient(135deg, #5b202b, #8f3342) !important;
+    color: #ffb0b8 !important;
+    border: 1px solid #ed6573 !important;
+}
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(2) {
+    background: linear-gradient(135deg, #123e52, #176a78) !important;
+    color: #9bf3f7 !important;
+    border: 1px solid #4bd0dc !important;
+}
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(3) {
+    background: linear-gradient(135deg, #124d3c, #167451) !important;
+    color: #8be8c5 !important;
+    border: 1px solid #1cab7a !important;
+}
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(4) {
+    background: linear-gradient(135deg, #352064, #563795) !important;
+    color: #d8c9ff !important;
+    border: 1px solid #a78bfa !important;
+}
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(5) {
+    background: linear-gradient(135deg, #263244, #3a4a61) !important;
+    color: #e2e8f0 !important;
+    border: 1px solid #94a3b8 !important;
+}
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(1) p,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(1) span,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(1) div,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(1) *,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(2) p,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(2) span,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(2) div,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(2) *,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(3) p,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(3) span,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(3) div,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(3) *,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(4) p,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(4) span,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(4) div,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(4) *,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(5) p,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(5) span,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(5) div,
+.stTabs:has([data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab"]:nth-child(5) * {
+    -webkit-text-fill-color: currentColor !important;
+    font-weight: 800 !important;
+}
+
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
 .stDownloadButton > button,
