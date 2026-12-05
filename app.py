@@ -1013,6 +1013,40 @@ h1, h2, h3, h4, h5, h6,
     text-shadow:0 0 8px rgba(148,163,184,.22);
 }
 
+/* Formato final tipo cápsula, igual a las etiquetas de estado de las órdenes. */
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(1),
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(2),
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(3),
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(4),
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5) {
+    min-height:44px !important;
+    padding:0 18px !important;
+    margin:0 3px !important;
+    border-radius:999px !important;
+    background:#101b2b !important;
+    color:#ffffff !important;
+    border:2px solid #64748b !important;
+    box-shadow:0 0 10px rgba(100,116,139,.25), inset 0 0 10px rgba(255,255,255,.025) !important;
+    font-size:14px !important;
+    font-weight:900 !important;
+    letter-spacing:.01em !important;
+}
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(1) { border-color:#ed6573 !important; box-shadow:0 0 12px rgba(237,101,115,.65), inset 0 0 10px rgba(237,101,115,.12) !important; }
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(2) { border-color:#347ff0 !important; box-shadow:0 0 12px rgba(52,127,240,.65), inset 0 0 10px rgba(52,127,240,.12) !important; }
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(3) { border-color:#1cab7a !important; box-shadow:0 0 12px rgba(28,171,122,.65), inset 0 0 10px rgba(28,171,122,.12) !important; }
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(4) { border-color:#a78bfa !important; box-shadow:0 0 12px rgba(167,139,250,.65), inset 0 0 10px rgba(167,139,250,.12) !important; }
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5) { border-color:#94a3b8 !important; box-shadow:0 0 12px rgba(148,163,184,.5), inset 0 0 10px rgba(148,163,184,.1) !important; }
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"]:is(:hover,:focus,:active),
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"][aria-selected="true"] {
+    background:#17263b !important;
+    color:#ffffff !important;
+}
+.stTabs:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(5)):not(:has([data-baseweb="tab-list"] > [data-baseweb="tab"]:nth-child(6))) [data-baseweb="tab-list"] > [data-baseweb="tab"] * {
+    color:#ffffff !important;
+    -webkit-text-fill-color:#ffffff !important;
+    font-weight:900 !important;
+}
+
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
 .stDownloadButton > button,
