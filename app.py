@@ -738,7 +738,8 @@ def mostrar_seguimiento_publico(token):
         if estado_texto == "SIN SOLUCIÓN":
             estados = ["PENDIENTE", "EN REVISIÓN", "SIN SOLUCIÓN"]
         indice = estados.index(estado_texto) if estado_texto in estados else 0
-        st.markdown(f'<div class="tracking-card"><div style="color:#08783c;font-size:12px;font-weight:800;letter-spacing:1px">ORDEN DE SERVICIO</div><h2 style="margin:8px 0">#{int(oid):04d}</h2><span class="tracking-pill">{escape(estado_texto)}</span><hr><p><b>Cliente:</b> {escape(str(cliente or ""))}</p><p><b>Equipo:</b> {escape(str(equipo or ""))}</p><p><b>Fecha de ingreso:</b> {escape(str(fecha or ""))}</p></div>', unsafe_allow_html=True)
+        estado_publico_html = etiqueta_estado_html(estado_texto)
+        st.markdown(f'<div class="tracking-card"><div style="color:#08783c;font-size:12px;font-weight:800;letter-spacing:1px">ORDEN DE SERVICIO</div><h2 style="margin:8px 0">#{int(oid):04d}</h2>{estado_publico_html}<hr><p><b>Cliente:</b> {escape(str(cliente or ""))}</p><p><b>Equipo:</b> {escape(str(equipo or ""))}</p><p><b>Fecha de ingreso:</b> {escape(str(fecha or ""))}</p></div>', unsafe_allow_html=True)
         st.markdown('<div class="tracking-card"><h3 style="margin-top:0">Estado de tu equipo</h3>', unsafe_allow_html=True)
         for pos, nombre_estado in enumerate(estados):
             icono = "🟢" if pos < indice else ("🟠" if pos == indice else "⚪")
@@ -1074,6 +1075,49 @@ def construir_enlace_reenvio_seguimiento(orden_id, cliente, telefono, equipo, ce
         "text-decoration:none;font-weight:800;font-size:10px;display:inline-block;white-space:nowrap;'>"
         "💬 Reenviar seguimiento</a>"
     )
+
+
+# Paleta visual fija para que cada estado se reconozca rápidamente.
+COLORES_ESTADOS = {
+    "PENDIENTE": ("#efbb5c", "#3d2d0f", "#ffd98a"),
+    "EN REVISIÓN": ("#347ff0", "#102b59", "#a9c9ff"),
+    "ESPERANDO REPUESTO": ("#f97316", "#4a2110", "#ffb27d"),
+    "EN PROCESO": ("#8b5cf6", "#2e1b5d", "#d8c4ff"),
+    "REPARADO": ("#4bd0dc", "#103a40", "#9bf3f7"),
+    "ENTREGADO": ("#1cab7a", "#103d31", "#8be8c5"),
+    "GARANTÍA": ("#a78bfa", "#30205e", "#d8c9ff"),
+    "SIN SOLUCIÓN": ("#ed6573", "#4b1821", "#ffb0b8"),
+}
+
+
+def etiqueta_estado_html(estado, prefijo=""):
+    """Devuelve una etiqueta coloreada sin modificar el valor real del estado."""
+    estado_limpio = str(estado or "PENDIENTE").strip().upper()
+    color, fondo, texto = COLORES_ESTADOS.get(
+        estado_limpio, ("#94a3b8", "#263244", "#e2e8f0")
+    )
+    return (
+        f'<span style="display:inline-block;background:{fondo};color:{texto};'
+        f'border:1px solid {color};border-left:4px solid {color};border-radius:999px;'
+        f'padding:5px 10px;font-weight:850;font-size:12px;letter-spacing:.01em;white-space:nowrap;">'
+        f'{escape(prefijo)}{escape(estado_limpio)}</span>'
+    )
+
+
+def formatear_estado_selector(estado):
+    """Muestra un indicador visual en el selectbox y conserva el valor original."""
+    simbolos = {
+        "PENDIENTE": "🟠",
+        "EN REVISIÓN": "🔵",
+        "ESPERANDO REPUESTO": "🟧",
+        "EN PROCESO": "🟣",
+        "REPARADO": "🟦",
+        "ENTREGADO": "🟢",
+        "GARANTÍA": "🟪",
+        "SIN SOLUCIÓN": "🔴",
+    }
+    estado_limpio = str(estado or "").strip().upper()
+    return f"{simbolos.get(estado_limpio, '⚪')} {estado_limpio}"
 
 # --- ENLACE PÚBLICO DE SEGUIMIENTO ---
 try:
@@ -3253,7 +3297,7 @@ if cfg['modo_taller'] == 1:
                     with res_col3:
                         st.markdown(str(resultado['Equipo'] or 'SIN EQUIPO'))
                     with res_col4:
-                        st.markdown(f"🟢 `{resultado['Estado']}`")
+                        st.markdown(etiqueta_estado_html(resultado['Estado']), unsafe_allow_html=True)
                     with res_col5:
                         if st.button("🛠️ Ficha", key=f"btn_busqueda_directa_{int(resultado['ID'])}"):
                             st.session_state.ficha_orden_id = int(resultado['ID'])
@@ -3280,7 +3324,7 @@ if cfg['modo_taller'] == 1:
                         with col_row1: st.markdown(f"**#{row['ID']:04d}**")
                         with col_row2: st.markdown(f"{row['Cliente']}")
                         with col_row3: st.markdown(f"{row['Equipo']}")
-                        with col_row4: st.markdown(f"🟢 `{row['Estado']}`")
+                        with col_row4: st.markdown(etiqueta_estado_html(row['Estado']), unsafe_allow_html=True)
                         with col_row5:
                             if st.button("🛠️ Ficha", key=f"btn_{sufijo}_{row['ID']}"):
                                 st.session_state.ficha_orden_id = row['ID']
@@ -3735,7 +3779,17 @@ if cfg['modo_taller'] == 1:
                     
                     estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "ESPERANDO REPUESTO"]
                     est_actual_idx = estados_pos.index(ord_data[10]) if ord_data[10] in estados_pos else 0
-                    nuevo_estado_edit = st.selectbox("Estado Actual", options=estados_pos, index=est_actual_idx, key=f"edit_est_{oid}")
+                    nuevo_estado_edit = st.selectbox(
+                        "Estado Actual",
+                        options=estados_pos,
+                        index=est_actual_idx,
+                        key=f"edit_est_{oid}",
+                        format_func=formatear_estado_selector,
+                    )
+                    st.markdown(
+                        etiqueta_estado_html(nuevo_estado_edit, "Estado seleccionado: "),
+                        unsafe_allow_html=True,
+                    )
                     
                     nuevo_abono_suma = st.number_input("Sumar Nuevo Abono ($)", min_value=0.0, step=5000.0, key=f"sum_abo_{oid}")
 
