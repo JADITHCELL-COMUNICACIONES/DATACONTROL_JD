@@ -960,6 +960,59 @@ h1, h2, h3, h4, h5, h6,
     -webkit-text-fill-color:currentColor !important;
 }
 
+/* Color del texto: Streamlit aplica reglas internas a p/span/div, por eso se
+   fuerzan aquí los colores de todos los elementos que contienen cada etiqueta. */
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(1),
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(1) p,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(1) span,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(1) div,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(1) * {
+    color:#ffb0b8 !important;
+    -webkit-text-fill-color:#ffb0b8 !important;
+    font-weight:900 !important;
+    text-shadow:0 0 8px rgba(237,101,115,.28);
+}
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(2),
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(2) p,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(2) span,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(2) div,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(2) * {
+    color:#9bf3f7 !important;
+    -webkit-text-fill-color:#9bf3f7 !important;
+    font-weight:900 !important;
+    text-shadow:0 0 8px rgba(75,208,220,.28);
+}
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(3),
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(3) p,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(3) span,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(3) div,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(3) * {
+    color:#8be8c5 !important;
+    -webkit-text-fill-color:#8be8c5 !important;
+    font-weight:900 !important;
+    text-shadow:0 0 8px rgba(28,171,122,.28);
+}
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(4),
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(4) p,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(4) span,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(4) div,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(4) * {
+    color:#d8c9ff !important;
+    -webkit-text-fill-color:#d8c9ff !important;
+    font-weight:900 !important;
+    text-shadow:0 0 8px rgba(167,139,250,.28);
+}
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(5),
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(5) p,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(5) span,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(5) div,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(5) * {
+    color:#e2e8f0 !important;
+    -webkit-text-fill-color:#e2e8f0 !important;
+    font-weight:900 !important;
+    text-shadow:0 0 8px rgba(148,163,184,.22);
+}
+
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
 .stDownloadButton > button,
