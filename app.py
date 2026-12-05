@@ -3594,20 +3594,23 @@ if cfg['modo_taller'] == 1:
             ]
             # La clave del contenedor permite colorear únicamente estos cinco
             # botones, sin alterar los botones de Ventas o Inventario.
-            with st.container(key="barra_filtros_servicios"):
-                filtro_cols = st.columns(5, gap="small")
-                for filtro_col, (filtro_id, filtro_label, filtro_help) in zip(filtro_cols, filtros_superiores):
-                    with filtro_col:
-                        if st.button(
-                            filtro_label,
-                            key=f"filtro_servicios_{filtro_id}",
-                            help=filtro_help,
-                            type="secondary",
-                        ):
-                            st.session_state.servicios_filtro_activo = filtro_id
-                            # Solo se vuelve a ejecutar este fragmento; no se
-                            # recargan Ventas, Inventario ni Configuración.
-                            st.rerun(scope="fragment")
+            with st.container(
+                key="barra_filtros_servicios",
+                horizontal=True,
+                horizontal_alignment="left",
+                gap="small",
+            ):
+                for filtro_id, filtro_label, filtro_help in filtros_superiores:
+                    if st.button(
+                        filtro_label,
+                        key=f"filtro_servicios_{filtro_id}",
+                        help=filtro_help,
+                        type="secondary",
+                    ):
+                        st.session_state.servicios_filtro_activo = filtro_id
+                        # Solo se vuelve a ejecutar este fragmento; no se
+                        # recargan Ventas, Inventario ni Configuración.
+                        st.rerun(scope="fragment")
 
             def mostrar_tabla_con_seleccion(df_sub, sufijo):
                 if df_sub.empty:
