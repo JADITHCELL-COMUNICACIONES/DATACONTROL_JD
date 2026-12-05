@@ -1047,6 +1047,18 @@ h1, h2, h3, h4, h5, h6,
     font-weight:900 !important;
 }
 
+/* Los filtros de Servicios usan botones para permitir cápsulas reales y no
+   depender de la estructura interna de st.tabs. */
+div.stButton > button[kind="secondary"],
+div.stButton > button[kind="primary"] {
+    border-radius:999px !important;
+    min-height:44px !important;
+    padding:0 14px !important;
+    font-size:13px !important;
+    font-weight:900 !important;
+    letter-spacing:.01em !important;
+}
+
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
 .stDownloadButton > button,
@@ -3466,7 +3478,29 @@ if cfg['modo_taller'] == 1:
                         )
                     st.markdown("<hr style='margin: 2px 0 6px 0; border-color: #1f293d;'>", unsafe_allow_html=True)
 
-            tab_proceso, tab_reparadas, tab_entregadas, tab_garantias, tab_todas = st.tabs(["🔴 En Proceso", "🔵 Reparadas", "🟢 Entregadas", "🟣 Garantías", "⚪ Todas"])
+            if "servicios_filtro_activo" not in st.session_state:
+                st.session_state.servicios_filtro_activo = "proceso"
+
+            filtro_activo = st.session_state.servicios_filtro_activo
+            filtro_cols = st.columns(5, gap="small")
+            filtros_superiores = [
+                ("proceso", "🔴  EN PROCESO", "Órdenes pendientes, en revisión o esperando repuesto"),
+                ("reparadas", "🔵  REPARADAS", "Órdenes reparadas"),
+                ("entregadas", "🟢  ENTREGADAS", "Órdenes entregadas"),
+                ("garantias", "🟣  GARANTÍAS", "Órdenes en garantía"),
+                ("todas", "⚪  TODAS", "Mostrar todas las órdenes"),
+            ]
+            for filtro_col, (filtro_id, filtro_label, filtro_help) in zip(filtro_cols, filtros_superiores):
+                with filtro_col:
+                    if st.button(
+                        filtro_label,
+                        key=f"filtro_servicios_{filtro_id}",
+                        help=filtro_help,
+                        use_container_width=True,
+                        type="primary" if filtro_activo == filtro_id else "secondary",
+                    ):
+                        st.session_state.servicios_filtro_activo = filtro_id
+                        st.rerun()
 
             def mostrar_tabla_con_seleccion(df_sub, sufijo):
                 if df_sub.empty:
@@ -3492,15 +3526,15 @@ if cfg['modo_taller'] == 1:
                             )
                         st.markdown("<hr style='margin: 2px 0 6px 0; border-color: #1f293d;'>", unsafe_allow_html=True)
 
-            with tab_proceso:
+            if filtro_activo == "proceso":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'].isin(["PENDIENTE", "EN REVISIÓN", "ESPERANDO REPUESTO", "SIN SOLUCIÓN"])], "proceso")
-            with tab_reparadas:
+            elif filtro_activo == "reparadas":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "REPARADO"], "reparadas")
-            with tab_entregadas:
+            elif filtro_activo == "entregadas":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "ENTREGADO"], "entregadas")
-            with tab_garantias:
+            elif filtro_activo == "garantias":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "GARANTÍA"], "garantias")
-            with tab_todas:
+            else:
                 mostrar_tabla_con_seleccion(df_ordenes_tabla, "todas")
 
         mostrar_ordenes_actualizadas()
