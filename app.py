@@ -945,6 +945,21 @@ h1, h2, h3, h4, h5, h6,
     font-weight: 800 !important;
 }
 
+/* Respaldo compatible con versiones de navegador que no aplican :has(). */
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(1) { background:#5b202b !important; border:1px solid #ed6573 !important; }
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(2) { background:#123e52 !important; border:1px solid #4bd0dc !important; }
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(3) { background:#124d3c !important; border:1px solid #1cab7a !important; }
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(4) { background:#352064 !important; border:1px solid #a78bfa !important; }
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(5) { background:#263244 !important; border:1px solid #94a3b8 !important; }
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(1) *,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(2) *,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(3) *,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(4) *,
+.stTabs [data-baseweb="tab-list"] > button[data-baseweb="tab"]:nth-of-type(5) * {
+    font-weight:800 !important;
+    -webkit-text-fill-color:currentColor !important;
+}
+
 /* Botones: colores equivalentes a la versión de escritorio */
 div.stButton > button,
 .stDownloadButton > button,
@@ -3364,7 +3379,7 @@ if cfg['modo_taller'] == 1:
                         )
                     st.markdown("<hr style='margin: 2px 0 6px 0; border-color: #1f293d;'>", unsafe_allow_html=True)
 
-            tab_proceso, tab_reparadas, tab_entregadas, tab_garantias, tab_todas = st.tabs(["⏳ En Proceso", "🔧 Reparadas", "✅ Entregadas", "🛡️ Garantías", "📋 Todas"])
+            tab_proceso, tab_reparadas, tab_entregadas, tab_garantias, tab_todas = st.tabs(["🔴 En Proceso", "🔵 Reparadas", "🟢 Entregadas", "🟣 Garantías", "⚪ Todas"])
 
             def mostrar_tabla_con_seleccion(df_sub, sufijo):
                 if df_sub.empty:
