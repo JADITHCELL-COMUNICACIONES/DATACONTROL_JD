@@ -3132,6 +3132,7 @@ if cfg['modo_taller'] == 1:
                 st.session_state[selector_marcas_key] = False
             color_actual, fondo_actual = colores_marcas.get(marca_seleccionada, ("#94a3b8", "#3a4a61"))
             fuente_actual = tipografias_marcas.get(marca_seleccionada, '"Segoe UI", Arial, sans-serif')
+            fuente_actual_html = fuente_actual.replace('"', '&quot;')
             with st.container(horizontal=True, horizontal_alignment="left", gap="small"):
                 if st.button(
                     "🏷️  SELECCIONAR MARCA",
@@ -3143,7 +3144,7 @@ if cfg['modo_taller'] == 1:
                     st.rerun(scope="app")
                 st.markdown(
                     f'<span style="display:inline-block;padding:7px 13px;border-radius:999px;background:{color_actual};'
-                    f'border:2px solid {fondo_actual};color:#fff;font-weight:900;font-family:{fuente_actual};'
+                    f'border:2px solid {fondo_actual};color:#fff;font-weight:900;font-family:{fuente_actual_html};'
                     f'box-shadow:0 0 10px {color_actual}99;">'
                     f'{simbolos_marcas.get(marca_seleccionada, "⚪")} Marca activa: {escape(marca_seleccionada)}</span>',
                     unsafe_allow_html=True,
