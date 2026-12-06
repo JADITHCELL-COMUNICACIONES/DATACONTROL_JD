@@ -1377,6 +1377,31 @@ div[class*="st-key-cargar_evidencias_"] button:hover {
     filter: brightness(1.12) !important;
     transform: translateY(-1px);
 }
+div[class*="st-key-devolver_material_"] button {
+    background: linear-gradient(135deg, #7f1d1d, #dc2626) !important;
+    color: #fee2e2 !important;
+    border: 2px solid #f87171 !important;
+    border-radius: 999px !important;
+    font-family: "Arial Black", Arial, sans-serif !important;
+    font-weight: 900 !important;
+    letter-spacing: .02em !important;
+    box-shadow: 0 4px 12px rgba(239,68,68,.28) !important;
+}
+div[class*="st-key-agregar_material_ficha_"] button {
+    background: linear-gradient(135deg, #065f46, #059669) !important;
+    color: #d1fae5 !important;
+    border: 2px solid #34d399 !important;
+    border-radius: 999px !important;
+    font-family: "Trebuchet MS", Arial, sans-serif !important;
+    font-weight: 900 !important;
+    letter-spacing: .02em !important;
+    box-shadow: 0 4px 12px rgba(16,185,129,.28) !important;
+}
+div[class*="st-key-devolver_material_"] button:hover,
+div[class*="st-key-agregar_material_ficha_"] button:hover {
+    filter: brightness(1.12) !important;
+    transform: translateY(-1px);
+}
 
 /* Adaptación para pantallas pequeñas */
 @media (max-width: 850px) {
@@ -4214,7 +4239,7 @@ if cfg['modo_taller'] == 1:
                     )
                 with agregar_col3:
                     st.markdown("<br>", unsafe_allow_html=True)
-                    if st.button("➕ Agregar material", key=f"agregar_material_ficha_{oid}", use_container_width=True):
+                    if st.button("➕ Agregar materiales", key=f"agregar_material_ficha_{oid}", use_container_width=True):
                         if producto_ficha_actual:
                             producto_id_f, codigo_f, nombre_f, precio_f, stock_f = producto_ficha_actual
                             if int(cantidad_ficha_adicional) > int(stock_f or 0):
