@@ -4340,6 +4340,11 @@ if cfg['modo_taller'] == 1:
                     puntos = {k: (int(x * escala), int(y * escala)) for k, (x, y) in puntos.items()}
                     radio = max(12, int(18 * escala))
                     grosor = max(2, int(5 * escala))
+                    colores_puntos = {
+                        "1": "#ef4444", "2": "#f97316", "3": "#facc15",
+                        "4": "#22c55e", "5": "#14b8a6", "6": "#06b6d4",
+                        "7": "#3b82f6", "8": "#8b5cf6", "9": "#ec4899",
+                    }
 
                     if len(secuencia) > 1:
                         dibujo.line(
@@ -4356,10 +4361,11 @@ if cfg['modo_taller'] == 1:
 
                     for numero, (x, y) in puntos.items():
                         activo = numero in secuencia
+                        color_punto = colores_puntos.get(numero, "#38bdf8")
                         dibujo.ellipse(
                             (x - radio, y - radio, x + radio, y + radio),
-                            fill="#38bdf8" if activo else "#162032",
-                            outline="#ffffff" if activo else "#475569",
+                            fill=color_punto if activo else "#162032",
+                            outline=color_punto if activo else "#475569",
                             width=max(2, int(3 * escala))
                         )
                         caja = dibujo.textbbox((0, 0), numero, font=fuente)
