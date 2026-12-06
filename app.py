@@ -1343,6 +1343,8 @@ div[class*="st-key-edit_pat_"] label span {
 div[class*="st-key-edit_pat_"] input {
     background: #fffaf0 !important;
     color: #241707 !important;
+    -webkit-text-fill-color: #241707 !important;
+    caret-color: #241707 !important;
     border: 2px solid #f59e0b !important;
     font-size: 1.08rem !important;
     font-weight: 800 !important;
