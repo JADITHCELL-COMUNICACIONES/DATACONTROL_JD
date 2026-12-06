@@ -4380,8 +4380,44 @@ if cfg['modo_taller'] == 1:
                 col_pat_v1, col_pat_v2 = st.columns([1, 1])
                 with col_pat_v1:
                     patron_guardado_bd = str(ord_data[11] or "")
-                    
-                    nuevo_patron_edit = st.text_input("Secuencia del Patrón / PIN", value=patron_guardado_bd, key=f"edit_pat_{oid}")
+
+                    # Reutiliza la misma cuadrícula interactiva y la misma
+                    # precisión de la captura inicial de la orden.
+                    patron_edit_key = f"patron_edit_secuencia_{oid}"
+                    patron_edit_cargado_key = f"patron_edit_cargado_{oid}"
+                    patron_edit_reset_key = f"patron_edit_reset_{oid}"
+                    patron_inicial_edit = "".join(c for c in patron_guardado_bd if c in "123456789")
+                    if st.session_state.get(patron_edit_cargado_key) != patron_inicial_edit:
+                        st.session_state[patron_edit_key] = patron_inicial_edit
+                        st.session_state[patron_edit_cargado_key] = patron_inicial_edit
+                    if patron_edit_key not in st.session_state:
+                        st.session_state[patron_edit_key] = patron_inicial_edit
+                    if patron_edit_reset_key not in st.session_state:
+                        st.session_state[patron_edit_reset_key] = 0
+
+                    st.markdown(
+                        "<div style='color:#ffd166;font-size:1.05rem;font-weight:900;margin:4px 0 6px;'>"
+                        "Secuencia del Patrón / PIN</div>",
+                        unsafe_allow_html=True,
+                    )
+                    st.caption("Dibuja nuevamente sobre la cuadrícula para modificar el patrón.")
+                    patron_dibujado_edit = pattern_drawer_component(
+                        sequence=st.session_state[patron_edit_key],
+                        reset_token=st.session_state[patron_edit_reset_key],
+                        key=f"pattern_edit_{oid}_{st.session_state[patron_edit_reset_key]}",
+                    )
+                    if patron_dibujado_edit is None:
+                        nuevo_patron_edit = st.session_state[patron_edit_key]
+                    else:
+                        nuevo_patron_edit = "".join(
+                            c for c in str(patron_dibujado_edit) if c in "123456789"
+                        )
+                        st.session_state[patron_edit_key] = nuevo_patron_edit
+                    st.caption(f"Secuencia actual: {nuevo_patron_edit or '—'}")
+                    if st.button("🧹 Limpiar patrón", key=f"limpiar_patron_edit_{oid}", use_container_width=True):
+                        st.session_state[patron_edit_key] = ""
+                        st.session_state[patron_edit_reset_key] += 1
+                        st.rerun()
                     
                     estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "ESPERANDO REPUESTO"]
                     est_actual_idx = estados_pos.index(ord_data[10]) if ord_data[10] in estados_pos else 0
