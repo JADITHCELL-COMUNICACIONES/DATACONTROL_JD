@@ -1355,6 +1355,29 @@ div[class*="st-key-edit_pat_"] input:focus {
     box-shadow: 0 0 0 3px rgba(253,230,138,.35) !important;
 }
 
+/* Acciones de evidencias: dos cápsulas independientes y fáciles de identificar. */
+div[class*="st-key-ver_evidencias_"] button {
+    background: linear-gradient(135deg, #075985, #0284c7) !important;
+    color: #e0f2fe !important;
+    border: 2px solid #38bdf8 !important;
+    border-radius: 999px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 12px rgba(14,165,233,.28) !important;
+}
+div[class*="st-key-cargar_evidencias_"] button {
+    background: linear-gradient(135deg, #9a3412, #ea580c) !important;
+    color: #fff7ed !important;
+    border: 2px solid #fb923c !important;
+    border-radius: 999px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 12px rgba(249,115,22,.28) !important;
+}
+div[class*="st-key-ver_evidencias_"] button:hover,
+div[class*="st-key-cargar_evidencias_"] button:hover {
+    filter: brightness(1.12) !important;
+    transform: translateY(-1px);
+}
+
 /* Adaptación para pantallas pequeñas */
 @media (max-width: 850px) {
     .main .block-container { padding: 1rem .75rem 3.5rem; }
@@ -3985,13 +4008,20 @@ if cfg['modo_taller'] == 1:
                     st.warning("Esta orden no tiene un número telefónico válido para WhatsApp.")
 
                 st.markdown("##### 📷 Evidencias fotográficas del equipo")
-                if not st.session_state.get(f"mostrar_evidencias_{oid}", False):
-                    if st.button("📷 Ver evidencias del equipo", key=f"ver_evidencias_{oid}", use_container_width=True):
+                ev_action_ver, ev_action_cargar = st.columns(2)
+                with ev_action_ver:
+                    if st.button("📷 Ver evidencias", key=f"ver_evidencias_{oid}", use_container_width=True):
                         st.session_state[f"mostrar_evidencias_{oid}"] = True
                         # El rerun debe volver a abrir la misma ficha, no regresar a Servicios.
                         st.session_state.ficha_orden_id = int(oid)
                         st.rerun()
-                else:
+                with ev_action_cargar:
+                    if st.button("📤 Cargar evidencia", key=f"cargar_evidencias_{oid}", use_container_width=True):
+                        st.session_state[f"mostrar_cargador_evidencias_{oid}"] = True
+                        st.session_state.ficha_orden_id = int(oid)
+                        st.rerun()
+
+                if st.session_state.get(f"mostrar_evidencias_{oid}", False):
                     conn_ev = obtener_conexion()
                     cur_ev = conn_ev.cursor()
                     cur_ev.execute(
@@ -4057,70 +4087,65 @@ if cfg['modo_taller'] == 1:
                         else:
                             st.info("Selecciona al menos una imagen para habilitar el envío.")
 
-                    if st.button("➕ Agregar más evidencias", key=f"agregar_evidencias_{oid}", use_container_width=True):
-                        st.session_state[f"mostrar_cargador_evidencias_{oid}"] = True
-                        st.session_state.ficha_orden_id = int(oid)
-                        st.rerun()
-
-                    if st.session_state.get(f"mostrar_cargador_evidencias_{oid}", False):
-                        fotos_adicionales = st.file_uploader(
-                            "Seleccionar nuevas evidencias",
-                            type=["jpg", "jpeg", "png", "webp"],
-                            accept_multiple_files=True,
-                            key=f"fotos_adicionales_{oid}",
-                        )
-                        if st.button("💾 Guardar nuevas evidencias", key=f"guardar_evidencias_{oid}", use_container_width=True):
-                            if fotos_adicionales:
-                                conn_add_ev = None
-                                evidencias_guardadas = 0
-                                try:
-                                    conn_add_ev = obtener_conexion()
-                                    cur_add_ev = conn_add_ev.cursor()
-                                    fecha_ev = obtener_tiempo_colombia().strftime("%Y-%m-%d %H:%M:%S")
-                                    for foto_adicional in fotos_adicionales:
-                                        contenido_original = foto_adicional.getvalue()
-                                        if not contenido_original:
-                                            continue
-                                        # Las fotos de teléfonos pueden superar varios MB.
-                                        # Se normalizan para evitar errores de commit en Turso.
-                                        try:
-                                            imagen_ev = Image.open(io.BytesIO(contenido_original))
-                                            imagen_ev = imagen_ev.convert("RGB")
-                                            imagen_ev.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
-                                            buffer_ev = io.BytesIO()
-                                            imagen_ev.save(buffer_ev, format="JPEG", quality=82, optimize=True)
-                                            contenido_adicional = buffer_ev.getvalue()
-                                            nombre_ev = f"{Path(foto_adicional.name).stem}.jpg"
-                                            tipo_ev = "image/jpeg"
-                                        except Exception:
-                                            # Si el archivo no puede convertirse, se intenta guardar
-                                            # el contenido original para conservar compatibilidad.
-                                            contenido_adicional = contenido_original
-                                            nombre_ev = foto_adicional.name
-                                            tipo_ev = foto_adicional.type or "image/jpeg"
-                                        cur_add_ev.execute(
-                                            "INSERT INTO evidencias_orden (orden_id, nombre_archivo, contenido, tipo_mime, fecha) VALUES (?, ?, ?, ?, ?)",
-                                            (int(oid), nombre_ev, contenido_adicional, tipo_ev, fecha_ev),
-                                        )
-                                        conn_add_ev.commit()
-                                        evidencias_guardadas += 1
-                                    conn_add_ev.close()
-                                    st.session_state[f"mostrar_cargador_evidencias_{oid}"] = False
-                                    # Conservar la ficha abierta después de guardar y refrescar.
-                                    st.session_state.ficha_orden_id = int(oid)
-                                    st.success(f"{evidencias_guardadas} evidencia(s) agregada(s) correctamente.")
-                                    st.rerun()
-                                except Exception as error_evidencias:
-                                    if conn_add_ev is not None:
-                                        try:
-                                            conn_add_ev.rollback()
-                                            conn_add_ev.close()
-                                        except Exception:
-                                            pass
-                                    st.error("No se pudieron guardar las evidencias. Intenta con fotos JPG/PNG más pequeñas.")
-                                    st.caption(f"Detalle técnico: {type(error_evidencias).__name__}")
-                            else:
-                                st.warning("Selecciona al menos una imagen.")
+                if st.session_state.get(f"mostrar_cargador_evidencias_{oid}", False):
+                    fotos_adicionales = st.file_uploader(
+                        "Seleccionar nuevas evidencias",
+                        type=["jpg", "jpeg", "png", "webp"],
+                        accept_multiple_files=True,
+                        key=f"fotos_adicionales_{oid}",
+                    )
+                    if st.button("💾 Guardar nuevas evidencias", key=f"guardar_evidencias_{oid}", use_container_width=True):
+                        if fotos_adicionales:
+                            conn_add_ev = None
+                            evidencias_guardadas = 0
+                            try:
+                                conn_add_ev = obtener_conexion()
+                                cur_add_ev = conn_add_ev.cursor()
+                                fecha_ev = obtener_tiempo_colombia().strftime("%Y-%m-%d %H:%M:%S")
+                                for foto_adicional in fotos_adicionales:
+                                    contenido_original = foto_adicional.getvalue()
+                                    if not contenido_original:
+                                        continue
+                                    # Las fotos de teléfonos pueden superar varios MB.
+                                    # Se normalizan para evitar errores de commit en Turso.
+                                    try:
+                                        imagen_ev = Image.open(io.BytesIO(contenido_original))
+                                        imagen_ev = imagen_ev.convert("RGB")
+                                        imagen_ev.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+                                        buffer_ev = io.BytesIO()
+                                        imagen_ev.save(buffer_ev, format="JPEG", quality=82, optimize=True)
+                                        contenido_adicional = buffer_ev.getvalue()
+                                        nombre_ev = f"{Path(foto_adicional.name).stem}.jpg"
+                                        tipo_ev = "image/jpeg"
+                                    except Exception:
+                                        # Si el archivo no puede convertirse, se intenta guardar
+                                        # el contenido original para conservar compatibilidad.
+                                        contenido_adicional = contenido_original
+                                        nombre_ev = foto_adicional.name
+                                        tipo_ev = foto_adicional.type or "image/jpeg"
+                                    cur_add_ev.execute(
+                                        "INSERT INTO evidencias_orden (orden_id, nombre_archivo, contenido, tipo_mime, fecha) VALUES (?, ?, ?, ?, ?)",
+                                        (int(oid), nombre_ev, contenido_adicional, tipo_ev, fecha_ev),
+                                    )
+                                    conn_add_ev.commit()
+                                    evidencias_guardadas += 1
+                                conn_add_ev.close()
+                                st.session_state[f"mostrar_cargador_evidencias_{oid}"] = False
+                                # Conservar la ficha abierta después de guardar y refrescar.
+                                st.session_state.ficha_orden_id = int(oid)
+                                st.success(f"{evidencias_guardadas} evidencia(s) agregada(s) correctamente.")
+                                st.rerun()
+                            except Exception as error_evidencias:
+                                if conn_add_ev is not None:
+                                    try:
+                                        conn_add_ev.rollback()
+                                        conn_add_ev.close()
+                                    except Exception:
+                                        pass
+                                st.error("No se pudieron guardar las evidencias. Intenta con fotos JPG/PNG más pequeñas.")
+                                st.caption(f"Detalle técnico: {type(error_evidencias).__name__}")
+                        else:
+                            st.warning("Selecciona al menos una imagen.")
 
                 st.markdown(f"""
                     <div style="background-color: #162032; padding: 12px; border-radius: 8px; border: 1px solid #1f293d; margin-top: 10px; display: flex; justify-content: space-around; text-align: center;">
