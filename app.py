@@ -3081,12 +3081,45 @@ if cfg['modo_taller'] == 1:
                 "ZTE": "🔴", "Alcatel": "🟠", "Google Pixel": "🟢", "OnePlus": "🔴", "itel": "🔷",
                 "Otra marca / escribir manualmente": "⚪",
             }
-            marca_seleccionada = st.selectbox(
-                "Marca del equipo *",
-                options=marcas_equipo,
-                format_func=lambda marca: f"{simbolos_marcas.get(marca, '⚪')}  {marca}",
-                key=f"marca_eq_{fc}",
-            )
+            css_capsulas_marcas = ["<style>"]
+            for marca_css, (color_css, fondo_css) in colores_marcas.items():
+                slug_css = "".join(ch if ch.isalnum() else "_" for ch in marca_css.lower()).strip("_")
+                css_capsulas_marcas.append(
+                    f'.st-key-marca_capsula_{fc}_{slug_css} button {{'
+                    f'background:{color_css} !important; border:2px solid {fondo_css} !important; '
+                    f'border-radius:999px !important; color:#ffffff !important; '
+                    f'-webkit-text-fill-color:#ffffff !important; font-weight:900 !important; '
+                    f'box-shadow:0 0 11px {color_css}99 !important; padding:0 12px !important; '
+                    f'white-space:nowrap !important; width:auto !important; min-width:0 !important;'
+                    f'}}'
+                )
+                css_capsulas_marcas.append(
+                    f'.st-key-marca_capsula_{fc}_{slug_css} button * {{'
+                    f'color:#ffffff !important; -webkit-text-fill-color:#ffffff !important; font-weight:900 !important;}}'
+                )
+            css_capsulas_marcas.append("</style>")
+            st.markdown("".join(css_capsulas_marcas), unsafe_allow_html=True)
+            st.markdown("<div class='lbl-celeste'>🏷️ MARCA DEL EQUIPO *</div>", unsafe_allow_html=True)
+            marca_key = f"marca_eq_{fc}"
+            if st.session_state.get(marca_key) not in marcas_equipo:
+                st.session_state[marca_key] = marcas_equipo[0]
+            marca_seleccionada = st.session_state[marca_key]
+            # Cápsulas reales, como las de los estados del módulo Servicios.
+            for inicio_marcas in range(0, len(marcas_equipo), 6):
+                with st.container(horizontal=True, horizontal_alignment="left", gap="small"):
+                    for indice_marca, marca in enumerate(marcas_equipo[inicio_marcas:inicio_marcas + 6], start=inicio_marcas):
+                        color_marca_btn, fondo_marca_btn = colores_marcas.get(marca, ("#94a3b8", "#3a4a61"))
+                        marca_slug = "".join(ch if ch.isalnum() else "_" for ch in marca.lower()).strip("_")
+                        with st.container(key=f"marca_capsula_{fc}_{marca_slug}"):
+                            if st.button(
+                                f"{simbolos_marcas.get(marca, '⚪')}  {marca}",
+                                key=f"marca_btn_{fc}_{indice_marca}",
+                                help=f"Seleccionar marca {marca}",
+                                type="secondary",
+                            ):
+                                st.session_state[marca_key] = marca
+                                st.rerun(scope="app")
+            marca_seleccionada = st.session_state[marca_key]
             modelos_disponibles = modelos_por_marca.get(marca_seleccionada, ["Escribir modelo manualmente"])
             modelo_seleccionado = st.selectbox(
                 "Modelo del equipo *",
