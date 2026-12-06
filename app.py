@@ -1402,6 +1402,50 @@ div[class*="st-key-agregar_material_ficha_"] button:hover {
     filter: brightness(1.12) !important;
     transform: translateY(-1px);
 }
+/* Módulo de puntos: acciones compactas con colores propios. */
+.puntos-redimir-capsula {
+    display: inline-block;
+    margin: 10px 0 5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #854d0e, #ca8a04);
+    color: #fff7c2;
+    border: 2px solid #facc15;
+    font-family: "Arial Black", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: .03em;
+    box-shadow: 0 4px 12px rgba(234,179,8,.25);
+}
+div[class*="st-key-confirmar_redencion_"] button {
+    width: auto !important;
+    min-width: 170px !important;
+    padding: 6px 16px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #854d0e, #d97706) !important;
+    color: #fff7ed !important;
+    border: 2px solid #fbbf24 !important;
+    font-family: "Trebuchet MS", Arial, sans-serif !important;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 12px rgba(245,158,11,.25) !important;
+}
+div[class*="st-key-ver_movimientos_puntos_unificado_"] button {
+    width: auto !important;
+    min-width: 150px !important;
+    padding: 6px 15px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #3730a3, #6366f1) !important;
+    color: #eef2ff !important;
+    border: 2px solid #a5b4fc !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
+    font-weight: 900 !important;
+    box-shadow: 0 4px 12px rgba(99,102,241,.28) !important;
+}
+div[class*="st-key-confirmar_redencion_"] button:hover,
+div[class*="st-key-ver_movimientos_puntos_unificado_"] button:hover {
+    filter: brightness(1.12) !important;
+    transform: translateY(-1px);
+}
 
 /* Adaptación para pantallas pequeñas */
 @media (max-width: 850px) {
@@ -2526,6 +2570,7 @@ if st.session_state.modulo_principal_activo == "puntos":
                 st.metric("Puntos", int(grupo["puntos"]))
             with p_col3:
                 st.metric("Valor", f"${valor_ui:,.0f}")
+            st.markdown("<div class='puntos-redimir-capsula'>🎁 REDIMIR PUNTOS</div>", unsafe_allow_html=True)
             with st.expander("🎁 Redimir puntos", expanded=False):
                 max_redimir = max(int(grupo["puntos"] or 0), 0)
                 puntos_redimir = st.number_input(
@@ -2538,7 +2583,7 @@ if st.session_state.modulo_principal_activo == "puntos":
                 )
                 if max_redimir > 0:
                     st.caption(f"Equivale a ${int(puntos_redimir or 0) * VALOR_POR_PUNTO:,.0f} de descuento.")
-                if st.button("✅ Confirmar redención", key=f"confirmar_redencion_{indice_grupo}", use_container_width=True):
+                if st.button("✅ Confirmar redención", key=f"confirmar_redencion_{indice_grupo}"):
                     conn_redimir = obtener_conexion()
                     try:
                         exito_redimir, mensaje_redimir = redimir_puntos_cliente(
@@ -2555,7 +2600,7 @@ if st.session_state.modulo_principal_activo == "puntos":
                         st.rerun()
                     else:
                         st.error(mensaje_redimir)
-            if st.button("Ver movimientos", key=f"ver_movimientos_puntos_unificado_{indice_grupo}"):
+            if st.button("👁️ Ver movimientos", key=f"ver_movimientos_puntos_unificado_{indice_grupo}"):
                 conn_mov_ui = obtener_conexion()
                 cur_mov_ui = conn_mov_ui.cursor()
                 marcadores = ",".join("?" for _ in grupo["claves"])
