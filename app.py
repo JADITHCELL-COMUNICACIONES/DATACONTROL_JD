@@ -3081,21 +3081,44 @@ if cfg['modo_taller'] == 1:
                 "ZTE": "🔴", "Alcatel": "🟠", "Google Pixel": "🟢", "OnePlus": "🔴", "itel": "🔷",
                 "Otra marca / escribir manualmente": "⚪",
             }
+            tipografias_marcas = {
+                "Samsung": 'Arial, "Segoe UI", sans-serif',
+                "Apple": '"Helvetica Neue", Arial, sans-serif',
+                "Xiaomi": '"Trebuchet MS", Arial, sans-serif',
+                "Motorola": '"Arial Rounded MT Bold", Arial, sans-serif',
+                "Huawei": 'Georgia, "Times New Roman", serif',
+                "Oppo": 'Verdana, Arial, sans-serif',
+                "Tecno": '"Arial Black", Arial, sans-serif',
+                "Infinix": '"Trebuchet MS", Arial, sans-serif',
+                "Honor": '"Century Gothic", Arial, sans-serif',
+                "Nokia": 'Tahoma, Arial, sans-serif',
+                "Vivo": 'Calibri, Arial, sans-serif',
+                "Realme": '"Arial Black", Arial, sans-serif',
+                "ZTE": 'Arial, sans-serif',
+                "Alcatel": 'Verdana, Arial, sans-serif',
+                "Google Pixel": '"Google Sans", Arial, sans-serif',
+                "OnePlus": '"Segoe UI", Arial, sans-serif',
+                "itel": '"Trebuchet MS", Arial, sans-serif',
+                "Otra marca / escribir manualmente": '"Segoe UI", Arial, sans-serif',
+            }
             css_capsulas_marcas = ["<style>"]
             for marca_css, (color_css, fondo_css) in colores_marcas.items():
                 slug_css = "".join(ch if ch.isalnum() else "_" for ch in marca_css.lower()).strip("_")
+                fuente_css = tipografias_marcas.get(marca_css, '"Segoe UI", Arial, sans-serif')
                 css_capsulas_marcas.append(
                     f'.st-key-marca_capsula_{fc}_{slug_css} button {{'
                     f'background:{color_css} !important; border:2px solid {fondo_css} !important; '
                     f'border-radius:999px !important; color:#ffffff !important; '
                     f'-webkit-text-fill-color:#ffffff !important; font-weight:900 !important; '
                     f'box-shadow:0 0 11px {color_css}99 !important; padding:0 12px !important; '
-                    f'white-space:nowrap !important; width:auto !important; min-width:0 !important;'
+                    f'white-space:nowrap !important; width:auto !important; min-width:0 !important; '
+                    f'font-family:{fuente_css} !important; letter-spacing:.01em !important;'
                     f'}}'
                 )
                 css_capsulas_marcas.append(
                     f'.st-key-marca_capsula_{fc}_{slug_css} button * {{'
-                    f'color:#ffffff !important; -webkit-text-fill-color:#ffffff !important; font-weight:900 !important;}}'
+                    f'color:#ffffff !important; -webkit-text-fill-color:#ffffff !important; font-weight:900 !important; '
+                    f'font-family:{fuente_css} !important;}}'
                 )
             css_capsulas_marcas.append("</style>")
             st.markdown("".join(css_capsulas_marcas), unsafe_allow_html=True)
@@ -3108,9 +3131,10 @@ if cfg['modo_taller'] == 1:
             if selector_marcas_key not in st.session_state:
                 st.session_state[selector_marcas_key] = False
             color_actual, fondo_actual = colores_marcas.get(marca_seleccionada, ("#94a3b8", "#3a4a61"))
+            fuente_actual = tipografias_marcas.get(marca_seleccionada, '"Segoe UI", Arial, sans-serif')
             with st.container(horizontal=True, horizontal_alignment="left", gap="small"):
                 if st.button(
-                    f"🏷️  {marca_seleccionada}",
+                    "🏷️  SELECCIONAR MARCA",
                     key=f"abrir_selector_marca_{fc}",
                     help="Pulsa para mostrar u ocultar la lista de marcas",
                     type="secondary",
@@ -3119,7 +3143,8 @@ if cfg['modo_taller'] == 1:
                     st.rerun(scope="app")
                 st.markdown(
                     f'<span style="display:inline-block;padding:7px 13px;border-radius:999px;background:{color_actual};'
-                    f'border:2px solid {fondo_actual};color:#fff;font-weight:900;box-shadow:0 0 10px {color_actual}99;">'
+                    f'border:2px solid {fondo_actual};color:#fff;font-weight:900;font-family:{fuente_actual};'
+                    f'box-shadow:0 0 10px {color_actual}99;">'
                     f'{simbolos_marcas.get(marca_seleccionada, "⚪")} Marca activa: {escape(marca_seleccionada)}</span>',
                     unsafe_allow_html=True,
                 )
