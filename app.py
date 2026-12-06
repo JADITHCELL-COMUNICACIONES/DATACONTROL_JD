@@ -3036,7 +3036,78 @@ if cfg['modo_taller'] == 1:
         with col_b2:
             st.markdown('<div class="lbl-amarillo">DATOS DEL SERVICIO Y EQUIPO</div>', unsafe_allow_html=True)
             ot_falla = st.text_area("Falla reportada *", placeholder="* Escriba la falla o descripción detallada...", height=68, key=f"t_fa_{fc}")
-            ot_equipo = st.text_input("Modelo del equipo *", placeholder="* Modelo del equipo", key=f"t_eq_{fc}")
+
+            marcas_equipo = [
+                "Samsung", "Apple", "Xiaomi", "Motorola", "Huawei", "Oppo",
+                "Tecno", "Infinix", "Honor", "Nokia", "Vivo", "Realme",
+                "ZTE", "Alcatel", "Google Pixel", "OnePlus", "Otra marca / escribir manualmente",
+            ]
+            modelos_por_marca = {
+                "Samsung": ["Galaxy A04", "Galaxy A05", "Galaxy A14", "Galaxy A15", "Galaxy A24", "Galaxy A34", "Galaxy A54", "Galaxy S21", "Galaxy S22", "Galaxy S23", "Galaxy S24", "Galaxy Note 20", "Otro modelo / escribir manualmente"],
+                "Apple": ["iPhone 11", "iPhone 12", "iPhone 13", "iPhone 14", "iPhone 15", "iPhone 16", "iPhone X", "iPhone XR", "iPhone XS", "iPhone SE", "Otro modelo / escribir manualmente"],
+                "Xiaomi": ["Redmi 9", "Redmi 10A", "Redmi 10C", "Redmi Note 10", "Redmi Note 11", "Redmi Note 12", "Redmi Note 13", "Poco X3", "Poco X5", "Otro modelo / escribir manualmente"],
+                "Motorola": ["Moto E13", "Moto E22", "Moto G20", "Moto G22", "Moto G32", "Moto G52", "Moto G53", "Moto G84", "Edge 30", "Otro modelo / escribir manualmente"],
+                "Huawei": ["Y5", "Y6", "Y7", "Y9", "P Smart", "P30 Lite", "P40 Lite", "Nova 5T", "Otro modelo / escribir manualmente"],
+                "Oppo": ["A15", "A16", "A17", "A54", "A57", "A58", "Reno 6", "Reno 8", "Otro modelo / escribir manualmente"],
+                "Tecno": ["Pop 5", "Pop 6", "Spark 8", "Spark 10", "Camon 18", "Camon 20", "Pova 4", "Otro modelo / escribir manualmente"],
+                "Infinix": ["Smart 5", "Hot 10", "Hot 11", "Hot 12", "Hot 30", "Note 10", "Note 12", "Otro modelo / escribir manualmente"],
+                "Honor": ["X7", "X8", "X9", "X5 Plus", "Magic 4 Lite", "Magic 5 Lite", "Otro modelo / escribir manualmente"],
+                "Nokia": ["C10", "C20", "G10", "G20", "G21", "5.4", "6.1", "Otro modelo / escribir manualmente"],
+                "Vivo": ["Y12", "Y15", "Y20", "Y21", "Y22", "Y35", "V21", "Otro modelo / escribir manualmente"],
+                "Realme": ["C11", "C21", "C25", "C30", "C35", "8", "9 Pro", "Otro modelo / escribir manualmente"],
+                "ZTE": ["A31", "A51", "A52", "Blade A3", "Blade A5", "Blade A7", "Otro modelo / escribir manualmente"],
+                "Alcatel": ["1", "1L", "1S", "3L", "3X", "5024", "Otro modelo / escribir manualmente"],
+                "Google Pixel": ["Pixel 4", "Pixel 5", "Pixel 6", "Pixel 7", "Pixel 8", "Otro modelo / escribir manualmente"],
+                "OnePlus": ["Nord N10", "Nord N20", "Nord N30", "8T", "9 Pro", "10 Pro", "Otro modelo / escribir manualmente"],
+                "Otra marca / escribir manualmente": ["Escribir modelo manualmente"],
+            }
+            colores_marcas = {
+                "Samsung": ("#2877e8", "#d8e8ff"), "Apple": ("#9ca3af", "#f3f4f6"),
+                "Xiaomi": ("#f97316", "#ffdfc7"), "Motorola": ("#3b82f6", "#dbeafe"),
+                "Huawei": ("#e11d48", "#ffd2dc"), "Oppo": ("#16a34a", "#c9f7d7"),
+                "Tecno": ("#06b6d4", "#c9f8ff"), "Infinix": ("#8b5cf6", "#e4d9ff"),
+                "Honor": ("#2563eb", "#d7e5ff"), "Nokia": ("#0284c7", "#cdefff"),
+                "Vivo": ("#0ea5e9", "#d3f1ff"), "Realme": ("#facc15", "#fff3b0"),
+                "ZTE": ("#dc2626", "#ffd4d4"), "Alcatel": ("#f59e0b", "#ffe8ae"),
+                "Google Pixel": ("#34a853", "#d5f5dc"), "OnePlus": ("#ef4444", "#ffd5d5"),
+                "Otra marca / escribir manualmente": ("#94a3b8", "#e2e8f0"),
+            }
+            simbolos_marcas = {
+                "Samsung": "🔵", "Apple": "⚪", "Xiaomi": "🟠", "Motorola": "🔷",
+                "Huawei": "🔴", "Oppo": "🟢", "Tecno": "🔹", "Infinix": "🟣",
+                "Honor": "🔷", "Nokia": "🔵", "Vivo": "🔹", "Realme": "🟡",
+                "ZTE": "🔴", "Alcatel": "🟠", "Google Pixel": "🟢", "OnePlus": "🔴",
+                "Otra marca / escribir manualmente": "⚪",
+            }
+            marca_seleccionada = st.selectbox(
+                "Marca del equipo *",
+                options=marcas_equipo,
+                format_func=lambda marca: f"{simbolos_marcas.get(marca, '⚪')}  {marca}",
+                key=f"marca_eq_{fc}",
+            )
+            modelos_disponibles = modelos_por_marca.get(marca_seleccionada, ["Escribir modelo manualmente"])
+            modelo_seleccionado = st.selectbox(
+                "Modelo del equipo *",
+                options=modelos_disponibles,
+                key=f"modelo_eq_{fc}",
+            )
+            marca_manual = ""
+            if marca_seleccionada == "Otra marca / escribir manualmente":
+                marca_manual = st.text_input("Escriba la marca", placeholder="Marca no incluida", key=f"marca_manual_{fc}")
+            modelo_manual = ""
+            if modelo_seleccionado in ("Otro modelo / escribir manualmente", "Escribir modelo manualmente"):
+                modelo_manual = st.text_input("Escriba el modelo", placeholder="Modelo no incluido", key=f"modelo_manual_{fc}")
+            marca_final = marca_manual.strip() if marca_seleccionada == "Otra marca / escribir manualmente" else marca_seleccionada
+            modelo_final = modelo_manual.strip() if modelo_manual else modelo_seleccionado
+            ot_equipo = " ".join(parte for parte in (marca_final, modelo_final) if parte and "manualmente" not in parte.lower()).strip()
+            color_marca, fondo_marca = colores_marcas.get(marca_seleccionada, ("#94a3b8", "#e2e8f0"))
+            st.markdown(
+                f'<div style="display:inline-block;margin:4px 0 8px;padding:5px 10px;border-radius:999px;'
+                f'background:{fondo_marca};color:#172033;border:2px solid {color_marca};font-weight:900;'
+                f'box-shadow:0 0 9px {color_marca}88;">{simbolos_marcas.get(marca_seleccionada, "⚪")} '
+                f'Marca seleccionada: {escape(marca_final or marca_seleccionada)}</div>',
+                unsafe_allow_html=True,
+            )
             ot_imei = st.text_input("IMEI / Serial", placeholder="IMEI / Serial", key=f"t_im_{fc}")
 
         with col_b3:
