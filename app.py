@@ -1323,6 +1323,36 @@ div[data-testid="stDialog"] > div {
     border-radius: 10px;
 }
 
+/* Campo destacado del Banco de Reparación: conserva su lógica y datos, pero
+   resalta la secuencia de desbloqueo con un color propio. */
+div[class*="st-key-edit_pat_"] {
+    padding: 10px 12px 12px !important;
+    border: 2px solid #f59e0b !important;
+    border-radius: 12px !important;
+    background: linear-gradient(145deg, #3b2508, #241707) !important;
+    box-shadow: 0 0 0 2px rgba(245,158,11,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-edit_pat_"] label,
+div[class*="st-key-edit_pat_"] label p,
+div[class*="st-key-edit_pat_"] label span {
+    color: #ffd166 !important;
+    -webkit-text-fill-color: #ffd166 !important;
+    font-size: 1.05rem !important;
+    font-weight: 900 !important;
+}
+div[class*="st-key-edit_pat_"] input {
+    background: #fffaf0 !important;
+    color: #241707 !important;
+    border: 2px solid #f59e0b !important;
+    font-size: 1.08rem !important;
+    font-weight: 800 !important;
+    box-shadow: 0 0 0 2px rgba(245,158,11,.12) !important;
+}
+div[class*="st-key-edit_pat_"] input:focus {
+    border-color: #fde68a !important;
+    box-shadow: 0 0 0 3px rgba(253,230,138,.35) !important;
+}
+
 /* Adaptación para pantallas pequeñas */
 @media (max-width: 850px) {
     .main .block-container { padding: 1rem .75rem 3.5rem; }
