@@ -3104,21 +3104,42 @@ if cfg['modo_taller'] == 1:
             if st.session_state.get(marca_key) not in marcas_equipo:
                 st.session_state[marca_key] = marcas_equipo[0]
             marca_seleccionada = st.session_state[marca_key]
-            # Cápsulas reales, como las de los estados del módulo Servicios.
-            for inicio_marcas in range(0, len(marcas_equipo), 6):
-                with st.container(horizontal=True, horizontal_alignment="left", gap="small"):
-                    for indice_marca, marca in enumerate(marcas_equipo[inicio_marcas:inicio_marcas + 6], start=inicio_marcas):
-                        color_marca_btn, fondo_marca_btn = colores_marcas.get(marca, ("#94a3b8", "#3a4a61"))
-                        marca_slug = "".join(ch if ch.isalnum() else "_" for ch in marca.lower()).strip("_")
-                        with st.container(key=f"marca_capsula_{fc}_{marca_slug}"):
-                            if st.button(
-                                f"{simbolos_marcas.get(marca, '⚪')}  {marca}",
-                                key=f"marca_btn_{fc}_{indice_marca}",
-                                help=f"Seleccionar marca {marca}",
-                                type="secondary",
-                            ):
-                                st.session_state[marca_key] = marca
-                                st.rerun(scope="app")
+            selector_marcas_key = f"mostrar_marcas_{fc}"
+            if selector_marcas_key not in st.session_state:
+                st.session_state[selector_marcas_key] = False
+            color_actual, fondo_actual = colores_marcas.get(marca_seleccionada, ("#94a3b8", "#3a4a61"))
+            with st.container(horizontal=True, horizontal_alignment="left", gap="small"):
+                if st.button(
+                    f"🏷️  {marca_seleccionada}",
+                    key=f"abrir_selector_marca_{fc}",
+                    help="Pulsa para mostrar u ocultar la lista de marcas",
+                    type="secondary",
+                ):
+                    st.session_state[selector_marcas_key] = not st.session_state[selector_marcas_key]
+                    st.rerun(scope="app")
+                st.markdown(
+                    f'<span style="display:inline-block;padding:7px 13px;border-radius:999px;background:{color_actual};'
+                    f'border:2px solid {fondo_actual};color:#fff;font-weight:900;box-shadow:0 0 10px {color_actual}99;">'
+                    f'{simbolos_marcas.get(marca_seleccionada, "⚪")} Marca activa: {escape(marca_seleccionada)}</span>',
+                    unsafe_allow_html=True,
+                )
+            # Cápsulas reales, como las de los estados del módulo Servicios,
+            # pero ocultas hasta que el usuario abra el selector.
+            if st.session_state[selector_marcas_key]:
+                for inicio_marcas in range(0, len(marcas_equipo), 6):
+                    with st.container(horizontal=True, horizontal_alignment="left", gap="small"):
+                        for indice_marca, marca in enumerate(marcas_equipo[inicio_marcas:inicio_marcas + 6], start=inicio_marcas):
+                            marca_slug = "".join(ch if ch.isalnum() else "_" for ch in marca.lower()).strip("_")
+                            with st.container(key=f"marca_capsula_{fc}_{marca_slug}"):
+                                if st.button(
+                                    f"{simbolos_marcas.get(marca, '⚪')}  {marca}",
+                                    key=f"marca_btn_{fc}_{indice_marca}",
+                                    help=f"Seleccionar marca {marca}",
+                                    type="secondary",
+                                ):
+                                    st.session_state[marca_key] = marca
+                                    st.session_state[selector_marcas_key] = False
+                                    st.rerun(scope="app")
             marca_seleccionada = st.session_state[marca_key]
             modelos_disponibles = modelos_por_marca.get(marca_seleccionada, ["Escribir modelo manualmente"])
             modelo_seleccionado = st.selectbox(
