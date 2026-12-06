@@ -1402,20 +1402,30 @@ div[class*="st-key-agregar_material_ficha_"] button:hover {
     filter: brightness(1.12) !important;
     transform: translateY(-1px);
 }
-/* Módulo de puntos: acciones compactas con colores propios. */
-.puntos-redimir-capsula {
-    display: inline-block;
-    margin: 10px 0 5px;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #854d0e, #ca8a04);
-    color: #fff7c2;
-    border: 2px solid #facc15;
-    font-family: "Arial Black", Arial, sans-serif;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: .03em;
-    box-shadow: 0 4px 12px rgba(234,179,8,.25);
+/* Módulo de puntos: Redimir puntos es un control funcional y compacto. */
+div[class*="st-key-redimir_puntos_"] [data-testid="stExpander"] {
+    border: 2px solid #facc15 !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #854d0e, #ca8a04) !important;
+    box-shadow: 0 4px 12px rgba(234,179,8,.25) !important;
+    overflow: hidden !important;
+}
+div[class*="st-key-redimir_puntos_"] [data-testid="stExpander"] summary {
+    color: #fff7c2 !important;
+    font-family: "Arial Black", Arial, sans-serif !important;
+    font-weight: 900 !important;
+    letter-spacing: .03em !important;
+}
+div[class*="st-key-redimir_puntos_"] [data-testid="stExpander"] summary p,
+div[class*="st-key-redimir_puntos_"] [data-testid="stExpander"] summary span {
+    color: #fff7c2 !important;
+    -webkit-text-fill-color: #fff7c2 !important;
+    font-weight: 900 !important;
+}
+div[class*="st-key-redimir_puntos_"] [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+    background: #3b2508 !important;
+    border-top: 1px solid rgba(250,204,21,.45) !important;
+    padding: 10px 14px !important;
 }
 div[class*="st-key-confirmar_redencion_"] button {
     width: auto !important;
@@ -2570,36 +2580,36 @@ if st.session_state.modulo_principal_activo == "puntos":
                 st.metric("Puntos", int(grupo["puntos"]))
             with p_col3:
                 st.metric("Valor", f"${valor_ui:,.0f}")
-            st.markdown("<div class='puntos-redimir-capsula'>🎁 REDIMIR PUNTOS</div>", unsafe_allow_html=True)
-            with st.expander("🎁 Redimir puntos", expanded=False):
-                max_redimir = max(int(grupo["puntos"] or 0), 0)
-                puntos_redimir = st.number_input(
-                    "¿Cuántos puntos desea redimir?",
-                    min_value=1 if max_redimir > 0 else 0,
-                    max_value=max_redimir,
-                    value=1 if max_redimir > 0 else 0,
-                    step=1,
-                    key=f"puntos_redimir_{indice_grupo}",
-                )
-                if max_redimir > 0:
-                    st.caption(f"Equivale a ${int(puntos_redimir or 0) * VALOR_POR_PUNTO:,.0f} de descuento.")
-                if st.button("✅ Confirmar redención", key=f"confirmar_redencion_{indice_grupo}"):
-                    conn_redimir = obtener_conexion()
-                    try:
-                        exito_redimir, mensaje_redimir = redimir_puntos_cliente(
-                            conn_redimir,
-                            grupo["claves"],
-                            puntos_redimir,
-                            grupo["nombre"],
-                            grupo["telefono"],
-                        )
-                    finally:
-                        conn_redimir.close()
-                    if exito_redimir:
-                        st.success(mensaje_redimir)
-                        st.rerun()
-                    else:
-                        st.error(mensaje_redimir)
+            with st.container(key=f"redimir_puntos_{indice_grupo}"):
+                with st.expander("🎁 Redimir puntos", expanded=False):
+                    max_redimir = max(int(grupo["puntos"] or 0), 0)
+                    puntos_redimir = st.number_input(
+                        "¿Cuántos puntos desea redimir?",
+                        min_value=1 if max_redimir > 0 else 0,
+                        max_value=max_redimir,
+                        value=1 if max_redimir > 0 else 0,
+                        step=1,
+                        key=f"puntos_redimir_{indice_grupo}",
+                    )
+                    if max_redimir > 0:
+                        st.caption(f"Equivale a ${int(puntos_redimir or 0) * VALOR_POR_PUNTO:,.0f} de descuento.")
+                    if st.button("✅ Confirmar redención", key=f"confirmar_redencion_{indice_grupo}"):
+                        conn_redimir = obtener_conexion()
+                        try:
+                            exito_redimir, mensaje_redimir = redimir_puntos_cliente(
+                                conn_redimir,
+                                grupo["claves"],
+                                puntos_redimir,
+                                grupo["nombre"],
+                                grupo["telefono"],
+                            )
+                        finally:
+                            conn_redimir.close()
+                        if exito_redimir:
+                            st.success(mensaje_redimir)
+                            st.rerun()
+                        else:
+                            st.error(mensaje_redimir)
             if st.button("👁️ Ver movimientos", key=f"ver_movimientos_puntos_unificado_{indice_grupo}"):
                 conn_mov_ui = obtener_conexion()
                 cur_mov_ui = conn_mov_ui.cursor()
