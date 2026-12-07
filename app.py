@@ -1136,6 +1136,68 @@ div[class*="st-key-v_btn_procesar_venta"] button {
     font-weight: 900 !important;
     box-shadow: 0 0 0 2px rgba(34,197,94,.16), 0 6px 16px rgba(34,197,94,.24) !important;
 }
+
+/* Cápsulas completas de Crear Orden de Servicio, con el mismo acabado visual
+   aplicado recientemente al Banco de Reparación y al Módulo de Venta. */
+div[class*="st-key-t_ced_"],
+div[class*="st-key-t_cli_"],
+div[class*="st-key-t_tel_"],
+div[class*="st-key-t_dir_"],
+div[class*="st-key-t_fa_"],
+div[class*="st-key-modelo_eq_"],
+div[class*="st-key-marca_manual_"],
+div[class*="st-key-modelo_manual_"],
+div[class*="st-key-t_im_"],
+div[class*="st-key-t_cos_"],
+div[class*="st-key-t_abo_"],
+div[class*="st-key-material_select_"],
+div[class*="st-key-material_cantidad_"],
+div[class*="st-key-t_not_"] {
+    padding: 8px 10px 10px !important;
+    margin: 8px 0 !important;
+    border-radius: 12px !important;
+    border: 2px solid #475569 !important;
+    background: linear-gradient(145deg, #10233a, #0c1b2e) !important;
+    box-shadow: 0 0 0 2px rgba(71,85,105,.14), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-t_ced_"],
+div[class*="st-key-t_cli_"],
+div[class*="st-key-t_tel_"],
+div[class*="st-key-t_dir_"] {
+    border-color: #38bdf8 !important;
+    background: linear-gradient(145deg, #164e73, #0c304b) !important;
+    box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-t_fa_"] { border-color: #ef4444 !important; background: linear-gradient(145deg, #641f2b, #35131d) !important; box-shadow: 0 0 0 2px rgba(239,68,68,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-modelo_eq_"],
+div[class*="st-key-modelo_manual_"] { border-color: #a78bfa !important; background: linear-gradient(145deg, #4c1d95, #2e1065) !important; box-shadow: 0 0 0 2px rgba(167,139,250,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-marca_manual_"] { border-color: #60a5fa !important; background: linear-gradient(145deg, #1e3a8a, #172554) !important; box-shadow: 0 0 0 2px rgba(96,165,250,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-t_im_"] { border-color: #f97316 !important; background: linear-gradient(145deg, #713315, #3c1d0e) !important; box-shadow: 0 0 0 2px rgba(249,115,22,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-t_cos_"] { border-color: #22c55e !important; background: linear-gradient(145deg, #14532d, #0b3020) !important; box-shadow: 0 0 0 2px rgba(34,197,94,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-t_abo_"] { border-color: #facc15 !important; background: linear-gradient(145deg, #713f12, #3b240c) !important; box-shadow: 0 0 0 2px rgba(250,204,21,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-material_select_"] { border-color: #38bdf8 !important; background: linear-gradient(145deg, #164e73, #0c304b) !important; box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-material_cantidad_"] { border-color: #14b8a6 !important; background: linear-gradient(145deg, #115e59, #0b3736) !important; box-shadow: 0 0 0 2px rgba(20,184,166,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-t_not_"] { border-color: #8b5cf6 !important; background: linear-gradient(145deg, #4c1d95, #2e1065) !important; box-shadow: 0 0 0 2px rgba(139,92,246,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+
+div[class*="st-key-t_ced_"] input,
+div[class*="st-key-t_cli_"] input,
+div[class*="st-key-t_tel_"] input,
+div[class*="st-key-t_dir_"] input,
+div[class*="st-key-t_fa_"] textarea,
+div[class*="st-key-modelo_eq_"] div[data-baseweb="select"],
+div[class*="st-key-marca_manual_"] input,
+div[class*="st-key-modelo_manual_"] input,
+div[class*="st-key-t_im_"] input,
+div[class*="st-key-t_cos_"] input,
+div[class*="st-key-t_abo_"] input,
+div[class*="st-key-material_select_"] div[data-baseweb="select"],
+div[class*="st-key-material_cantidad_"] input,
+div[class*="st-key-t_not_"] input {
+    background: #0c192a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-radius: 10px !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
