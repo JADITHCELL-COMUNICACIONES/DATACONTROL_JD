@@ -1491,6 +1491,37 @@ div[data-testid="stHorizontalBlock"]:has([class*="st-key-signature_pad_"]) {
         padding: 8px 7px 4px !important;
     }
 }
+
+/* Banco de Reparación: comunicación y evidencias en una fila equilibrada. */
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-ver_evidencias_"]) {
+    gap: 12px !important;
+    align-items: flex-start !important;
+    margin: 4px 0 14px !important;
+}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-ver_evidencias_"]) > div[data-testid="column"],
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-cargar_evidencias_"]) > div[data-testid="column"] {
+    background: rgba(8,19,33,.42) !important;
+    border: 1px solid #2a3c54 !important;
+    border-radius: 12px !important;
+    padding: 8px !important;
+}
+
+/* Zona inferior: patrón a la izquierda y firma/estado/abono a la derecha. */
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-pattern_edit_"]) {
+    gap: 16px !important;
+    align-items: flex-start !important;
+    margin: 16px 0 14px !important;
+}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-pattern_edit_"]) > div[data-testid="column"] {
+    background: linear-gradient(145deg, rgba(16,35,58,.72), rgba(8,19,33,.72)) !important;
+    border: 1px solid #2a3c54 !important;
+    border-radius: 14px !important;
+    padding: 12px !important;
+    min-height: 100% !important;
+}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-edit_est_"]) {
+    margin-top: 10px !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
@@ -4767,57 +4798,61 @@ if cfg['modo_taller'] == 1:
                     </div>
                 """, unsafe_allow_html=True)
 
-                st.markdown("##### 💬 Mensaje personalizado al cliente")
-                telefono_personalizado = re.sub(r"\D", "", str(ord_data[3] or ""))
-                if telefono_personalizado:
-                    # El cuadro y el botón viven en el mismo componente HTML.
-                    # Así el clic lee el texto actual directamente, sin depender
-                    # de que Streamlit haya hecho un segundo rerun del diálogo.
-                    components.html(
-                        f"""
-                        <div style="width:100%;max-width:820px;margin:0 auto;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(145deg,#164e63,#0c2e3b);border:2px solid #06b6d4;border-radius:12px;padding:10px 12px 12px;box-sizing:border-box;box-shadow:0 0 0 2px rgba(6,182,212,.16),0 8px 20px rgba(0,0,0,.20);">
-                            <label for="novedad-whatsapp" style="display:block;color:#67e8f9;font-weight:900;font-size:14px;margin-bottom:6px;">Escriba la novedad que desea comunicar:</label>
-                            <textarea id="novedad-whatsapp" placeholder="Ejemplo: Apreciado cliente, le informamos que ya llegó el repuesto de su equipo y comenzaremos la reparación." style="width:100%;height:100px;box-sizing:border-box;resize:vertical;background:#0c192a;color:#ffffff;border:2px solid #06b6d4;border-radius:10px;padding:10px;font-family:inherit;font-size:14px;line-height:1.35;outline:none;"></textarea>
-                            <button type="button" id="enviar-whatsapp-directo" style="display:block;width:100%;box-sizing:border-box;margin-top:9px;background:#16a34a;color:#ffffff;border:2px solid #86efac;border-radius:999px;padding:9px 12px;font-weight:900;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;">📤 Enviar al cliente por WhatsApp</button>
-                            <div id="aviso-whatsapp" style="display:none;color:#fde68a;font-size:12px;font-weight:700;margin-top:6px;text-align:center;">Escriba el mensaje arriba antes de pulsar el botón.</div>
-                        </div>
-                        <script>
-                        (function() {{
-                            const textarea = document.getElementById('novedad-whatsapp');
-                            const boton = document.getElementById('enviar-whatsapp-directo');
-                            const aviso = document.getElementById('aviso-whatsapp');
-                            boton.addEventListener('click', function() {{
-                                const mensaje = textarea.value.trim();
-                                if (!mensaje) {{
-                                    aviso.style.display = 'block';
-                                    textarea.focus();
-                                    return;
-                                }}
-                                aviso.style.display = 'none';
-                                const url = 'https://api.whatsapp.com/send?phone=57{telefono_personalizado}&text=' + encodeURIComponent(mensaje);
-                                window.open(url, '_blank', 'noopener,noreferrer');
-                            }});
-                        }})();
-                        </script>
-                        """,
-                        height=230,
-                    )
-                elif not telefono_personalizado:
-                    st.warning("Esta orden no tiene un número telefónico válido para WhatsApp.")
+                # Zona superior equilibrada: comunicación a la izquierda y evidencias a la derecha.
+                comunicacion_col, evidencias_col = st.columns([1, 1], gap="medium")
+                with comunicacion_col:
+                    st.markdown("##### 💬 Mensaje personalizado al cliente")
+                    telefono_personalizado = re.sub(r"\D", "", str(ord_data[3] or ""))
+                    if telefono_personalizado:
+                        # El cuadro y el botón viven en el mismo componente HTML.
+                        # Así el clic lee el texto actual directamente, sin depender
+                        # de que Streamlit haya hecho un segundo rerun del diálogo.
+                        components.html(
+                            f"""
+                            <div style="width:100%;margin:0 auto;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(145deg,#164e63,#0c2e3b);border:2px solid #06b6d4;border-radius:12px;padding:10px 12px 12px;box-sizing:border-box;box-shadow:0 0 0 2px rgba(6,182,212,.16),0 8px 20px rgba(0,0,0,.20);">
+                                <label for="novedad-whatsapp" style="display:block;color:#67e8f9;font-weight:900;font-size:14px;margin-bottom:6px;">Escriba la novedad que desea comunicar:</label>
+                                <textarea id="novedad-whatsapp" placeholder="Ejemplo: Apreciado cliente, le informamos que ya llegó el repuesto de su equipo y comenzaremos la reparación." style="width:100%;height:100px;box-sizing:border-box;resize:vertical;background:#0c192a;color:#ffffff;border:2px solid #06b6d4;border-radius:10px;padding:10px;font-family:inherit;font-size:14px;line-height:1.35;outline:none;"></textarea>
+                                <button type="button" id="enviar-whatsapp-directo" style="display:block;width:100%;box-sizing:border-box;margin-top:9px;background:#16a34a;color:#ffffff;border:2px solid #86efac;border-radius:999px;padding:9px 10px;font-weight:900;font-size:13px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;cursor:pointer;">📤 Enviar al cliente por WhatsApp</button>
+                                <div id="aviso-whatsapp" style="display:none;color:#fde68a;font-size:12px;font-weight:700;margin-top:6px;text-align:center;">Escriba el mensaje arriba antes de pulsar el botón.</div>
+                            </div>
+                            <script>
+                            (function() {{
+                                const textarea = document.getElementById('novedad-whatsapp');
+                                const boton = document.getElementById('enviar-whatsapp-directo');
+                                const aviso = document.getElementById('aviso-whatsapp');
+                                boton.addEventListener('click', function() {{
+                                    const mensaje = textarea.value.trim();
+                                    if (!mensaje) {{
+                                        aviso.style.display = 'block';
+                                        textarea.focus();
+                                        return;
+                                    }}
+                                    aviso.style.display = 'none';
+                                    const url = 'https://api.whatsapp.com/send?phone=57{telefono_personalizado}&text=' + encodeURIComponent(mensaje);
+                                    window.open(url, '_blank', 'noopener,noreferrer');
+                                }});
+                            }})();
+                            </script>
+                            """,
+                            height=230,
+                        )
+                    else:
+                        st.warning("Esta orden no tiene un número telefónico válido para WhatsApp.")
 
-                st.markdown("##### 📷 Evidencias fotográficas del equipo")
-                ev_action_ver, ev_action_cargar = st.columns(2)
-                with ev_action_ver:
-                    if st.button("📷 Ver evidencias", key=f"ver_evidencias_{oid}", use_container_width=True):
-                        st.session_state[f"mostrar_evidencias_{oid}"] = True
-                        # El rerun debe volver a abrir la misma ficha, no regresar a Servicios.
-                        st.session_state.ficha_orden_id = int(oid)
-                        st.rerun()
-                with ev_action_cargar:
-                    if st.button("📤 Cargar evidencia", key=f"cargar_evidencias_{oid}", use_container_width=True):
-                        st.session_state[f"mostrar_cargador_evidencias_{oid}"] = True
-                        st.session_state.ficha_orden_id = int(oid)
-                        st.rerun()
+                with evidencias_col:
+                    st.markdown("##### 📷 Evidencias fotográficas del equipo")
+                    ev_action_ver, ev_action_cargar = st.columns(2, gap="small")
+                    with ev_action_ver:
+                        if st.button("📷 Ver evidencias", key=f"ver_evidencias_{oid}", use_container_width=True):
+                            st.session_state[f"mostrar_evidencias_{oid}"] = True
+                            # El rerun debe volver a abrir la misma ficha, no regresar a Servicios.
+                            st.session_state.ficha_orden_id = int(oid)
+                            st.rerun()
+                    with ev_action_cargar:
+                        if st.button("📤 Cargar evidencia", key=f"cargar_evidencias_{oid}", use_container_width=True):
+                            st.session_state[f"mostrar_cargador_evidencias_{oid}"] = True
+                            st.session_state.ficha_orden_id = int(oid)
+                            st.rerun()
 
                 if st.session_state.get(f"mostrar_evidencias_{oid}", False):
                     conn_ev = obtener_conexion()
@@ -5214,6 +5249,16 @@ if cfg['modo_taller'] == 1:
                         st.session_state.ficha_orden_id = int(oid)
                         st.rerun()
                     
+                with col_pat_v2:
+                    st.markdown("##### Método de Desbloqueo Actual:")
+                    st.caption("El patrón se edita directamente en la cuadrícula de la izquierda.")
+                    
+                    firma_bd_url = ord_data[14] if len(ord_data) > 14 and ord_data[14] else ""
+                    if firma_bd_url and str(firma_bd_url).startswith('data:image'):
+                        st.markdown("<br>##### ✍️ Firma Registrada:", unsafe_allow_html=True)
+                        st.image(firma_bd_url, width=220)
+
+                    st.markdown("##### ⚙️ Estado y abono")
                     estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "ESPERANDO REPUESTO"]
                     est_actual_idx = estados_pos.index(ord_data[10]) if ord_data[10] in estados_pos else 0
                     nuevo_estado_edit = st.selectbox(
@@ -5227,18 +5272,8 @@ if cfg['modo_taller'] == 1:
                         etiqueta_estado_html(nuevo_estado_edit, "Estado seleccionado: "),
                         unsafe_allow_html=True,
                     )
-                    
                     nuevo_abono_suma = st.number_input("Sumar Nuevo Abono ($)", min_value=0.0, step=5000.0, key=f"sum_abo_{oid}")
 
-                with col_pat_v2:
-                    st.markdown("##### Método de Desbloqueo Actual:")
-                    st.caption("El patrón se edita directamente en la cuadrícula de la izquierda.")
-                    
-                    firma_bd_url = ord_data[14] if len(ord_data) > 14 and ord_data[14] else ""
-                    if firma_bd_url and str(firma_bd_url).startswith('data:image'):
-                        st.markdown("<br>##### ✍️ Firma Registrada:", unsafe_allow_html=True)
-                        st.image(firma_bd_url, width=220)
-                
                 col_btn_f1, col_btn_f2 = st.columns(2)
                 with col_btn_f1:
                     if st.button("💾 Guardar Cambios de Ficha", use_container_width=True):
