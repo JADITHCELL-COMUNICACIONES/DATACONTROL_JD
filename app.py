@@ -4775,10 +4775,10 @@ if cfg['modo_taller'] == 1:
                     # de que Streamlit haya hecho un segundo rerun del diálogo.
                     components.html(
                         f"""
-                        <div style="width:100%;max-width:650px;margin:0 auto;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(145deg,#164e63,#0c2e3b);border:2px solid #06b6d4;border-radius:12px;padding:10px 12px 12px;box-sizing:border-box;box-shadow:0 0 0 2px rgba(6,182,212,.16),0 8px 20px rgba(0,0,0,.20);">
+                        <div style="width:100%;max-width:820px;margin:0 auto;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(145deg,#164e63,#0c2e3b);border:2px solid #06b6d4;border-radius:12px;padding:10px 12px 12px;box-sizing:border-box;box-shadow:0 0 0 2px rgba(6,182,212,.16),0 8px 20px rgba(0,0,0,.20);">
                             <label for="novedad-whatsapp" style="display:block;color:#67e8f9;font-weight:900;font-size:14px;margin-bottom:6px;">Escriba la novedad que desea comunicar:</label>
                             <textarea id="novedad-whatsapp" placeholder="Ejemplo: Apreciado cliente, le informamos que ya llegó el repuesto de su equipo y comenzaremos la reparación." style="width:100%;height:100px;box-sizing:border-box;resize:vertical;background:#0c192a;color:#ffffff;border:2px solid #06b6d4;border-radius:10px;padding:10px;font-family:inherit;font-size:14px;line-height:1.35;outline:none;"></textarea>
-                            <button type="button" id="enviar-whatsapp-directo" style="display:block;width:100%;box-sizing:border-box;margin-top:9px;background:#16a34a;color:#ffffff;border:2px solid #86efac;border-radius:999px;padding:9px 12px;font-weight:900;font-size:14px;line-height:1.25;white-space:normal;overflow-wrap:anywhere;cursor:pointer;">📤 Enviar al cliente por WhatsApp</button>
+                            <button type="button" id="enviar-whatsapp-directo" style="display:block;width:100%;box-sizing:border-box;margin-top:9px;background:#16a34a;color:#ffffff;border:2px solid #86efac;border-radius:999px;padding:9px 12px;font-weight:900;font-size:14px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;">📤 Enviar al cliente por WhatsApp</button>
                             <div id="aviso-whatsapp" style="display:none;color:#fde68a;font-size:12px;font-weight:700;margin-top:6px;text-align:center;">Escriba el mensaje arriba antes de pulsar el botón.</div>
                         </div>
                         <script>
@@ -4800,7 +4800,7 @@ if cfg['modo_taller'] == 1:
                         }})();
                         </script>
                         """,
-                        height=188,
+                        height=230,
                     )
                 elif not telefono_personalizado:
                     st.warning("Esta orden no tiene un número telefónico válido para WhatsApp.")
