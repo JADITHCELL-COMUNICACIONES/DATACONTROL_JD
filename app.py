@@ -4082,14 +4082,21 @@ if cfg['modo_taller'] == 1:
                                 <div style="color:#efbb5c; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Fecha de ingreso</div>
                                 <div style="color:#ffffff; font-size:18px; font-weight:800; margin-top:3px;">{ord_data[13]}</div>
                             </div>
-                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #4bd0dc; border-radius:10px; padding:10px 12px;">
-                                <div style="color:#4bd0dc; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Cliente</div>
-                                <div style="color:#ffffff; font-size:19px; font-weight:850; margin-top:3px;">{ord_data[1]}</div>
-                                <div style="color:#b7c7d8; font-size:13px; margin-top:2px;">CC: {ord_data[2] or 'No registrada'}</div>
+                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #38bdf8; border-radius:10px; padding:10px 12px;">
+                                <div style="color:#7dd3fc; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Nombre del cliente</div>
+                                <div style="color:#ffffff; font-size:19px; font-weight:850; margin-top:3px;">{ord_data[1] or 'No registrado'}</div>
                             </div>
-                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #1cab7a; border-radius:10px; padding:10px 12px;">
-                                <div style="color:#72e0b7; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Teléfono</div>
+                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #38bdf8; border-radius:10px; padding:10px 12px;">
+                                <div style="color:#7dd3fc; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Cédula / NIT</div>
+                                <div style="color:#ffffff; font-size:19px; font-weight:850; margin-top:3px;">{ord_data[2] or 'No registrada'}</div>
+                            </div>
+                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #38bdf8; border-radius:10px; padding:10px 12px;">
+                                <div style="color:#7dd3fc; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Teléfono</div>
                                 <div style="color:#ffffff; font-size:19px; font-weight:850; margin-top:3px;">{ord_data[3] or 'No registrado'}</div>
+                            </div>
+                            <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #38bdf8; border-radius:10px; padding:10px 12px;">
+                                <div style="color:#7dd3fc; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Dirección</div>
+                                <div style="color:#ffffff; font-size:17px; font-weight:800; line-height:1.25; margin-top:3px;">{ord_data[4] or 'No registrada'}</div>
                             </div>
                             <div style="background:#0c192a; border:1px solid #2a3c54; border-left:4px solid #8b5cf6; border-radius:10px; padding:10px 12px;">
                                 <div style="color:#c4b5fd; font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.05em;">Equipo / modelo</div>
