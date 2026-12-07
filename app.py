@@ -1283,6 +1283,64 @@ div[class*="st-key-inv_btn_cargar"] button {
 div[class*="st-key-inv_btn_limp"] button { background: #334155 !important; color: #e2e8f0 !important; border: 2px solid #94a3b8 !important; border-radius: 999px !important; font-weight: 900 !important; }
 div[class*="st-key-inv_btn_eliminar"] button,
 div[class*="st-key-ficha_eliminar_"] button { background: linear-gradient(135deg, #991b1b, #dc2626) !important; color: #fee2e2 !important; border: 2px solid #f87171 !important; border-radius: 999px !important; font-weight: 900 !important; }
+
+/* Cápsulas completas del Historial de Ventas. */
+div[class*="st-key-hist_fecha_desde"],
+div[class*="st-key-hist_fecha_hasta"],
+div[class*="st-key-hist_busqueda_ventas"],
+div[class*="st-key-hist_venta_seleccionada"] {
+    padding: 8px 10px 10px !important;
+    margin: 7px 0 !important;
+    border-radius: 12px !important;
+    border: 2px solid #475569 !important;
+    background: linear-gradient(145deg, #10233a, #0c1b2e) !important;
+    box-shadow: 0 0 0 2px rgba(71,85,105,.14), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-hist_fecha_desde"],
+div[class*="st-key-hist_fecha_hasta"] {
+    border-color: #38bdf8 !important;
+    background: linear-gradient(145deg, #164e73, #0c304b) !important;
+    box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-hist_busqueda_ventas"] {
+    border-color: #a78bfa !important;
+    background: linear-gradient(145deg, #4c1d95, #2e1065) !important;
+    box-shadow: 0 0 0 2px rgba(167,139,250,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-hist_venta_seleccionada"] {
+    border-color: #14b8a6 !important;
+    background: linear-gradient(145deg, #115e59, #0b3736) !important;
+    box-shadow: 0 0 0 2px rgba(20,184,166,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-hist_fecha_desde"] label,
+div[class*="st-key-hist_fecha_hasta"] label { color: #7dd3fc !important; font-weight: 850 !important; }
+div[class*="st-key-hist_busqueda_ventas"] label { color: #c4b5fd !important; font-weight: 850 !important; }
+div[class*="st-key-hist_venta_seleccionada"] label { color: #5eead4 !important; font-weight: 850 !important; }
+div[class*="st-key-hist_fecha_desde"] input,
+div[class*="st-key-hist_fecha_hasta"] input,
+div[class*="st-key-hist_busqueda_ventas"] input,
+div[class*="st-key-hist_venta_seleccionada"] div[data-baseweb="select"] {
+    background: #0c192a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-radius: 10px !important;
+}
+div[class*="st-key-hist_reimprimir_venta"] button {
+    background: linear-gradient(135deg, #075985, #0284c7) !important;
+    color: #e0f2fe !important;
+    border: 2px solid #38bdf8 !important;
+    border-radius: 999px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 6px 16px rgba(0,0,0,.18) !important;
+}
+div[class*="st-key-descargar_historial_ventas"] button {
+    background: linear-gradient(135deg, #713f12, #d97706) !important;
+    color: #fffbeb !important;
+    border: 2px solid #facc15 !important;
+    border-radius: 999px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(250,204,21,.16), 0 6px 16px rgba(0,0,0,.18) !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
