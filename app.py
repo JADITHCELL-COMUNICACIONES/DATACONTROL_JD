@@ -1354,6 +1354,29 @@ div[class*="st-key-edit_pat_"] input:focus {
     border-color: #fde68a !important;
     box-shadow: 0 0 0 3px rgba(253,230,138,.35) !important;
 }
+div[class*="st-key-t_pat_"] {
+    margin-top: 8px !important;
+    padding: 8px 10px 10px !important;
+    border: 2px solid #a78bfa !important;
+    border-radius: 12px !important;
+    background: linear-gradient(145deg, #312e81, #1e1b4b) !important;
+    box-shadow: 0 0 0 2px rgba(167,139,250,.15), 0 6px 16px rgba(0,0,0,.18) !important;
+}
+div[class*="st-key-t_pat_"] label,
+div[class*="st-key-t_pat_"] label p,
+div[class*="st-key-t_pat_"] label span {
+    color: #ddd6fe !important;
+    -webkit-text-fill-color: #ddd6fe !important;
+    font-weight: 900 !important;
+}
+div[class*="st-key-t_pat_"] input {
+    background: #faf5ff !important;
+    color: #1e1b4b !important;
+    -webkit-text-fill-color: #1e1b4b !important;
+    caret-color: #1e1b4b !important;
+    border: 2px solid #a78bfa !important;
+    font-weight: 800 !important;
+}
 
 /* Acciones de evidencias: dos cápsulas independientes y fáciles de identificar. */
 div[class*="st-key-ver_evidencias_"] button {
@@ -3335,7 +3358,12 @@ if cfg['modo_taller'] == 1:
             with sub_c2:
                 ot_abono_str = st.text_input("Abono", placeholder="Abono", key=f"t_abo_{fc}")
             
-            ot_patron_txt = st.text_input("Patrón, PIN o Contraseña", placeholder="Patrón, PIN o Contraseña", key=f"t_pat_{fc}")
+            ot_patron_txt = st.text_input(
+                "PIN o contraseña (si no usa patrón)",
+                placeholder="Ejemplo: 2580 o contraseña del equipo",
+                key=f"t_pat_{fc}",
+                help="Escriba aquí el PIN o la contraseña cuando el equipo no tenga un patrón dibujado.",
+            )
 
         st.markdown('<div class="jd-card-inner">', unsafe_allow_html=True)
         st.markdown("<div class='lbl-celeste'>📦 Productos utilizados en la reparación</div>", unsafe_allow_html=True)
