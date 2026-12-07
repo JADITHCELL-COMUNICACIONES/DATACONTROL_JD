@@ -4685,29 +4685,40 @@ if cfg['modo_taller'] == 1:
                 """, unsafe_allow_html=True)
 
                 st.markdown("##### 💬 Mensaje personalizado al cliente")
-                mensaje_personalizado = st.text_area(
-                    "Escriba la novedad que desea comunicar:",
-                    value="",
-                    placeholder=(
-                        "Ejemplo: Apreciado cliente, le informamos que ya llegó el repuesto "
-                        "de su equipo y comenzaremos la reparación."
-                    ),
-                    height=100,
-                    key=f"mensaje_personalizado_{oid}",
-                )
                 telefono_personalizado = re.sub(r"\D", "", str(ord_data[3] or ""))
-                mensaje_personalizado_limpio = mensaje_personalizado.strip()
                 if telefono_personalizado:
-                    url_mensaje_personalizado = (
-                        f"https://api.whatsapp.com/send?phone=57{telefono_personalizado}"
-                        f"&text={quote(mensaje_personalizado_limpio)}"
+                    # El cuadro y el botón viven en el mismo componente HTML.
+                    # Así el clic lee el texto actual directamente, sin depender
+                    # de que Streamlit haya hecho un segundo rerun del diálogo.
+                    components.html(
+                        f"""
+                        <div style="font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(145deg,#164e63,#0c2e3b);border:2px solid #06b6d4;border-radius:12px;padding:10px 12px 12px;box-shadow:0 0 0 2px rgba(6,182,212,.16),0 8px 20px rgba(0,0,0,.20);">
+                            <label for="novedad-whatsapp" style="display:block;color:#67e8f9;font-weight:900;font-size:14px;margin-bottom:6px;">Escriba la novedad que desea comunicar:</label>
+                            <textarea id="novedad-whatsapp" placeholder="Ejemplo: Apreciado cliente, le informamos que ya llegó el repuesto de su equipo y comenzaremos la reparación." style="width:100%;height:100px;box-sizing:border-box;resize:vertical;background:#0c192a;color:#ffffff;border:2px solid #06b6d4;border-radius:10px;padding:10px;font-family:inherit;font-size:14px;line-height:1.35;outline:none;"></textarea>
+                            <button type="button" id="enviar-whatsapp-directo" style="display:block;width:100%;box-sizing:border-box;margin-top:9px;background:#16a34a;color:#ffffff;border:2px solid #86efac;border-radius:999px;padding:10px 14px;font-weight:900;font-size:15px;cursor:pointer;">📤 Enviar al cliente por WhatsApp</button>
+                            <div id="aviso-whatsapp" style="display:none;color:#fde68a;font-size:12px;font-weight:700;margin-top:6px;text-align:center;">Escriba el mensaje arriba antes de pulsar el botón.</div>
+                        </div>
+                        <script>
+                        (function() {{
+                            const textarea = document.getElementById('novedad-whatsapp');
+                            const boton = document.getElementById('enviar-whatsapp-directo');
+                            const aviso = document.getElementById('aviso-whatsapp');
+                            boton.addEventListener('click', function() {{
+                                const mensaje = textarea.value.trim();
+                                if (!mensaje) {{
+                                    aviso.style.display = 'block';
+                                    textarea.focus();
+                                    return;
+                                }}
+                                aviso.style.display = 'none';
+                                const url = 'https://api.whatsapp.com/send?phone=57{telefono_personalizado}&text=' + encodeURIComponent(mensaje);
+                                window.open(url, '_blank', 'noopener,noreferrer');
+                            }});
+                        }})();
+                        </script>
+                        """,
+                        height=188,
                     )
-                    st.markdown(
-                        f'''<a href="{escape(url_mensaje_personalizado, quote=True)}" target="_blank" rel="noopener noreferrer" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;background:#16a34a;color:white;padding:0.65rem 1rem;border-radius:0.5rem;font-weight:700;margin-top:0.5rem;">📤 Enviar al cliente por WhatsApp</a>''',
-                        unsafe_allow_html=True,
-                    )
-                    if not mensaje_personalizado_limpio:
-                        st.caption("Escriba el mensaje arriba antes de pulsar el botón.")
                 elif not telefono_personalizado:
                     st.warning("Esta orden no tiene un número telefónico válido para WhatsApp.")
 
