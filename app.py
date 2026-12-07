@@ -5250,9 +5250,6 @@ if cfg['modo_taller'] == 1:
                         st.rerun()
                     
                 with col_pat_v2:
-                    st.markdown("##### Método de Desbloqueo Actual:")
-                    st.caption("El patrón se edita directamente en la cuadrícula de la izquierda.")
-                    
                     firma_bd_url = ord_data[14] if len(ord_data) > 14 and ord_data[14] else ""
                     if firma_bd_url and str(firma_bd_url).startswith('data:image'):
                         st.markdown("<br>##### ✍️ Firma Registrada:", unsafe_allow_html=True)
