@@ -1199,6 +1199,35 @@ div[class*="st-key-t_not_"] input {
     border-radius: 10px !important;
 }
 
+/* Cliente frecuente en Registrar Orden de Servicio. */
+div[class*="st-key-select_cli_directo_"] {
+    padding: 8px 10px 10px !important;
+    margin: 8px 0 !important;
+    border: 2px solid #f59e0b !important;
+    border-radius: 12px !important;
+    background: linear-gradient(145deg, #713f12, #3b240c) !important;
+    box-shadow: 0 0 0 2px rgba(245,158,11,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-select_cli_directo_"] div[data-baseweb="select"] {
+    background: #0c192a !important;
+    border: 2px solid #facc15 !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+}
+div[class*="st-key-select_cli_directo_"] div,
+div[class*="st-key-select_cli_directo_"] span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+div[class*="st-key-btn_cargar_datos_"] button {
+    background: linear-gradient(135deg, #b45309, #f59e0b) !important;
+    color: #fffbeb !important;
+    border: 2px solid #fcd34d !important;
+    border-radius: 999px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(245,158,11,.16), 0 6px 16px rgba(0,0,0,.18) !important;
+}
+
 /* Cápsulas completas del Módulo de Inventario. */
 div[class*="st-key-inv_busq_input"],
 div[class*="st-key-inv_producto_edicion"],
