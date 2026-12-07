@@ -1198,6 +1198,91 @@ div[class*="st-key-t_not_"] input {
     -webkit-text-fill-color: #ffffff !important;
     border-radius: 10px !important;
 }
+
+/* Cápsulas completas del Módulo de Inventario. */
+div[class*="st-key-inv_busq_input"],
+div[class*="st-key-inv_producto_edicion"],
+div[class*="st-key-ficha_codigo_"],
+div[class*="st-key-ficha_nombre_"],
+div[class*="st-key-ficha_compra_"],
+div[class*="st-key-ficha_venta_"],
+div[class*="st-key-ficha_stock_"],
+div[class*="st-key-ficha_proveedor_"],
+div[class*="st-key-ficha_categoria_"],
+div[class*="st-key-inv_cod"],
+div[class*="st-key-inv_nom"],
+div[class*="st-key-inv_com"],
+div[class*="st-key-inv_ven"],
+div[class*="st-key-inv_stk"],
+div[class*="st-key-inv_prov"],
+div[class*="st-key-inv_cat"],
+div[class*="st-key-uploader_inventario_general"] {
+    padding: 8px 10px 10px !important;
+    margin: 7px 0 !important;
+    border-radius: 12px !important;
+    border: 2px solid #475569 !important;
+    background: linear-gradient(145deg, #10233a, #0c1b2e) !important;
+    box-shadow: 0 0 0 2px rgba(71,85,105,.14), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-inv_busq_input"] { border-color: #38bdf8 !important; background: linear-gradient(145deg, #164e73, #0c304b) !important; box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-inv_producto_edicion"] { border-color: #a78bfa !important; background: linear-gradient(145deg, #4c1d95, #2e1065) !important; box-shadow: 0 0 0 2px rgba(167,139,250,.16), 0 8px 20px rgba(0,0,0,.20) !important; }
+div[class*="st-key-ficha_codigo_"],
+div[class*="st-key-inv_cod"] { border-color: #06b6d4 !important; background: linear-gradient(145deg, #164e63, #0c2e3b) !important; }
+div[class*="st-key-ficha_nombre_"],
+div[class*="st-key-inv_nom"] { border-color: #8b5cf6 !important; background: linear-gradient(145deg, #4c1d95, #2e1065) !important; }
+div[class*="st-key-ficha_compra_"],
+div[class*="st-key-inv_com"] { border-color: #f97316 !important; background: linear-gradient(145deg, #713315, #3c1d0e) !important; }
+div[class*="st-key-ficha_venta_"],
+div[class*="st-key-inv_ven"] { border-color: #22c55e !important; background: linear-gradient(145deg, #14532d, #0b3020) !important; }
+div[class*="st-key-ficha_stock_"],
+div[class*="st-key-inv_stk"] { border-color: #14b8a6 !important; background: linear-gradient(145deg, #115e59, #0b3736) !important; }
+div[class*="st-key-ficha_proveedor_"],
+div[class*="st-key-inv_prov"] { border-color: #3b82f6 !important; background: linear-gradient(145deg, #1e3a8a, #172554) !important; }
+div[class*="st-key-ficha_categoria_"],
+div[class*="st-key-inv_cat"] { border-color: #ec4899 !important; background: linear-gradient(145deg, #831843, #500724) !important; }
+div[class*="st-key-uploader_inventario_general"] { border-color: #facc15 !important; background: linear-gradient(145deg, #713f12, #3b240c) !important; }
+
+div[class*="st-key-inv_busq_input"] input,
+div[class*="st-key-inv_producto_edicion"] div[data-baseweb="select"],
+div[class*="st-key-ficha_codigo_"] input,
+div[class*="st-key-ficha_nombre_"] input,
+div[class*="st-key-ficha_compra_"] input,
+div[class*="st-key-ficha_venta_"] input,
+div[class*="st-key-ficha_stock_"] input,
+div[class*="st-key-ficha_proveedor_"] input,
+div[class*="st-key-ficha_categoria_"] input,
+div[class*="st-key-inv_cod"] input,
+div[class*="st-key-inv_nom"] input,
+div[class*="st-key-inv_com"] input,
+div[class*="st-key-inv_ven"] input,
+div[class*="st-key-inv_stk"] input,
+div[class*="st-key-inv_prov"] input,
+div[class*="st-key-inv_cat"] input {
+    background: #0c192a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-radius: 10px !important;
+}
+
+div[class*="st-key-inv_btn_guardar"] button,
+div[class*="st-key-ficha_guardar_"] button {
+    background: linear-gradient(135deg, #15803d, #22c55e) !important;
+    color: #f0fdf4 !important;
+    border: 2px solid #86efac !important;
+    border-radius: 999px !important;
+    font-weight: 900 !important;
+}
+div[class*="st-key-inv_btn_act"] button,
+div[class*="st-key-inv_btn_cargar"] button {
+    background: linear-gradient(135deg, #075985, #0284c7) !important;
+    color: #e0f2fe !important;
+    border: 2px solid #38bdf8 !important;
+    border-radius: 999px !important;
+    font-weight: 900 !important;
+}
+div[class*="st-key-inv_btn_limp"] button { background: #334155 !important; color: #e2e8f0 !important; border: 2px solid #94a3b8 !important; border-radius: 999px !important; font-weight: 900 !important; }
+div[class*="st-key-inv_btn_eliminar"] button,
+div[class*="st-key-ficha_eliminar_"] button { background: linear-gradient(135deg, #991b1b, #dc2626) !important; color: #fee2e2 !important; border: 2px solid #f87171 !important; border-radius: 999px !important; font-weight: 900 !important; }
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
