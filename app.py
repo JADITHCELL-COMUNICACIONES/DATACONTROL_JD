@@ -888,6 +888,58 @@ h1, h2, h3, h4, h5, h6,
     border-color: #38bdf8 !important;
     box-shadow: 0 0 0 2px rgba(56, 189, 248, .22) !important;
 }
+
+/* Cápsulas independientes para los datos del servicio, equipo, costos e
+   inventario. Cada color identifica visualmente una función diferente. */
+[class*="st-key-t_fa_"] > div,
+[class*="st-key-modelo_eq_"] > div,
+[class*="st-key-t_im_"] > div,
+[class*="st-key-t_cos_"] > div,
+[class*="st-key-t_abo_"] > div,
+[class*="st-key-material_select_"] > div,
+[class*="st-key-material_cantidad_"] > div {
+    background: linear-gradient(145deg, #10233a, #0c1b2e) !important;
+    border: 1px solid #334155 !important;
+    border-radius: 14px !important;
+    padding: 10px 12px 12px !important;
+    margin: 0 0 12px 0 !important;
+    box-shadow: 0 5px 14px rgba(8, 19, 33, .28) !important;
+}
+[class*="st-key-t_fa_"] > div { border-left: 4px solid #ef4444 !important; }
+[class*="st-key-modelo_eq_"] > div { border-left: 4px solid #a78bfa !important; }
+[class*="st-key-t_im_"] > div { border-left: 4px solid #f59e0b !important; }
+[class*="st-key-t_cos_"] > div { border-left: 4px solid #22c55e !important; }
+[class*="st-key-t_abo_"] > div { border-left: 4px solid #facc15 !important; }
+[class*="st-key-material_select_"] > div { border-left: 4px solid #38bdf8 !important; }
+[class*="st-key-material_cantidad_"] > div { border-left: 4px solid #14b8a6 !important; }
+
+[class*="st-key-t_fa_"] label { color: #fca5a5 !important; font-weight: 850 !important; }
+[class*="st-key-modelo_eq_"] label { color: #c4b5fd !important; font-weight: 850 !important; }
+[class*="st-key-t_im_"] label { color: #fcd34d !important; font-weight: 850 !important; }
+[class*="st-key-t_cos_"] label { color: #86efac !important; font-weight: 850 !important; }
+[class*="st-key-t_abo_"] label { color: #fde68a !important; font-weight: 850 !important; }
+[class*="st-key-material_select_"] label { color: #7dd3fc !important; font-weight: 850 !important; }
+[class*="st-key-material_cantidad_"] label { color: #5eead4 !important; font-weight: 850 !important; }
+
+[class*="st-key-t_fa_"] textarea,
+[class*="st-key-t_im_"] input,
+[class*="st-key-t_cos_"] input,
+[class*="st-key-t_abo_"] input,
+[class*="st-key-material_cantidad_"] input {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[class*="st-key-t_fa_"] textarea,
+[class*="st-key-modelo_eq_"] div[data-baseweb="select"],
+[class*="st-key-t_im_"] div[data-baseweb="input"],
+[class*="st-key-t_cos_"] div[data-baseweb="input"],
+[class*="st-key-t_abo_"] div[data-baseweb="input"],
+[class*="st-key-material_select_"] div[data-baseweb="select"],
+[class*="st-key-material_cantidad_"] div[data-baseweb="input"] {
+    background: #0c192a !important;
+    border: 1px solid #475569 !important;
+    border-radius: 10px !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
