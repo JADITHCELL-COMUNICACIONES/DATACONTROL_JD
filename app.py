@@ -5118,91 +5118,9 @@ if cfg['modo_taller'] == 1:
                         height=110,
                         key=f"edit_notas_{oid}",
                     )
-                with edit_col2:
-                    nuevo_costo_edit = st.number_input(
-                        "Costo total actualizado ($)",
-                        min_value=0.0,
-                        value=float(ord_data[8] or 0.0),
-                        step=5000.0,
-                        key=f"edit_costo_{oid}",
-                    )
-                    nuevo_telefono_edit = st.text_input(
-                        "Número de contacto / WhatsApp",
-                        value=str(ord_data[3] or ""),
-                        placeholder="Ej: 3001234567",
-                        key=f"edit_telefono_{oid}",
-                    )
 
-                    # Estos controles quedan debajo del teléfono, sin depender
-                    # de la altura de la cuadrícula del patrón.
-                    st.markdown("##### ⚙️ Estado y abono")
-                    estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "ESPERANDO REPUESTO"]
-                    est_actual_idx = estados_pos.index(ord_data[10]) if ord_data[10] in estados_pos else 0
-                    nuevo_estado_edit = st.selectbox(
-                        "Estado Actual",
-                        options=estados_pos,
-                        index=est_actual_idx,
-                        key=f"edit_est_{oid}",
-                        format_func=formatear_estado_selector,
-                    )
-                    st.markdown(
-                        etiqueta_estado_html(nuevo_estado_edit, "Estado seleccionado: "),
-                        unsafe_allow_html=True,
-                    )
-                    nuevo_abono_suma = st.number_input("Sumar Nuevo Abono ($)", min_value=0.0, step=5000.0, key=f"sum_abo_{oid}")
-
-                def renderizar_patron_imagen(secuencia_str, tamano=240):
-                    secuencia = "".join(c for c in str(secuencia_str or "") if c in "123456789")
-                    imagen = Image.new("RGB", (tamano, tamano), "#0b132b")
-                    dibujo = ImageDraw.Draw(imagen)
-                    puntos = {
-                        "1": (50, 50), "2": (120, 50), "3": (190, 50),
-                        "4": (50, 120), "5": (120, 120), "6": (190, 120),
-                        "7": (50, 190), "8": (120, 190), "9": (190, 190)
-                    }
-                    escala = tamano / 240
-                    puntos = {k: (int(x * escala), int(y * escala)) for k, (x, y) in puntos.items()}
-                    radio = max(12, int(18 * escala))
-                    grosor = max(2, int(5 * escala))
-                    colores_puntos = {
-                        "1": "#ef4444", "2": "#f97316", "3": "#facc15",
-                        "4": "#22c55e", "5": "#14b8a6", "6": "#06b6d4",
-                        "7": "#3b82f6", "8": "#8b5cf6", "9": "#ec4899",
-                    }
-
-                    if len(secuencia) > 1:
-                        dibujo.line(
-                            [puntos[d] for d in secuencia],
-                            fill="#38bdf8",
-                            width=grosor,
-                            joint="curve"
-                        )
-
-                    try:
-                        fuente = ImageFont.truetype("DejaVuSans-Bold.ttf", max(12, int(14 * escala)))
-                    except Exception:
-                        fuente = ImageFont.load_default()
-
-                    for numero, (x, y) in puntos.items():
-                        activo = numero in secuencia
-                        color_punto = colores_puntos.get(numero, "#38bdf8")
-                        dibujo.ellipse(
-                            (x - radio, y - radio, x + radio, y + radio),
-                            fill=color_punto if activo else "#162032",
-                            outline=color_punto if activo else "#475569",
-                            width=max(2, int(3 * escala))
-                        )
-                        caja = dibujo.textbbox((0, 0), numero, font=fuente)
-                        dibujo.text(
-                            (x - (caja[2] - caja[0]) / 2, y - (caja[3] - caja[1]) / 2 - 1),
-                            numero,
-                            fill="#000000" if activo else "#94a3b8",
-                            font=fuente
-                        )
-                    return imagen
-
-                col_pat_v1, col_pat_v2 = st.columns([1, 1])
-                with col_pat_v1:
+                    # La secuencia queda debajo de las notas, en la misma
+                    # columna izquierda, sin dejar una fila vacía a su lado.
                     patron_guardado_bd = str(ord_data[11] or "")
 
                     # Reutiliza la misma cuadrícula interactiva y la misma
@@ -5267,11 +5185,92 @@ if cfg['modo_taller'] == 1:
                         st.session_state.ficha_orden_id = int(oid)
                         st.rerun()
                     
-                with col_pat_v2:
+                with edit_col2:
+                    nuevo_costo_edit = st.number_input(
+                        "Costo total actualizado ($)",
+                        min_value=0.0,
+                        value=float(ord_data[8] or 0.0),
+                        step=5000.0,
+                        key=f"edit_costo_{oid}",
+                    )
+                    nuevo_telefono_edit = st.text_input(
+                        "Número de contacto / WhatsApp",
+                        value=str(ord_data[3] or ""),
+                        placeholder="Ej: 3001234567",
+                        key=f"edit_telefono_{oid}",
+                    )
+
+                    # Estos controles quedan debajo del teléfono, sin depender
+                    # de la altura de la cuadrícula del patrón.
+                    st.markdown("##### ⚙️ Estado y abono")
+                    estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "ESPERANDO REPUESTO"]
+                    est_actual_idx = estados_pos.index(ord_data[10]) if ord_data[10] in estados_pos else 0
+                    nuevo_estado_edit = st.selectbox(
+                        "Estado Actual",
+                        options=estados_pos,
+                        index=est_actual_idx,
+                        key=f"edit_est_{oid}",
+                        format_func=formatear_estado_selector,
+                    )
+                    st.markdown(
+                        etiqueta_estado_html(nuevo_estado_edit, "Estado seleccionado: "),
+                        unsafe_allow_html=True,
+                    )
+                    nuevo_abono_suma = st.number_input("Sumar Nuevo Abono ($)", min_value=0.0, step=5000.0, key=f"sum_abo_{oid}")
                     firma_bd_url = ord_data[14] if len(ord_data) > 14 and ord_data[14] else ""
                     if firma_bd_url and str(firma_bd_url).startswith('data:image'):
-                        st.markdown("<br>##### ✍️ Firma Registrada:", unsafe_allow_html=True)
+                        st.markdown("##### ✍️ Firma Registrada:")
                         st.image(firma_bd_url, width=220)
+
+                def renderizar_patron_imagen(secuencia_str, tamano=240):
+                    secuencia = "".join(c for c in str(secuencia_str or "") if c in "123456789")
+                    imagen = Image.new("RGB", (tamano, tamano), "#0b132b")
+                    dibujo = ImageDraw.Draw(imagen)
+                    puntos = {
+                        "1": (50, 50), "2": (120, 50), "3": (190, 50),
+                        "4": (50, 120), "5": (120, 120), "6": (190, 120),
+                        "7": (50, 190), "8": (120, 190), "9": (190, 190)
+                    }
+                    escala = tamano / 240
+                    puntos = {k: (int(x * escala), int(y * escala)) for k, (x, y) in puntos.items()}
+                    radio = max(12, int(18 * escala))
+                    grosor = max(2, int(5 * escala))
+                    colores_puntos = {
+                        "1": "#ef4444", "2": "#f97316", "3": "#facc15",
+                        "4": "#22c55e", "5": "#14b8a6", "6": "#06b6d4",
+                        "7": "#3b82f6", "8": "#8b5cf6", "9": "#ec4899",
+                    }
+
+                    if len(secuencia) > 1:
+                        dibujo.line(
+                            [puntos[d] for d in secuencia],
+                            fill="#38bdf8",
+                            width=grosor,
+                            joint="curve"
+                        )
+
+                    try:
+                        fuente = ImageFont.truetype("DejaVuSans-Bold.ttf", max(12, int(14 * escala)))
+                    except Exception:
+                        fuente = ImageFont.load_default()
+
+                    for numero, (x, y) in puntos.items():
+                        activo = numero in secuencia
+                        color_punto = colores_puntos.get(numero, "#38bdf8")
+                        dibujo.ellipse(
+                            (x - radio, y - radio, x + radio, y + radio),
+                            fill=color_punto if activo else "#162032",
+                            outline=color_punto if activo else "#475569",
+                            width=max(2, int(3 * escala))
+                        )
+                        caja = dibujo.textbbox((0, 0), numero, font=fuente)
+                        dibujo.text(
+                            (x - (caja[2] - caja[0]) / 2, y - (caja[3] - caja[1]) / 2 - 1),
+                            numero,
+                            fill="#000000" if activo else "#94a3b8",
+                            font=fuente
+                        )
+                    return imagen
 
                 col_btn_f1, col_btn_f2 = st.columns(2)
                 with col_btn_f1:
