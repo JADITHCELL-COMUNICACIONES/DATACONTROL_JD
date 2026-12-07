@@ -4431,8 +4431,6 @@ if cfg['modo_taller'] == 1:
                         key=f"edit_telefono_{oid}",
                     )
 
-                st.markdown("<br>##### 🔑 Seguridad (PIN, Patrón o Contraseña)")
-                
                 def renderizar_patron_imagen(secuencia_str, tamano=240):
                     secuencia = "".join(c for c in str(secuencia_str or "") if c in "123456789")
                     imagen = Image.new("RGB", (tamano, tamano), "#0b132b")
