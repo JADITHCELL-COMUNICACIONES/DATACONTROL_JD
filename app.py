@@ -5388,8 +5388,8 @@ if st.session_state.modulo_principal_activo == "configuracion":
     st.subheader("⚙️ Configuración del Negocio")
     
     st.markdown('<div class="jd-card-inner">', unsafe_allow_html=True)
-    st.markdown("##### 🟩 Estado de la Licencia")
-    st.info("**Licencia Profesional Activa** — Quedan **336 días** restantes de servicio ininterrumpido.")
+    st.markdown("##### 🏢 Identificación del sistema")
+    st.info("**Creado por JADITHCELL COMUNICACIONES**")
     st.markdown('</div>', unsafe_allow_html=True)
 
     c_empresa = st.text_input("Nombre de la Empresa", value=cfg['empresa'], key="cfg_emp")
@@ -5503,4 +5503,4 @@ if st.session_state.modulo_principal_activo == "configuracion":
     st.markdown('</div>', unsafe_allow_html=True)
 
 # --- BARRA INFERIOR/ESTADO ---
-st.markdown(f'<div class="status-bar">🟩 LICENCIA PROFESIONAL ACTIVA (Quedan 336 días)</div>', unsafe_allow_html=True)
+st.markdown('<div class="status-bar">🏢 Creado por JADITHCELL COMUNICACIONES</div>', unsafe_allow_html=True)
