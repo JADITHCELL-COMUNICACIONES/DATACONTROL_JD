@@ -1002,6 +1002,67 @@ h1, h2, h3, h4, h5, h6,
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
 }
+
+/* Versión completa de las cápsulas: el fondo, el borde y el resplandor usan
+   el color asignado a cada control, igual que PIN o contraseña. */
+div[class*="st-key-producto_adicional_ficha_"],
+div[class*="st-key-cantidad_adicional_ficha_"],
+div[class*="st-key-edit_falla_"],
+div[class*="st-key-edit_novedad_"],
+div[class*="st-key-edit_costo_"],
+div[class*="st-key-edit_telefono_"],
+div[class*="st-key-edit_notas_"],
+div[class*="st-key-sum_abo_"],
+div[class*="st-key-edit_est_"] {
+    padding: 8px 10px 10px !important;
+    margin: 8px 0 !important;
+    border-radius: 12px !important;
+}
+div[class*="st-key-producto_adicional_ficha_"] {
+    border: 2px solid #38bdf8 !important;
+    background: linear-gradient(145deg, #164e73, #0c304b) !important;
+    box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-cantidad_adicional_ficha_"] {
+    border: 2px solid #14b8a6 !important;
+    background: linear-gradient(145deg, #115e59, #0b3736) !important;
+    box-shadow: 0 0 0 2px rgba(20,184,166,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-edit_falla_"] {
+    border: 2px solid #ef4444 !important;
+    background: linear-gradient(145deg, #641f2b, #35131d) !important;
+    box-shadow: 0 0 0 2px rgba(239,68,68,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-edit_novedad_"] {
+    border: 2px solid #f97316 !important;
+    background: linear-gradient(145deg, #713315, #3c1d0e) !important;
+    box-shadow: 0 0 0 2px rgba(249,115,22,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-edit_costo_"] {
+    border: 2px solid #22c55e !important;
+    background: linear-gradient(145deg, #14532d, #0b3020) !important;
+    box-shadow: 0 0 0 2px rgba(34,197,94,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-edit_telefono_"] {
+    border: 2px solid #06b6d4 !important;
+    background: linear-gradient(145deg, #164e63, #0c2e3b) !important;
+    box-shadow: 0 0 0 2px rgba(6,182,212,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-edit_notas_"] {
+    border: 2px solid #8b5cf6 !important;
+    background: linear-gradient(145deg, #4c1d95, #2e1065) !important;
+    box-shadow: 0 0 0 2px rgba(139,92,246,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-sum_abo_"] {
+    border: 2px solid #facc15 !important;
+    background: linear-gradient(145deg, #713f12, #3b240c) !important;
+    box-shadow: 0 0 0 2px rgba(250,204,21,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-edit_est_"] {
+    border: 2px solid #a78bfa !important;
+    background: linear-gradient(145deg, #4c1d95, #2e1065) !important;
+    box-shadow: 0 0 0 2px rgba(167,139,250,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
