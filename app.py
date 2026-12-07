@@ -940,6 +940,68 @@ h1, h2, h3, h4, h5, h6,
     border: 1px solid #475569 !important;
     border-radius: 10px !important;
 }
+
+/* Cápsulas del Banco de Reparación. Los colores distinguen materiales,
+   diagnóstico, costos, comunicación, notas y control de estado. */
+[class*="st-key-producto_adicional_ficha_"] > div,
+[class*="st-key-cantidad_adicional_ficha_"] > div,
+[class*="st-key-edit_falla_"] > div,
+[class*="st-key-edit_novedad_"] > div,
+[class*="st-key-edit_costo_"] > div,
+[class*="st-key-edit_telefono_"] > div,
+[class*="st-key-edit_notas_"] > div,
+[class*="st-key-sum_abo_"] > div,
+[class*="st-key-edit_est_"] > div {
+    background: linear-gradient(145deg, #10233a, #0c1b2e) !important;
+    border: 1px solid #334155 !important;
+    border-radius: 14px !important;
+    padding: 10px 12px 12px !important;
+    margin: 0 0 12px 0 !important;
+    box-shadow: 0 5px 14px rgba(8, 19, 33, .28) !important;
+}
+[class*="st-key-producto_adicional_ficha_"] > div { border-left: 4px solid #38bdf8 !important; }
+[class*="st-key-cantidad_adicional_ficha_"] > div { border-left: 4px solid #14b8a6 !important; }
+[class*="st-key-edit_falla_"] > div { border-left: 4px solid #ef4444 !important; }
+[class*="st-key-edit_novedad_"] > div { border-left: 4px solid #f97316 !important; }
+[class*="st-key-edit_costo_"] > div { border-left: 4px solid #22c55e !important; }
+[class*="st-key-edit_telefono_"] > div { border-left: 4px solid #06b6d4 !important; }
+[class*="st-key-edit_notas_"] > div { border-left: 4px solid #8b5cf6 !important; }
+[class*="st-key-sum_abo_"] > div { border-left: 4px solid #facc15 !important; }
+[class*="st-key-edit_est_"] > div { border-left: 4px solid #a78bfa !important; }
+
+[class*="st-key-producto_adicional_ficha_"] label { color: #7dd3fc !important; font-weight: 850 !important; }
+[class*="st-key-cantidad_adicional_ficha_"] label { color: #5eead4 !important; font-weight: 850 !important; }
+[class*="st-key-edit_falla_"] label { color: #fca5a5 !important; font-weight: 850 !important; }
+[class*="st-key-edit_novedad_"] label { color: #fdba74 !important; font-weight: 850 !important; }
+[class*="st-key-edit_costo_"] label { color: #86efac !important; font-weight: 850 !important; }
+[class*="st-key-edit_telefono_"] label { color: #67e8f9 !important; font-weight: 850 !important; }
+[class*="st-key-edit_notas_"] label { color: #c4b5fd !important; font-weight: 850 !important; }
+[class*="st-key-sum_abo_"] label { color: #fde68a !important; font-weight: 850 !important; }
+[class*="st-key-edit_est_"] label { color: #d8b4fe !important; font-weight: 850 !important; }
+
+[class*="st-key-producto_adicional_ficha_"] div[data-baseweb="select"],
+[class*="st-key-cantidad_adicional_ficha_"] div[data-baseweb="input"],
+[class*="st-key-edit_falla_"] textarea,
+[class*="st-key-edit_novedad_"] textarea,
+[class*="st-key-edit_costo_"] div[data-baseweb="input"],
+[class*="st-key-edit_telefono_"] div[data-baseweb="input"],
+[class*="st-key-edit_notas_"] textarea,
+[class*="st-key-sum_abo_"] div[data-baseweb="input"],
+[class*="st-key-edit_est_"] div[data-baseweb="select"] {
+    background: #0c192a !important;
+    border: 1px solid #475569 !important;
+    border-radius: 10px !important;
+}
+[class*="st-key-cantidad_adicional_ficha_"] input,
+[class*="st-key-edit_falla_"] textarea,
+[class*="st-key-edit_novedad_"] textarea,
+[class*="st-key-edit_costo_"] input,
+[class*="st-key-edit_telefono_"] input,
+[class*="st-key-edit_notas_"] textarea,
+[class*="st-key-sum_abo_"] input {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
