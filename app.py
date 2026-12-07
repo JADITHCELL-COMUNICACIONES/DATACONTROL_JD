@@ -1377,6 +1377,29 @@ div[class*="st-key-t_pat_"] input {
     border: 2px solid #a78bfa !important;
     font-weight: 800 !important;
 }
+div[class*="st-key-pin_contrasena_edit_"] {
+    margin: 8px 0 !important;
+    padding: 8px 10px 10px !important;
+    border: 2px solid #c084fc !important;
+    border-radius: 12px !important;
+    background: linear-gradient(145deg, #4c1d95, #2e1065) !important;
+    box-shadow: 0 0 0 2px rgba(192,132,252,.14), 0 6px 16px rgba(0,0,0,.18) !important;
+}
+div[class*="st-key-pin_contrasena_edit_"] label,
+div[class*="st-key-pin_contrasena_edit_"] label p,
+div[class*="st-key-pin_contrasena_edit_"] label span {
+    color: #f3e8ff !important;
+    -webkit-text-fill-color: #f3e8ff !important;
+    font-weight: 900 !important;
+}
+div[class*="st-key-pin_contrasena_edit_"] input {
+    background: #faf5ff !important;
+    color: #2e1065 !important;
+    -webkit-text-fill-color: #2e1065 !important;
+    caret-color: #2e1065 !important;
+    border: 2px solid #c084fc !important;
+    font-weight: 800 !important;
+}
 
 /* Acciones de evidencias: dos cápsulas independientes y fáciles de identificar. */
 div[class*="st-key-ver_evidencias_"] button {
@@ -4484,6 +4507,27 @@ if cfg['modo_taller'] == 1:
                         unsafe_allow_html=True,
                     )
                     st.caption("Dibuja nuevamente sobre la cuadrícula para modificar el patrón.")
+                    pin_edit_key = f"pin_contrasena_edit_{oid}"
+                    pin_edit_cargado_key = f"pin_contrasena_cargado_{oid}"
+                    # Las contraseñas textuales o con 0 se muestran aquí; los
+                    # patrones numéricos continúan cargándose en la cuadrícula.
+                    valor_pin_inicial = (
+                        patron_guardado_bd
+                        if patron_guardado_bd and (
+                            any(c not in "123456789" for c in patron_guardado_bd)
+                            or len(patron_guardado_bd) < 3
+                        )
+                        else ""
+                    )
+                    if st.session_state.get(pin_edit_cargado_key) != valor_pin_inicial:
+                        st.session_state[pin_edit_key] = valor_pin_inicial
+                        st.session_state[pin_edit_cargado_key] = valor_pin_inicial
+                    pin_contrasena_edit = st.text_input(
+                        "PIN o contraseña (si no usa patrón)",
+                        placeholder="Ejemplo: 2580 o contraseña del equipo",
+                        key=pin_edit_key,
+                        help="Escriba aquí el PIN o contraseña para reemplazar el patrón al guardar.",
+                    )
                     patron_dibujado_edit = pattern_drawer_component(
                         sequence=st.session_state[patron_edit_key],
                         reset_token=st.session_state[patron_edit_reset_key],
@@ -4497,6 +4541,8 @@ if cfg['modo_taller'] == 1:
                         )
                         st.session_state[patron_edit_key] = nuevo_patron_edit
                     st.caption(f"Secuencia actual: {nuevo_patron_edit or '—'}")
+                    seguridad_final_edit = pin_contrasena_edit.strip() or nuevo_patron_edit
+                    st.caption("Al guardar, se usará el PIN/contraseña si está escrito; de lo contrario, se guardará el patrón.")
                     if st.button("🧹 Limpiar patrón", key=f"limpiar_patron_edit_{oid}", use_container_width=True):
                         st.session_state[patron_edit_key] = ""
                         st.session_state[patron_edit_reset_key] += 1
@@ -4560,7 +4606,7 @@ if cfg['modo_taller'] == 1:
                                     float(nuevo_costo_edit),
                                     nuevo_telefono_edit.strip(),
                                     nuevas_notas_edit.strip(),
-                                    nuevo_patron_edit,
+                                    seguridad_final_edit,
                                     nuevo_estado_edit,
                                     total_final_abono,
                                     oid,
