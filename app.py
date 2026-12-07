@@ -1408,6 +1408,89 @@ div[class*="st-key-filtro_cedula_cliente"] input {
     -webkit-text-fill-color: #ffffff !important;
     border-radius: 10px !important;
 }
+
+/* Organización visual de Registrar Nueva Orden de Servicio. Mantiene el DOM
+   y la lógica intactos, pero separa cada etapa del flujo como una tarjeta. */
+[class*="st-key-orden_bloque_principal_"] {
+    background: linear-gradient(145deg, rgba(16,35,58,.72), rgba(8,19,33,.72)) !important;
+    border: 1px solid #2a3c54 !important;
+    border-radius: 16px !important;
+    padding: 8px !important;
+    margin: 12px 0 16px !important;
+}
+[class*="st-key-orden_bloque_principal_"] > div[data-testid="stHorizontalBlock"] {
+    gap: 14px !important;
+    align-items: flex-start !important;
+}
+[class*="st-key-orden_bloque_principal_"] > div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+    background: rgba(12,25,42,.72) !important;
+    border: 1px solid rgba(71,85,105,.72) !important;
+    border-radius: 14px !important;
+    padding: 12px 12px 6px !important;
+    min-height: 100% !important;
+}
+[class*="st-key-orden_seccion_materiales_"] ,
+[class*="st-key-orden_seccion_seguridad_"] ,
+[class*="st-key-orden_seccion_firma_"] ,
+[class*="st-key-orden_seccion_final_"] {
+    background: linear-gradient(145deg, rgba(16,35,58,.94), rgba(12,25,42,.94)) !important;
+    border: 1px solid #2a3c54 !important;
+    border-radius: 16px !important;
+    padding: 14px !important;
+    margin: 14px 0 !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,.16) !important;
+}
+[class*="st-key-orden_seccion_materiales_"] { border-top: 3px solid #38bdf8 !important; }
+[class*="st-key-orden_seccion_seguridad_"] { border-top: 3px solid #a78bfa !important; }
+[class*="st-key-orden_seccion_firma_"] { border-top: 3px solid #f59e0b !important; }
+[class*="st-key-orden_seccion_final_"] { border-top: 3px solid #22c55e !important; }
+
+/* Aplicación directa a los bloques reales del formulario. */
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-t_ced_"]) {
+    gap: 14px !important;
+    align-items: flex-start !important;
+    padding: 8px !important;
+    margin: 10px 0 16px !important;
+    border: 1px solid #2a3c54 !important;
+    border-radius: 16px !important;
+    background: linear-gradient(145deg, rgba(16,35,58,.72), rgba(8,19,33,.72)) !important;
+}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-t_ced_"]) > div[data-testid="column"] {
+    background: rgba(12,25,42,.72) !important;
+    border: 1px solid rgba(71,85,105,.72) !important;
+    border-radius: 14px !important;
+    padding: 12px 12px 6px !important;
+}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-material_select_"]) {
+    gap: 12px !important;
+    padding: 8px !important;
+    margin: 4px 0 10px !important;
+    border-radius: 12px !important;
+    background: rgba(8,19,33,.42) !important;
+}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-t_pat_"]) {
+    gap: 14px !important;
+    align-items: flex-start !important;
+    padding: 8px !important;
+    border-radius: 12px !important;
+    background: rgba(49,46,129,.16) !important;
+}
+div[data-testid="stHorizontalBlock"]:has([class*="st-key-signature_pad_"]) {
+    gap: 14px !important;
+    align-items: flex-start !important;
+    padding: 8px !important;
+    border-radius: 12px !important;
+    background: rgba(245,158,11,.10) !important;
+}
+@media (max-width: 900px) {
+    div[data-testid="stHorizontalBlock"]:has([class*="st-key-t_ced_"]) {
+        padding: 6px !important;
+        gap: 8px !important;
+    }
+    div[data-testid="stHorizontalBlock"]:has([class*="st-key-t_ced_"]) > div[data-testid="column"] {
+        padding: 8px 7px 4px !important;
+    }
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
