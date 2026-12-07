@@ -5133,6 +5133,24 @@ if cfg['modo_taller'] == 1:
                         key=f"edit_telefono_{oid}",
                     )
 
+                    # Estos controles quedan debajo del teléfono, sin depender
+                    # de la altura de la cuadrícula del patrón.
+                    st.markdown("##### ⚙️ Estado y abono")
+                    estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "ESPERANDO REPUESTO"]
+                    est_actual_idx = estados_pos.index(ord_data[10]) if ord_data[10] in estados_pos else 0
+                    nuevo_estado_edit = st.selectbox(
+                        "Estado Actual",
+                        options=estados_pos,
+                        index=est_actual_idx,
+                        key=f"edit_est_{oid}",
+                        format_func=formatear_estado_selector,
+                    )
+                    st.markdown(
+                        etiqueta_estado_html(nuevo_estado_edit, "Estado seleccionado: "),
+                        unsafe_allow_html=True,
+                    )
+                    nuevo_abono_suma = st.number_input("Sumar Nuevo Abono ($)", min_value=0.0, step=5000.0, key=f"sum_abo_{oid}")
+
                 def renderizar_patron_imagen(secuencia_str, tamano=240):
                     secuencia = "".join(c for c in str(secuencia_str or "") if c in "123456789")
                     imagen = Image.new("RGB", (tamano, tamano), "#0b132b")
@@ -5254,22 +5272,6 @@ if cfg['modo_taller'] == 1:
                     if firma_bd_url and str(firma_bd_url).startswith('data:image'):
                         st.markdown("<br>##### ✍️ Firma Registrada:", unsafe_allow_html=True)
                         st.image(firma_bd_url, width=220)
-
-                    st.markdown("##### ⚙️ Estado y abono")
-                    estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "ESPERANDO REPUESTO"]
-                    est_actual_idx = estados_pos.index(ord_data[10]) if ord_data[10] in estados_pos else 0
-                    nuevo_estado_edit = st.selectbox(
-                        "Estado Actual",
-                        options=estados_pos,
-                        index=est_actual_idx,
-                        key=f"edit_est_{oid}",
-                        format_func=formatear_estado_selector,
-                    )
-                    st.markdown(
-                        etiqueta_estado_html(nuevo_estado_edit, "Estado seleccionado: "),
-                        unsafe_allow_html=True,
-                    )
-                    nuevo_abono_suma = st.number_input("Sumar Nuevo Abono ($)", min_value=0.0, step=5000.0, key=f"sum_abo_{oid}")
 
                 col_btn_f1, col_btn_f2 = st.columns(2)
                 with col_btn_f1:
