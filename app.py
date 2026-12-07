@@ -241,7 +241,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-VERSION_ACTUAL = "1.8.58"
+VERSION_ACTUAL = "5.0"
 
 TAMANO_LETRA_IMPRESION = "14px"
 INTERLINEADO_IMPRESION = "1.35"
