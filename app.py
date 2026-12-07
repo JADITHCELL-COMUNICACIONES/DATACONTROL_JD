@@ -1370,6 +1370,44 @@ div[class*="st-key-descargar_historial_ventas"] button {
     font-weight: 900 !important;
     box-shadow: 0 0 0 2px rgba(250,204,21,.16), 0 6px 16px rgba(0,0,0,.18) !important;
 }
+
+/* Filtros encapsulados del módulo Servicios / Banco de Reparación. */
+div[class*="st-key-filtro_numero_orden"],
+div[class*="st-key-filtro_nombre_cliente"],
+div[class*="st-key-filtro_cedula_cliente"] {
+    padding: 8px 10px 10px !important;
+    margin: 7px 0 !important;
+    border-radius: 12px !important;
+    border: 2px solid #475569 !important;
+    background: linear-gradient(145deg, #10233a, #0c1b2e) !important;
+    box-shadow: 0 0 0 2px rgba(71,85,105,.14), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-filtro_numero_orden"] {
+    border-color: #38bdf8 !important;
+    background: linear-gradient(145deg, #164e73, #0c304b) !important;
+    box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-filtro_nombre_cliente"] {
+    border-color: #a78bfa !important;
+    background: linear-gradient(145deg, #4c1d95, #2e1065) !important;
+    box-shadow: 0 0 0 2px rgba(167,139,250,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-filtro_cedula_cliente"] {
+    border-color: #f59e0b !important;
+    background: linear-gradient(145deg, #713f12, #3b240c) !important;
+    box-shadow: 0 0 0 2px rgba(245,158,11,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-filtro_numero_orden"] label { color: #7dd3fc !important; font-weight: 850 !important; }
+div[class*="st-key-filtro_nombre_cliente"] label { color: #c4b5fd !important; font-weight: 850 !important; }
+div[class*="st-key-filtro_cedula_cliente"] label { color: #fde68a !important; font-weight: 850 !important; }
+div[class*="st-key-filtro_numero_orden"] input,
+div[class*="st-key-filtro_nombre_cliente"] input,
+div[class*="st-key-filtro_cedula_cliente"] input {
+    background: #0c192a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-radius: 10px !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
