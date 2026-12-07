@@ -1063,6 +1063,79 @@ div[class*="st-key-edit_est_"] {
     background: linear-gradient(145deg, #4c1d95, #2e1065) !important;
     box-shadow: 0 0 0 2px rgba(167,139,250,.16), 0 8px 20px rgba(0,0,0,.20) !important;
 }
+
+/* Cápsulas completas del Módulo de Venta: cliente, productos, cobro y
+   datos técnicos quedan diferenciados sin modificar el flujo de la venta. */
+div[class*="st-key-v_ced_"],
+div[class*="st-key-v_nom_"],
+div[class*="st-key-v_tel_"],
+div[class*="st-key-v_cod_busc_"],
+div[class*="st-key-v_sel_nom_"],
+div[class*="st-key-v_cant_num_"],
+div[class*="st-key-edit_precio_"],
+div[class*="st-key-v_txt_notas_"],
+div[class*="st-key-v_num_recibido_"],
+div[class*="st-key-v_imei1_input_"],
+div[class*="st-key-v_imei2_input_"] {
+    padding: 8px 10px 10px !important;
+    margin: 6px 0 !important;
+    border-radius: 12px !important;
+    border: 2px solid #475569 !important;
+    background: linear-gradient(145deg, #10233a, #0c1b2e) !important;
+    box-shadow: 0 0 0 2px rgba(71,85,105,.14), 0 6px 16px rgba(0,0,0,.18) !important;
+}
+div[class*="st-key-v_ced_"],
+div[class*="st-key-v_nom_"],
+div[class*="st-key-v_tel_"] {
+    border-color: #38bdf8 !important;
+    background: linear-gradient(145deg, #164e73, #0c304b) !important;
+    box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 6px 16px rgba(0,0,0,.18) !important;
+}
+div[class*="st-key-v_cod_busc_"] { border-color: #06b6d4 !important; background: linear-gradient(145deg, #164e63, #0c2e3b) !important; }
+div[class*="st-key-v_sel_nom_"] { border-color: #3b82f6 !important; background: linear-gradient(145deg, #1e3a8a, #172554) !important; }
+div[class*="st-key-v_cant_num_"] { border-color: #14b8a6 !important; background: linear-gradient(145deg, #115e59, #0b3736) !important; }
+div[class*="st-key-edit_precio_"] { border-color: #22c55e !important; background: linear-gradient(145deg, #14532d, #0b3020) !important; }
+div[class*="st-key-v_txt_notas_"] { border-color: #8b5cf6 !important; background: linear-gradient(145deg, #4c1d95, #2e1065) !important; }
+div[class*="st-key-v_num_recibido_"] { border-color: #facc15 !important; background: linear-gradient(145deg, #713f12, #3b240c) !important; }
+div[class*="st-key-v_imei1_input_"],
+div[class*="st-key-v_imei2_input_"] { border-color: #f97316 !important; background: linear-gradient(145deg, #713315, #3c1d0e) !important; }
+
+div[class*="st-key-v_ced_"] input,
+div[class*="st-key-v_nom_"] input,
+div[class*="st-key-v_tel_"] input,
+div[class*="st-key-v_cod_busc_"] input,
+div[class*="st-key-v_sel_nom_"] div[data-baseweb="select"],
+div[class*="st-key-v_cant_num_"] input,
+div[class*="st-key-edit_precio_"] input,
+div[class*="st-key-v_txt_notas_"] textarea,
+div[class*="st-key-v_num_recibido_"] input,
+div[class*="st-key-v_imei1_input_"] input,
+div[class*="st-key-v_imei2_input_"] input {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background: #0c192a !important;
+    border-radius: 10px !important;
+}
+div[class*="st-key-v_ced_"] input,
+div[class*="st-key-v_nom_"] input,
+div[class*="st-key-v_tel_"] input { border-color: #38bdf8 !important; }
+div[class*="st-key-v_cod_busc_"] input { border-color: #06b6d4 !important; }
+div[class*="st-key-v_sel_nom_"] div[data-baseweb="select"] { border-color: #3b82f6 !important; }
+div[class*="st-key-v_cant_num_"] input { border-color: #14b8a6 !important; }
+div[class*="st-key-edit_precio_"] input { border-color: #22c55e !important; }
+div[class*="st-key-v_txt_notas_"] textarea { border-color: #8b5cf6 !important; }
+div[class*="st-key-v_num_recibido_"] input { border-color: #facc15 !important; }
+div[class*="st-key-v_imei1_input_"] input,
+div[class*="st-key-v_imei2_input_"] input { border-color: #f97316 !important; }
+
+div[class*="st-key-v_btn_procesar_venta"] button {
+    background: linear-gradient(135deg, #15803d, #22c55e) !important;
+    color: #f0fdf4 !important;
+    border: 2px solid #86efac !important;
+    border-radius: 999px !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(34,197,94,.16), 0 6px 16px rgba(34,197,94,.24) !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
