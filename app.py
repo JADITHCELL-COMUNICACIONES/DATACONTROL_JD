@@ -842,6 +842,52 @@ h1, h2, h3, h4, h5, h6,
     font-size: 13px !important;
     letter-spacing: .01em;
 }
+
+/* Cápsulas de datos del cliente en Crear Orden de Servicio. Se usan selectores
+   por parte de la clase dinámica para que funcionen con cualquier contador de
+   formulario y en equipos de escritorio, tabletas y teléfonos. */
+[class*="st-key-t_ced_"] > div,
+[class*="st-key-t_cli_"] > div,
+[class*="st-key-t_tel_"] > div,
+[class*="st-key-t_dir_"] > div {
+    background: linear-gradient(145deg, #102b43, #0c1f34) !important;
+    border: 1px solid #2b7897 !important;
+    border-left: 4px solid #38bdf8 !important;
+    border-radius: 14px !important;
+    padding: 10px 12px 12px !important;
+    margin: 0 0 12px 0 !important;
+    box-shadow: 0 5px 14px rgba(8, 19, 33, .28) !important;
+}
+[class*="st-key-t_ced_"] label,
+[class*="st-key-t_cli_"] label,
+[class*="st-key-t_tel_"] label,
+[class*="st-key-t_dir_"] label {
+    color: #7dd3fc !important;
+    font-weight: 850 !important;
+    letter-spacing: .01em !important;
+}
+[class*="st-key-t_ced_"] input,
+[class*="st-key-t_cli_"] input,
+[class*="st-key-t_tel_"] input,
+[class*="st-key-t_dir_"] input {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+[class*="st-key-t_ced_"] div[data-baseweb="input"],
+[class*="st-key-t_cli_"] div[data-baseweb="input"],
+[class*="st-key-t_tel_"] div[data-baseweb="input"],
+[class*="st-key-t_dir_"] div[data-baseweb="input"] {
+    background: #0c192a !important;
+    border: 1px solid #3b7190 !important;
+    border-radius: 10px !important;
+}
+[class*="st-key-t_ced_"] div[data-baseweb="input"]:focus-within,
+[class*="st-key-t_cli_"] div[data-baseweb="input"]:focus-within,
+[class*="st-key-t_tel_"] div[data-baseweb="input"]:focus-within,
+[class*="st-key-t_dir_"] div[data-baseweb="input"]:focus-within {
+    border-color: #38bdf8 !important;
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, .22) !important;
+}
 .val-subtotal,
 .val-total {
     font-family: Consolas, "Courier New", monospace !important;
