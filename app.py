@@ -4475,10 +4475,6 @@ if cfg['modo_taller'] == 1:
                 else:
                     st.error("Cliente, modelo del equipo y falla son requeridos.")
         
-        with col_btn_reg2:
-            if st.button("🛠️ Ver Servicios", use_container_width=True, key=f"btn_ir_servicios_{fc}"):
-                st.rerun()
-
         whatsapp_nueva_orden = st.session_state.pop("whatsapp_nueva_orden", None)
         if whatsapp_nueva_orden:
             st.markdown(
