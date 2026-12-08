@@ -241,7 +241,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-VERSION_ACTUAL = "5.0"
+VERSION_ACTUAL = "1.8.58"
 
 TAMANO_LETRA_IMPRESION = "14px"
 INTERLINEADO_IMPRESION = "1.35"
@@ -829,6 +829,82 @@ div[data-testid="stForm"] {
     border: 1px solid rgba(42,60,84,.75) !important;
     border-radius: 10px !important;
     padding: 12px !important;
+}
+
+/* Pantalla de acceso seguro: misma identidad visual de las demás secciones. */
+div[data-testid="stForm"]:has(input[type="password"]) {
+    background:
+        radial-gradient(circle at 88% 8%, rgba(75,208,220,.12), transparent 30%),
+        linear-gradient(145deg, #122640 0%, #0c192a 100%) !important;
+    border: 1px solid rgba(75,208,220,.55) !important;
+    border-radius: 20px !important;
+    padding: 24px 24px 20px !important;
+    box-shadow: 0 0 0 1px rgba(52,127,240,.18), 0 18px 42px rgba(1,8,20,.42) !important;
+}
+div[data-testid="stForm"]:has(input[type="password"]) label {
+    color: #bfefff !important;
+    font-weight: 800 !important;
+    letter-spacing: .02em !important;
+}
+div[data-testid="stForm"]:has(input[type="password"]) input {
+    background: #081321 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1px solid #31516e !important;
+    border-radius: 12px !important;
+    padding: 11px 13px !important;
+}
+div[data-testid="stForm"]:has(input[type="password"]) input:focus {
+    border-color: #4bd0dc !important;
+    box-shadow: 0 0 0 2px rgba(75,208,220,.18) !important;
+}
+div[data-testid="stForm"]:has(input[type="password"]) button[kind="primaryFormSubmit"] {
+    background: linear-gradient(135deg, #1cab7a, #12865f) !important;
+    border: 1px solid #6ee7b7 !important;
+    border-radius: 999px !important;
+    color: #ffffff !important;
+    font-weight: 900 !important;
+    letter-spacing: .02em !important;
+    min-height: 46px !important;
+    box-shadow: 0 7px 18px rgba(28,171,122,.24) !important;
+}
+div[data-testid="stForm"]:has(input[type="password"]) button[kind="primaryFormSubmit"]:hover {
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+}
+.login-brand {
+    text-align: center;
+    margin: 0 auto 16px;
+}
+.login-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #164e63, #12304b);
+    border: 2px solid #4bd0dc;
+    box-shadow: 0 0 0 5px rgba(75,208,220,.10), 0 10px 24px rgba(1,8,20,.30);
+    font-size: 32px;
+}
+.login-brand-title {
+    color: #edf4fb;
+    margin: 12px 0 3px;
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: .02em;
+}
+.login-brand-subtitle {
+    color: #9aadc2;
+    margin: 0;
+    font-size: 13px;
+}
+.login-footnote {
+    color: #64748b;
+    text-align: center;
+    font-size: 11px;
+    margin-top: 12px;
 }
 
 /* Encabezados y etiquetas visuales */
@@ -2307,15 +2383,24 @@ es_seguimiento_publico = bool(token_seguimiento_publico)
 if 'autenticado' not in st.session_state:
     st.session_state.autenticado = False
 if not st.session_state.autenticado and not es_seguimiento_publico:
-    st.markdown("<br><br>", unsafe_allow_html=True)
-    st.markdown("<h2 style='text-align: center; color: #38bdf8;'>🔐 DATACONTROL JD - ACCESO SEGURO</h2>", unsafe_allow_html=True)
+    st.markdown("<br>", unsafe_allow_html=True)
     col_l1, col_l2, col_l3 = st.columns([1, 1.5, 1])
     with col_l2:
         st.markdown('<div class="jd-card">', unsafe_allow_html=True)
+        st.markdown(
+            """
+            <div class="login-brand">
+                <div class="login-brand-mark">🔐</div>
+                <div class="login-brand-title">DATACONTROL JD</div>
+                <p class="login-brand-subtitle">Acceso seguro al sistema de gestión</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         with st.form(key="form_login"):
             usuario_ingresado = st.text_input("Usuario", value="JADITHCELL")
             password_ingresado = st.text_input("Contraseña", type="password", value="19892026")
-            btn_ingresar = st.form_submit_button("Ingresar al Sistema", type="primary", use_container_width=True)
+            btn_ingresar = st.form_submit_button("🔓  Ingresar al Sistema", type="primary", use_container_width=True)
             
             if btn_ingresar:
                 if usuario_ingresado == "JADITHCELL" and password_ingresado == "19892026":
@@ -2323,6 +2408,10 @@ if not st.session_state.autenticado and not es_seguimiento_publico:
                     st.rerun()
                 else:
                     st.error("Usuario o contraseña incorrectos.")
+        st.markdown(
+            '<div class="login-footnote">Sesión protegida · DATACONTROL JD</div>',
+            unsafe_allow_html=True,
+        )
         st.markdown('</div>', unsafe_allow_html=True)
     st.stop()
 elif st.session_state.autenticado:
