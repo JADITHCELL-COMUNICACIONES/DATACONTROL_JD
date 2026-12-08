@@ -2101,6 +2101,38 @@ div[data-testid="stTextArea"] textarea::placeholder {
     opacity: 1 !important;
 }
 
+/* Evidencias de ingreso: cápsula visual acorde con el nuevo formulario. */
+div[class*="st-key-fotos_ingreso_"] {
+    padding: 12px 14px 14px !important;
+    margin: 12px 0 14px !important;
+    border: 2px solid #f59e0b !important;
+    border-radius: 15px !important;
+    background: linear-gradient(145deg, #713315, #3c1d0e) !important;
+    box-shadow: 0 0 0 2px rgba(245,158,11,.14), 0 8px 20px rgba(0,0,0,.22) !important;
+}
+div[class*="st-key-fotos_ingreso_"] label {
+    color: #fde68a !important;
+    font-weight: 900 !important;
+    letter-spacing: .01em !important;
+}
+div[class*="st-key-fotos_ingreso_"] [data-testid="stFileUploaderDropzone"] {
+    background: rgba(8,19,33,.72) !important;
+    border: 1px dashed #fbbf24 !important;
+    border-radius: 11px !important;
+    padding: 10px !important;
+}
+div[class*="st-key-fotos_ingreso_"] [data-testid="stFileUploaderDropzone"] small,
+div[class*="st-key-fotos_ingreso_"] [data-testid="stFileUploaderDropzone"] span {
+    color: #fef3c7 !important;
+}
+div[class*="st-key-fotos_ingreso_"] [data-testid="stFileUploaderDropzone"] button {
+    background: linear-gradient(135deg, #f59e0b, #c2410c) !important;
+    border: 1px solid #fde68a !important;
+    border-radius: 999px !important;
+    color: #ffffff !important;
+    font-weight: 900 !important;
+}
+
 /* Tablas y datos */
 div[data-testid="stDataFrame"],
 div[data-testid="stTable"] {
