@@ -931,10 +931,10 @@ div[class*="st-key-t_btn_save_"] {
 }
 div[class*="st-key-t_btn_save_"] button {
     width: auto !important;
-    min-width: 190px !important;
-    max-width: 250px !important;
+    min-width: 205px !important;
+    max-width: 235px !important;
     margin: 0 auto !important;
-    padding: 10px 22px !important;
+    padding: 11px 20px !important;
     border-radius: 999px !important;
     background: linear-gradient(135deg, #1cab7a, #12865f) !important;
     border: 2px solid #6ee7b7 !important;
@@ -942,7 +942,7 @@ div[class*="st-key-t_btn_save_"] button {
     -webkit-text-fill-color: #ffffff !important;
     font-weight: 900 !important;
     letter-spacing: .02em !important;
-    box-shadow: 0 7px 18px rgba(28,171,122,.28) !important;
+    box-shadow: 0 0 0 2px rgba(110,231,183,.10), 0 7px 18px rgba(28,171,122,.28) !important;
 }
 div[class*="st-key-t_btn_save_"] button:hover {
     filter: brightness(1.12) !important;
@@ -4349,7 +4349,7 @@ if cfg['modo_taller'] == 1:
         st.markdown("<br>", unsafe_allow_html=True)
         col_btn_reg_left, col_btn_reg1, col_btn_reg_right = st.columns([2, 1, 2])
         with col_btn_reg1:
-            if st.button("💾 Guardar Orden", type="primary", use_container_width=True, key=f"t_btn_save_{fc}"):
+            if st.button("💾  GUARDAR ORDEN", type="secondary", use_container_width=True, key=f"t_btn_save_{fc}"):
                 patron_guardar = ot_patron_txt.strip() if ot_patron_txt else st.session_state.patron_secuencia.strip()
                 firma_guardar = st.session_state.firma_secuencia if isinstance(st.session_state.firma_secuencia, str) else ""
                 
