@@ -880,13 +880,22 @@ div[data-testid="stForm"]:has(input[type="password"]) button[kind="primaryFormSu
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 64px;
-    height: 64px;
+    width: 86px;
+    height: 86px;
     border-radius: 20px;
     background: linear-gradient(145deg, #164e63, #12304b);
     border: 2px solid #4bd0dc;
     box-shadow: 0 0 0 5px rgba(75,208,220,.10), 0 10px 24px rgba(1,8,20,.30);
-    font-size: 32px;
+    overflow: hidden;
+    padding: 8px;
+    box-sizing: border-box;
+    font-size: 30px;
+}
+.login-brand-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
 }
 .login-brand-title {
     color: #edf4fb;
@@ -2391,12 +2400,38 @@ es_seguimiento_publico = bool(token_seguimiento_publico)
 if 'autenticado' not in st.session_state:
     st.session_state.autenticado = False
 if not st.session_state.autenticado and not es_seguimiento_publico:
+    logo_login_b64 = ""
+    logo_login_mime = "image/png"
+    try:
+        conn_login_logo = obtener_conexion()
+        cur_login_logo = conn_login_logo.cursor()
+        cur_login_logo.execute("SELECT logo_path FROM configuracion WHERE id = 1")
+        fila_login_logo = cur_login_logo.fetchone()
+        conn_login_logo.close()
+        ruta_login_logo = str(fila_login_logo[0] or "") if fila_login_logo else ""
+        if ruta_login_logo and os.path.exists(ruta_login_logo):
+            with open(ruta_login_logo, "rb") as archivo_login_logo:
+                logo_login_b64 = base64.b64encode(archivo_login_logo.read()).decode("ascii")
+            extension_logo = Path(ruta_login_logo).suffix.lower()
+            logo_login_mime = {
+                ".jpg": "image/jpeg",
+                ".jpeg": "image/jpeg",
+                ".webp": "image/webp",
+                ".gif": "image/gif",
+                ".svg": "image/svg+xml",
+            }.get(extension_logo, "image/png")
+    except Exception:
+        logo_login_b64 = ""
+    logo_login_html = (
+        f'<img src="data:{logo_login_mime};base64,{logo_login_b64}" alt="Logo del negocio">'
+        if logo_login_b64 else "🔐"
+    )
     col_l1, col_l2, col_l3 = st.columns([1, 1.5, 1])
     with col_l2:
         st.markdown(
-            """
+            f"""
             <div class="login-brand">
-                <div class="login-brand-mark">🔐</div>
+                <div class="login-brand-mark">{logo_login_html}</div>
                 <div class="login-brand-title">DATACONTROL JD</div>
                 <p class="login-brand-subtitle">Acceso seguro al sistema de gestión</p>
             </div>
