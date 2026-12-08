@@ -2383,7 +2383,6 @@ es_seguimiento_publico = bool(token_seguimiento_publico)
 if 'autenticado' not in st.session_state:
     st.session_state.autenticado = False
 if not st.session_state.autenticado and not es_seguimiento_publico:
-    st.markdown("<br>", unsafe_allow_html=True)
     col_l1, col_l2, col_l3 = st.columns([1, 1.5, 1])
     with col_l2:
         st.markdown('<div class="jd-card">', unsafe_allow_html=True)
