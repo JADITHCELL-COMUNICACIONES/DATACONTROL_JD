@@ -2049,6 +2049,23 @@ button[kind="primary"] {
     min-height: 42px !important;
 }
 
+/* Prioridad final del botón Guardar Orden sobre las reglas generales. */
+div[class*="st-key-t_btn_save_"] button[kind="secondary"],
+div[class*="st-key-t_btn_save_"] button[data-testid^="stBaseButton"] {
+    background: linear-gradient(135deg, #7c3aed, #4338ca) !important;
+    border: 2px solid #c4b5fd !important;
+    border-radius: 999px !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 900 !important;
+    box-shadow: 0 0 0 2px rgba(196,181,253,.14), 0 7px 18px rgba(124,58,237,.34) !important;
+}
+div[class*="st-key-t_btn_save_"] button[kind="secondary"]:hover,
+div[class*="st-key-t_btn_save_"] button[data-testid^="stBaseButton"]:hover {
+    background: linear-gradient(135deg, #8b5cf6, #4f46e5) !important;
+    box-shadow: 0 0 0 3px rgba(196,181,253,.18), 0 9px 22px rgba(124,58,237,.44) !important;
+}
+
 /* Campos de entrada y selectores */
 div[data-testid="stTextInput"] label,
 div[data-testid="stTextArea"] label,
