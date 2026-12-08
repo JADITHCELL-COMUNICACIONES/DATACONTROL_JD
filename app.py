@@ -2385,7 +2385,6 @@ if 'autenticado' not in st.session_state:
 if not st.session_state.autenticado and not es_seguimiento_publico:
     col_l1, col_l2, col_l3 = st.columns([1, 1.5, 1])
     with col_l2:
-        st.markdown('<div class="jd-card">', unsafe_allow_html=True)
         st.markdown(
             """
             <div class="login-brand">
@@ -2411,7 +2410,6 @@ if not st.session_state.autenticado and not es_seguimiento_publico:
             '<div class="login-footnote">Sesión protegida · DATACONTROL JD</div>',
             unsafe_allow_html=True,
         )
-        st.markdown('</div>', unsafe_allow_html=True)
     st.stop()
 elif st.session_state.autenticado:
     with st.sidebar:
