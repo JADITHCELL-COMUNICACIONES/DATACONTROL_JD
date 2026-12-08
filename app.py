@@ -923,6 +923,36 @@ div[data-testid="stForm"]:has(input[type="password"]) button[kind="primaryFormSu
     margin: 14px auto 0;
     box-shadow: 0 0 0 2px rgba(6,182,212,.10), 0 5px 14px rgba(0,0,0,.18);
 }
+/* Botón Guardar Orden: compacto, centrado y diferenciado del resto del formulario. */
+div[class*="st-key-t_btn_save_"] {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+}
+div[class*="st-key-t_btn_save_"] button {
+    width: auto !important;
+    min-width: 190px !important;
+    max-width: 250px !important;
+    margin: 0 auto !important;
+    padding: 10px 22px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #1cab7a, #12865f) !important;
+    border: 2px solid #6ee7b7 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 900 !important;
+    letter-spacing: .02em !important;
+    box-shadow: 0 7px 18px rgba(28,171,122,.28) !important;
+}
+div[class*="st-key-t_btn_save_"] button:hover {
+    filter: brightness(1.12) !important;
+    transform: translateY(-1px);
+}
+div[class*="st-key-t_btn_save_"] button * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 900 !important;
+}
 
 /* Encabezados y etiquetas visuales */
 h1, h2, h3, h4, h5, h6,
@@ -4317,7 +4347,7 @@ if cfg['modo_taller'] == 1:
         )
 
         st.markdown("<br>", unsafe_allow_html=True)
-        col_btn_reg1, col_btn_reg2 = st.columns([4, 1])
+        col_btn_reg_left, col_btn_reg1, col_btn_reg_right = st.columns([2, 1, 2])
         with col_btn_reg1:
             if st.button("💾 Guardar Orden", type="primary", use_container_width=True, key=f"t_btn_save_{fc}"):
                 patron_guardar = ot_patron_txt.strip() if ot_patron_txt else st.session_state.patron_secuencia.strip()
