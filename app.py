@@ -936,16 +936,17 @@ div[class*="st-key-t_btn_save_"] button {
     margin: 0 auto !important;
     padding: 11px 20px !important;
     border-radius: 999px !important;
-    background: linear-gradient(135deg, #1cab7a, #12865f) !important;
-    border: 2px solid #6ee7b7 !important;
+    background: linear-gradient(135deg, #f59e0b, #c2410c) !important;
+    border: 2px solid #fde68a !important;
     color: #ffffff !important;
     -webkit-text-fill-color: #ffffff !important;
     font-weight: 900 !important;
     letter-spacing: .02em !important;
-    box-shadow: 0 0 0 2px rgba(110,231,183,.10), 0 7px 18px rgba(28,171,122,.28) !important;
+    box-shadow: 0 0 0 2px rgba(253,230,138,.14), 0 7px 18px rgba(245,158,11,.32) !important;
 }
 div[class*="st-key-t_btn_save_"] button:hover {
     filter: brightness(1.12) !important;
+    box-shadow: 0 0 0 3px rgba(253,230,138,.16), 0 9px 22px rgba(245,158,11,.42) !important;
     transform: translateY(-1px);
 }
 div[class*="st-key-t_btn_save_"] button * {
