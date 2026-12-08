@@ -901,10 +901,18 @@ div[data-testid="stForm"]:has(input[type="password"]) button[kind="primaryFormSu
     font-size: 13px;
 }
 .login-footnote {
-    color: #64748b;
+    display: inline-block;
+    color: #bff7ff;
     text-align: center;
-    font-size: 11px;
-    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    background: linear-gradient(135deg, rgba(22,78,99,.9), rgba(12,46,59,.9));
+    border: 1px solid #06b6d4;
+    border-radius: 999px;
+    padding: 7px 14px;
+    margin: 14px auto 0;
+    box-shadow: 0 0 0 2px rgba(6,182,212,.10), 0 5px 14px rgba(0,0,0,.18);
 }
 
 /* Encabezados y etiquetas visuales */
@@ -2407,7 +2415,7 @@ if not st.session_state.autenticado and not es_seguimiento_publico:
                 else:
                     st.error("Usuario o contraseña incorrectos.")
         st.markdown(
-            '<div class="login-footnote">Sesión protegida · DATACONTROL JD</div>',
+            '<div class="login-footnote">CREADO POR JADITHCELL COMUNICACIONES</div>',
             unsafe_allow_html=True,
         )
     st.stop()
