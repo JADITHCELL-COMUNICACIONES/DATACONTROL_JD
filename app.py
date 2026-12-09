@@ -2937,10 +2937,15 @@ if st.session_state.modulo_principal_activo == "ventas":
                         key=f"vp_marca_modelo_{st.session_state.venta_form_counter}",
                     )
                 with vp_c2:
-                    vp_imei = st.text_input(
-                        "IMEI / Serial (opcional)",
-                        placeholder="IMEI, serial o referencia",
+                    vp_imei1 = st.text_input(
+                        "IMEI 1 / Serial (opcional)",
+                        placeholder="Primer IMEI, serial o referencia",
                         key=f"vp_imei_{st.session_state.venta_form_counter}",
+                    )
+                    vp_imei2 = st.text_input(
+                        "IMEI 2 (opcional)",
+                        placeholder="Segundo IMEI, si el equipo tiene doble SIM",
+                        key=f"vp_imei2_{st.session_state.venta_form_counter}",
                     )
                     vp_precio = st.number_input(
                         "Precio unitario",
@@ -2980,8 +2985,8 @@ if st.session_state.modulo_principal_activo == "ventas":
                         "precio": float(vp_precio),
                         "total": float(vp_precio) * int(vp_cantidad),
                         "personalizado": True,
-                        "imei1": vp_imei.strip(),
-                        "imei2": "",
+                        "imei1": vp_imei1.strip(),
+                        "imei2": vp_imei2.strip(),
                     })
                     st.success("Venta personalizada agregada al carrito.")
                     st.rerun()
@@ -3200,6 +3205,10 @@ if st.session_state.modulo_principal_activo == "ventas":
             ]
             for itm in rg['items']:
                 lineas_ticket.append(f"{int(itm['cantidad']):>2} {str(itm['nombre'])[:18]:<18} ${float(itm['total']):,.0f}")
+                if itm.get('personalizado') and itm.get('imei1'):
+                    lineas_ticket.append(f" IMEI 1: {str(itm['imei1'])}")
+                if itm.get('personalizado') and itm.get('imei2'):
+                    lineas_ticket.append(f" IMEI 2: {str(itm['imei2'])}")
             lineas_ticket.extend([
                 f"------------------------------------------",
                 f" TOTAL: ${rg['subtotal']:,.0f}",
