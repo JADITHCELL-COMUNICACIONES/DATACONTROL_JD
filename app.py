@@ -4120,6 +4120,35 @@ if cfg['modo_taller'] == 1:
                 key=f"tipo_dispositivo_{fc}",
                 help="Selecciona el tipo para mostrar las marcas y modelos correspondientes.",
             )
+            colores_tipos = {
+                "Celular": ("#0ea5e9", "#d8f4ff"),
+                "Computador": ("#8b5cf6", "#eadfff"),
+                "Tablet": ("#14b8a6", "#d3faf4"),
+                "Consola de videojuegos": ("#f97316", "#ffe2cc"),
+                "Otro dispositivo": ("#64748b", "#e2e8f0"),
+            }
+            color_tipo, fondo_tipo = colores_tipos.get(tipo_dispositivo, ("#64748b", "#e2e8f0"))
+            st.markdown(
+                f"""<style>
+                .st-key-tipo_dispositivo_{fc} {{
+                    background: {fondo_tipo} !important;
+                    border: 2px solid {color_tipo} !important;
+                    border-radius: 18px !important;
+                    padding: 8px 12px 4px !important;
+                    box-shadow: 0 0 12px {color_tipo}66 !important;
+                }}
+                .st-key-tipo_dispositivo_{fc} label {{
+                    color: {color_tipo} !important;
+                    font-weight: 900 !important;
+                }}
+                .st-key-tipo_dispositivo_{fc} [data-baseweb="select"] > div {{
+                    border: 2px solid {color_tipo} !important;
+                    border-radius: 999px !important;
+                    background: rgba(15, 23, 42, .92) !important;
+                }}
+                </style>""",
+                unsafe_allow_html=True,
+            )
             tipo_manual = ""
             if tipo_dispositivo == "Otro dispositivo":
                 tipo_manual = st.text_input(
@@ -4308,6 +4337,15 @@ if cfg['modo_taller'] == 1:
             color_actual, fondo_actual = colores_marcas.get(marca_seleccionada, ("#94a3b8", "#3a4a61"))
             fuente_actual = tipografias_marcas.get(marca_seleccionada, '"Segoe UI", Arial, sans-serif')
             fuente_actual_html = fuente_actual.replace('"', '&quot;')
+            etiquetas_marcas = {
+                "Sony PlayStation": "PlayStation",
+                "Microsoft Xbox": "Xbox",
+                "Valve Steam Deck": "Steam Deck",
+                "Lenovo Legion Go": "Legion Go",
+                "Asus ROG": "ROG",
+                "Microsoft Surface": "Surface",
+            }
+            marca_visible = etiquetas_marcas.get(marca_seleccionada, marca_seleccionada)
             with st.container(horizontal=True, horizontal_alignment="left", gap="small"):
                 if st.button(
                     "🏷️  SELECCIONAR MARCA",
@@ -4321,7 +4359,7 @@ if cfg['modo_taller'] == 1:
                     f'<span style="display:inline-block;padding:7px 13px;border-radius:999px;background:{color_actual};'
                     f'border:2px solid {fondo_actual};color:#fff;font-weight:900;font-family:{fuente_actual_html};'
                     f'box-shadow:0 0 10px {color_actual}99;">'
-                    f'{simbolos_marcas.get(marca_seleccionada, "⚪")} Marca activa: {escape(marca_seleccionada)}</span>',
+                    f'{simbolos_marcas.get(marca_seleccionada, "⚪")} Marca activa: {escape(marca_visible)}</span>',
                     unsafe_allow_html=True,
                 )
             # Cápsulas reales, como las de los estados del módulo Servicios,
@@ -4333,7 +4371,7 @@ if cfg['modo_taller'] == 1:
                             marca_slug = "".join(ch if ch.isalnum() else "_" for ch in marca.lower()).strip("_")
                             with st.container(key=f"marca_capsula_{fc}_{marca_slug}"):
                                 if st.button(
-                                    f"{simbolos_marcas.get(marca, '⚪')}  {marca}",
+                                    f"{simbolos_marcas.get(marca, '⚪')}  {etiquetas_marcas.get(marca, marca)}",
                                     key=f"marca_btn_{fc}_{indice_marca}",
                                     help=f"Seleccionar marca {marca}",
                                     type="secondary",
@@ -4363,7 +4401,7 @@ if cfg['modo_taller'] == 1:
                 f'<div style="display:inline-block;margin:4px 0 8px;padding:5px 10px;border-radius:999px;'
                 f'background:{fondo_marca};color:#172033;border:2px solid {color_marca};font-weight:900;'
                 f'box-shadow:0 0 9px {color_marca}88;">{simbolos_marcas.get(marca_seleccionada, "⚪")} '
-                f'Marca seleccionada: {escape(marca_final or marca_seleccionada)}</div>',
+                f'Marca seleccionada: {escape(etiquetas_marcas.get(marca_final or marca_seleccionada, marca_final or marca_seleccionada))}</div>',
                 unsafe_allow_html=True,
             )
             ot_imei = st.text_input("IMEI / Serial", placeholder="IMEI / Serial", key=f"t_im_{fc}")
