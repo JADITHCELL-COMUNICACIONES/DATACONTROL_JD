@@ -4138,8 +4138,10 @@ if cfg['modo_taller'] == 1:
                     box-shadow: 0 0 12px {color_tipo}66 !important;
                 }}
                 .st-key-tipo_dispositivo_{fc} label {{
-                    color: {color_tipo} !important;
+                    color: #172033 !important;
+                    -webkit-text-fill-color: #172033 !important;
                     font-weight: 900 !important;
+                    text-shadow: 0 1px 0 rgba(255,255,255,.55) !important;
                 }}
                 .st-key-tipo_dispositivo_{fc} [data-baseweb="select"] > div {{
                     border: 2px solid {color_tipo} !important;
