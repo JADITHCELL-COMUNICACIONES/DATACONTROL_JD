@@ -4406,7 +4406,6 @@ if cfg['modo_taller'] == 1:
                 f'Marca seleccionada: {escape(etiquetas_marcas.get(marca_final or marca_seleccionada, marca_final or marca_seleccionada))}</div>',
                 unsafe_allow_html=True,
             )
-            ot_imei = st.text_input("IMEI / Serial", placeholder="IMEI / Serial", key=f"t_im_{fc}")
 
         with col_b3:
             st.markdown('<div class="lbl-amarillo">COSTOS Y SEGURIDAD</div>', unsafe_allow_html=True)
@@ -4415,6 +4414,8 @@ if cfg['modo_taller'] == 1:
                 ot_costo_str = st.text_input("Precio", placeholder="Precio", key=f"t_cos_{fc}")
             with sub_c2:
                 ot_abono_str = st.text_input("Abono", placeholder="Abono", key=f"t_abo_{fc}")
+
+            ot_imei = st.text_input("IMEI / Serial", placeholder="IMEI / Serial", key=f"t_im_{fc}")
             
             ot_patron_txt = st.text_input(
                 "PIN o contraseña (si no usa patrón)",
