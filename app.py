@@ -4107,6 +4107,34 @@ if cfg['modo_taller'] == 1:
             st.markdown('<div class="lbl-amarillo">DATOS DEL SERVICIO Y EQUIPO</div>', unsafe_allow_html=True)
             ot_falla = st.text_area("Falla reportada *", placeholder="* Escriba la falla o descripción detallada...", height=68, key=f"t_fa_{fc}")
 
+            tipos_dispositivo = [
+                "Celular",
+                "Computador",
+                "Tablet",
+                "Consola de videojuegos",
+                "Otro dispositivo",
+            ]
+            tipo_dispositivo = st.selectbox(
+                "Tipo de dispositivo *",
+                options=tipos_dispositivo,
+                key=f"tipo_dispositivo_{fc}",
+                help="Selecciona el tipo para mostrar las marcas y modelos correspondientes.",
+            )
+            tipo_manual = ""
+            if tipo_dispositivo == "Otro dispositivo":
+                tipo_manual = st.text_input(
+                    "Escriba el tipo de dispositivo",
+                    placeholder="Ejemplo: reloj inteligente, cámara o dron",
+                    key=f"tipo_manual_{fc}",
+                ).strip()
+            tipo_final = tipo_manual or tipo_dispositivo
+            marca_key = f"marca_eq_{fc}"
+            tipo_anterior_key = f"tipo_dispositivo_anterior_{fc}"
+            if st.session_state.get(tipo_anterior_key) != tipo_dispositivo:
+                st.session_state[tipo_anterior_key] = tipo_dispositivo
+                st.session_state.pop(marca_key, None)
+                st.session_state.pop(f"modelo_eq_{fc}", None)
+
             marcas_equipo = [
                 "Samsung", "Apple", "Xiaomi", "Motorola", "Huawei", "Oppo",
                 "Tecno", "Infinix", "Honor", "Nokia", "Vivo", "Realme",
@@ -4132,6 +4160,58 @@ if cfg['modo_taller'] == 1:
                 "itel": ['A04', 'A05s', 'A06', 'A23 Pro', 'A23s', 'A24 Pro', 'A25', 'A25 Pro', 'A26', 'A27', 'A33 Plus', 'A36', 'A37', 'A47', 'A48', 'A49', 'A49 Play', 'A50', 'A50C', 'A55', 'A56', 'A56 Pro', 'A58', 'A58 Lite', 'A58 Pro', 'A60', 'A60s', 'A70', 'A80', 'A90', 'A95 5G', 'P15', 'P17 Pro', 'P36', 'P36 Play', 'P36 Pro', 'P37', 'P37 Pro', 'P38', 'P38 Pro', 'P40', 'P40+', 'P55', 'P55 5G', 'P55+', 'P55T', 'P65', 'P65C', 'P70', 'S15', 'S15 Pro', 'S16', 'S16 Pro', 'S17', 'S18', 'S18 Pro', 'S23', 'S23+', 'S24', 'S25', 'S25 Ultra', 'RS4', 'City 100', 'City 200', 'Vision 1', 'Vision 1 Plus', 'Vision 1 Pro', 'Vision 2', 'Vision 2 Plus', 'Vision 2s', 'Vision 3', 'Vision 3 Plus', 'Vision 3 Turbo', 'Vision 5', 'Vision 5 Plus', 'Otro modelo / escribir manualmente'],
                 "Otra marca / escribir manualmente": ["Escribir modelo manualmente"],
             }
+            marcas_por_tipo = {
+                "Celular": marcas_equipo,
+                "Computador": [
+                    "HP", "Lenovo", "Dell", "Asus", "Acer", "Apple", "Samsung",
+                    "MSI", "Huawei", "Microsoft Surface", "Otra marca / escribir manualmente",
+                ],
+                "Tablet": [
+                    "Samsung", "Apple", "Lenovo", "Huawei", "Xiaomi", "Amazon",
+                    "Microsoft Surface", "TCL", "Otra marca / escribir manualmente",
+                ],
+                "Consola de videojuegos": [
+                    "Sony PlayStation", "Microsoft Xbox", "Nintendo", "Valve Steam Deck",
+                    "Asus ROG", "Lenovo Legion Go", "Otra marca / escribir manualmente",
+                ],
+                "Otro dispositivo": ["Otra marca / escribir manualmente"],
+            }
+            modelos_adicionales_por_tipo = {
+                "Computador": {
+                    "HP": ["Pavilion", "Envy", "Victus", "Omen", "EliteBook", "ProBook", "280 G", "Otro modelo / escribir manualmente"],
+                    "Lenovo": ["IdeaPad 3", "IdeaPad 5", "ThinkPad E14", "ThinkPad T14", "Yoga Slim", "Legion 5", "Legion 7", "Otro modelo / escribir manualmente"],
+                    "Dell": ["Inspiron 15", "Inspiron 14", "Vostro", "Latitude 3420", "Latitude 5420", "XPS 13", "G15", "Otro modelo / escribir manualmente"],
+                    "Asus": ["VivoBook", "ZenBook", "ROG Strix", "TUF Gaming", "ExpertBook", "Chromebook", "Otro modelo / escribir manualmente"],
+                    "Acer": ["Aspire 3", "Aspire 5", "Swift 3", "Nitro 5", "Predator Helios", "TravelMate", "Chromebook", "Otro modelo / escribir manualmente"],
+                    "Apple": ["MacBook Air", "MacBook Pro", "iMac", "Mac mini", "Mac Studio", "Mac Pro", "Otro modelo / escribir manualmente"],
+                    "Samsung": ["Galaxy Book", "Galaxy Book2", "Galaxy Book3", "Galaxy Book4", "Notebook", "Otro modelo / escribir manualmente"],
+                    "MSI": ["Modern 14", "Katana", "Sword", "Cyborg", "Thin", "Raider", "Otro modelo / escribir manualmente"],
+                    "Huawei": ["MateBook D", "MateBook 14", "MateBook X Pro", "MateBook E", "Otro modelo / escribir manualmente"],
+                    "Microsoft Surface": ["Surface Laptop", "Surface Pro", "Surface Go", "Surface Book", "Surface Studio", "Otro modelo / escribir manualmente"],
+                },
+                "Tablet": {
+                    "Samsung": ["Galaxy Tab A7", "Galaxy Tab A8", "Galaxy Tab A9", "Galaxy Tab S6 Lite", "Galaxy Tab S7", "Galaxy Tab S8", "Galaxy Tab S9", "Galaxy Tab S10", "Otro modelo / escribir manualmente"],
+                    "Apple": ["iPad", "iPad Air", "iPad mini", "iPad Pro 11", "iPad Pro 12.9", "Otro modelo / escribir manualmente"],
+                    "Lenovo": ["Tab M8", "Tab M9", "Tab M10", "Tab M11", "Tab P11", "Tab P12", "Yoga Tab", "Otro modelo / escribir manualmente"],
+                    "Huawei": ["MatePad T8", "MatePad T10", "MatePad 10.4", "MatePad 11", "MatePad Pro", "Otro modelo / escribir manualmente"],
+                    "Xiaomi": ["Redmi Pad", "Redmi Pad SE", "Xiaomi Pad 5", "Xiaomi Pad 6", "Xiaomi Pad 7", "Otro modelo / escribir manualmente"],
+                    "Amazon": ["Fire 7", "Fire HD 8", "Fire HD 10", "Fire Max 11", "Otro modelo / escribir manualmente"],
+                    "Microsoft Surface": ["Surface Go", "Surface Pro", "Otro modelo / escribir manualmente"],
+                    "TCL": ["Tab 8", "Tab 10", "NXTPAPER 10", "Otro modelo / escribir manualmente"],
+                },
+                "Consola de videojuegos": {
+                    "Sony PlayStation": ["PlayStation 4", "PlayStation 4 Slim", "PlayStation 4 Pro", "PlayStation 5", "PlayStation 5 Slim", "PlayStation 5 Pro", "PS Vita", "Otro modelo / escribir manualmente"],
+                    "Microsoft Xbox": ["Xbox One", "Xbox One S", "Xbox One X", "Xbox Series S", "Xbox Series X", "Otro modelo / escribir manualmente"],
+                    "Nintendo": ["Nintendo Switch", "Nintendo Switch Lite", "Nintendo Switch OLED", "Nintendo Switch 2", "Wii", "Wii U", "3DS", "Otro modelo / escribir manualmente"],
+                    "Valve Steam Deck": ["Steam Deck 64 GB", "Steam Deck 256 GB", "Steam Deck 512 GB", "Steam Deck OLED", "Otro modelo / escribir manualmente"],
+                    "Asus ROG": ["ROG Ally", "ROG Ally X", "Otro modelo / escribir manualmente"],
+                    "Lenovo Legion Go": ["Legion Go", "Legion Go S", "Otro modelo / escribir manualmente"],
+                },
+                "Otro dispositivo": {},
+            }
+            marcas_equipo = marcas_por_tipo.get(tipo_dispositivo, marcas_por_tipo["Celular"])
+            modelos_por_marca = dict(modelos_por_marca)
+            modelos_por_marca.update(modelos_adicionales_por_tipo.get(tipo_dispositivo, {}))
             colores_marcas = {
                 "Samsung": ("#2877e8", "#d8e8ff"), "Apple": ("#9ca3af", "#f3f4f6"),
                 "Xiaomi": ("#f97316", "#ffdfc7"), "Motorola": ("#3b82f6", "#dbeafe"),
@@ -4144,6 +4224,16 @@ if cfg['modo_taller'] == 1:
                 "itel": ("#0ea5e9", "#d5f1ff"),
                 "Otra marca / escribir manualmente": ("#94a3b8", "#e2e8f0"),
             }
+            colores_marcas.update({
+                "HP": ("#0096d6", "#d5f3ff"), "Lenovo": ("#e2231a", "#ffd9d6"),
+                "Dell": ("#007db8", "#d7f0ff"), "Asus": ("#111827", "#dbe3f0"),
+                "Acer": ("#83b81a", "#e8f6c5"), "MSI": ("#e11d48", "#ffd6df"),
+                "Microsoft Surface": ("#107c10", "#d8f3d8"), "Amazon": ("#ff9900", "#ffebc7"),
+                "TCL": ("#1479ff", "#dbeaff"), "Sony PlayStation": ("#003791", "#d9e5ff"),
+                "Microsoft Xbox": ("#107c10", "#d8f3d8"), "Nintendo": ("#e60012", "#ffd5d8"),
+                "Valve Steam Deck": ("#1b2838", "#d9e2ec"), "Asus ROG": ("#8b0000", "#ffd4d4"),
+                "Lenovo Legion Go": ("#e2231a", "#ffd9d6"),
+            })
             simbolos_marcas = {
                 "Samsung": "🔵", "Apple": "⚪", "Xiaomi": "🟠", "Motorola": "🔷",
                 "Huawei": "🔴", "Oppo": "🟢", "Tecno": "🔹", "Infinix": "🟣",
@@ -4151,6 +4241,12 @@ if cfg['modo_taller'] == 1:
                 "ZTE": "🔴", "Alcatel": "🟠", "Google Pixel": "🟢", "OnePlus": "🔴", "itel": "🔷",
                 "Otra marca / escribir manualmente": "⚪",
             }
+            simbolos_marcas.update({
+                "HP": "🔷", "Lenovo": "🔴", "Dell": "🔵", "Asus": "⚫", "Acer": "🟢",
+                "MSI": "🔴", "Microsoft Surface": "🟩", "Amazon": "🟠", "TCL": "🔹",
+                "Sony PlayStation": "🔵", "Microsoft Xbox": "🟢", "Nintendo": "🔴",
+                "Valve Steam Deck": "⚫", "Asus ROG": "🔴", "Lenovo Legion Go": "🔴",
+            })
             tipografias_marcas = {
                 "Samsung": 'Arial, "Segoe UI", sans-serif',
                 "Apple": '"Helvetica Neue", Arial, sans-serif',
@@ -4171,6 +4267,16 @@ if cfg['modo_taller'] == 1:
                 "itel": '"Trebuchet MS", Arial, sans-serif',
                 "Otra marca / escribir manualmente": '"Segoe UI", Arial, sans-serif',
             }
+            tipografias_marcas.update({
+                "HP": 'Arial, sans-serif', "Lenovo": '"Segoe UI", Arial, sans-serif',
+                "Dell": 'Arial, sans-serif', "Asus": '"Segoe UI", Arial, sans-serif',
+                "Acer": 'Arial, sans-serif', "MSI": '"Arial Black", Arial, sans-serif',
+                "Microsoft Surface": '"Segoe UI", Arial, sans-serif', "Amazon": 'Arial, sans-serif',
+                "TCL": 'Arial, sans-serif', "Sony PlayStation": 'Arial, sans-serif',
+                "Microsoft Xbox": '"Segoe UI", Arial, sans-serif', "Nintendo": 'Arial, sans-serif',
+                "Valve Steam Deck": 'Arial, sans-serif', "Asus ROG": '"Arial Black", Arial, sans-serif',
+                "Lenovo Legion Go": '"Segoe UI", Arial, sans-serif',
+            })
             css_capsulas_marcas = ["<style>"]
             for marca_css, (color_css, fondo_css) in colores_marcas.items():
                 slug_css = "".join(ch if ch.isalnum() else "_" for ch in marca_css.lower()).strip("_")
@@ -4193,7 +4299,6 @@ if cfg['modo_taller'] == 1:
             css_capsulas_marcas.append("</style>")
             st.markdown("".join(css_capsulas_marcas), unsafe_allow_html=True)
             st.markdown("<div class='lbl-celeste'>🏷️ MARCA DEL EQUIPO *</div>", unsafe_allow_html=True)
-            marca_key = f"marca_eq_{fc}"
             if st.session_state.get(marca_key) not in marcas_equipo:
                 st.session_state[marca_key] = marcas_equipo[0]
             marca_seleccionada = st.session_state[marca_key]
@@ -4251,7 +4356,8 @@ if cfg['modo_taller'] == 1:
                 modelo_manual = st.text_input("Escriba el modelo", placeholder="Modelo no incluido", key=f"modelo_manual_{fc}")
             marca_final = marca_manual.strip() if marca_seleccionada == "Otra marca / escribir manualmente" else marca_seleccionada
             modelo_final = modelo_manual.strip() if modelo_manual else modelo_seleccionado
-            ot_equipo = " ".join(parte for parte in (marca_final, modelo_final) if parte and "manualmente" not in parte.lower()).strip()
+            equipo_base = " ".join(parte for parte in (marca_final, modelo_final) if parte and "manualmente" not in parte.lower()).strip()
+            ot_equipo = " - ".join(parte for parte in (tipo_final, equipo_base) if parte).strip()
             color_marca, fondo_marca = colores_marcas.get(marca_seleccionada, ("#94a3b8", "#e2e8f0"))
             st.markdown(
                 f'<div style="display:inline-block;margin:4px 0 8px;padding:5px 10px;border-radius:999px;'
