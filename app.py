@@ -2873,6 +2873,44 @@ if st.session_state.modulo_principal_activo == "ventas":
         with st.expander("➕ Abrir / ocultar formulario de venta personalizada", expanded=False):
             st.markdown('<div class="jd-card-inner">', unsafe_allow_html=True)
             st.caption("Registra celulares u otros artículos que no estén creados en el inventario. No descuenta stock.")
+            st.markdown(
+                """<style>
+                div[class*="st-key-form_venta_personalizada_"] {
+                    background: linear-gradient(145deg, #172b40, #0e1d2f) !important;
+                    border: 2px solid #f97316 !important;
+                    border-radius: 18px !important;
+                    padding: 14px !important;
+                    box-shadow: 0 0 16px #f9731670 !important;
+                }
+                div[class*="st-key-form_venta_personalizada_"] label {
+                    color: #fed7aa !important;
+                    -webkit-text-fill-color: #fed7aa !important;
+                    font-weight: 900 !important;
+                }
+                div[class*="st-key-form_venta_personalizada_"] input,
+                div[class*="st-key-form_venta_personalizada_"] [data-baseweb="select"] > div {
+                    background: #0b1726 !important;
+                    border: 2px solid #fb923c !important;
+                    border-radius: 12px !important;
+                    color: #fff7ed !important;
+                    -webkit-text-fill-color: #fff7ed !important;
+                    box-shadow: 0 0 7px #f9731640 !important;
+                }
+                div[class*="st-key-form_venta_personalizada_"] input::placeholder {
+                    color: #cbd5e1 !important;
+                    -webkit-text-fill-color: #cbd5e1 !important;
+                }
+                div[class*="st-key-form_venta_personalizada_"] button[kind="primaryFormSubmit"] {
+                    background: linear-gradient(135deg, #f97316, #c2410c) !important;
+                    border: 2px solid #fed7aa !important;
+                    border-radius: 999px !important;
+                    color: #fff !important;
+                    font-weight: 950 !important;
+                    box-shadow: 0 0 12px #f9731688 !important;
+                }
+                </style>""",
+                unsafe_allow_html=True,
+            )
             with st.form(key=f"form_venta_personalizada_{st.session_state.venta_form_counter}", clear_on_submit=False):
                 vp_c1, vp_c2 = st.columns(2)
                 with vp_c1:
