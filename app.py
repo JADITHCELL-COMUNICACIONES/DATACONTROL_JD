@@ -21,6 +21,7 @@ import hashlib
 import zipfile
 import secrets
 import unicodedata
+import textwrap
 from html import escape
 
 
@@ -2928,9 +2929,16 @@ if st.session_state.modulo_principal_activo == "ventas":
                 with vp_c1:
                     vp_tipo = st.selectbox(
                         "Tipo de artículo",
-                        options=["Celular de segunda", "Tablet de segunda", "Computador de segunda", "Consola de segunda", "Otro artículo"],
+                        options=["Celular de segunda", "Tablet de segunda", "Computador de segunda", "Consola de segunda", "Otro artículo", "Personalizado / escribir manualmente"],
                         key=f"vp_tipo_{st.session_state.venta_form_counter}",
                     )
+                    vp_tipo_manual = ""
+                    if vp_tipo == "Personalizado / escribir manualmente":
+                        vp_tipo_manual = st.text_input(
+                            "Escriba el tipo de artículo",
+                            placeholder="Ejemplo: iPhone reacondicionado",
+                            key=f"vp_tipo_manual_{st.session_state.venta_form_counter}",
+                        )
                     vp_marca_modelo = st.text_input(
                         "Marca y modelo",
                         placeholder="Ejemplo: Samsung Galaxy A52",
@@ -2954,9 +2962,10 @@ if st.session_state.modulo_principal_activo == "ventas":
                         step=1000.0,
                         key=f"vp_precio_{st.session_state.venta_form_counter}",
                     )
-                vp_detalle = st.text_input(
+                vp_detalle = st.text_area(
                     "Descripción adicional (opcional)",
                     placeholder="Ejemplo: 128 GB, color negro, incluye cargador",
+                    height=72,
                     key=f"vp_detalle_{st.session_state.venta_form_counter}",
                 )
                 vp_cantidad = st.number_input(
@@ -2969,10 +2978,13 @@ if st.session_state.modulo_principal_activo == "ventas":
                 btn_add_personalizada = st.form_submit_button("➕ AGREGAR VENTA PERSONALIZADA")
 
             if btn_add_personalizada:
+                tipo_personalizado = (vp_tipo_manual.strip() if vp_tipo == "Personalizado / escribir manualmente" else vp_tipo)
                 nombre_personalizado = " ".join(
-                    parte.strip() for parte in (vp_tipo, vp_marca_modelo, vp_detalle) if str(parte or "").strip()
+                    parte.strip() for parte in (tipo_personalizado, vp_marca_modelo) if str(parte or "").strip()
                 )
-                if not vp_marca_modelo.strip():
+                if vp_tipo == "Personalizado / escribir manualmente" and not vp_tipo_manual.strip():
+                    st.warning("Escriba el tipo de artículo personalizado.")
+                elif not vp_marca_modelo.strip():
                     st.warning("Escriba la marca y el modelo del artículo personalizado.")
                 elif vp_precio <= 0:
                     st.warning("Ingrese un precio mayor que cero para la venta personalizada.")
@@ -2985,6 +2997,8 @@ if st.session_state.modulo_principal_activo == "ventas":
                         "precio": float(vp_precio),
                         "total": float(vp_precio) * int(vp_cantidad),
                         "personalizado": True,
+                        "tipo_personalizado": tipo_personalizado,
+                        "descripcion_personalizada": vp_detalle.strip(),
                         "imei1": vp_imei1.strip(),
                         "imei2": vp_imei2.strip(),
                     })
@@ -3204,7 +3218,15 @@ if st.session_state.modulo_principal_activo == "ventas":
                 f"------------------------------------------"
             ]
             for itm in rg['items']:
-                lineas_ticket.append(f"{int(itm['cantidad']):>2} {str(itm['nombre'])[:18]:<18} ${float(itm['total']):,.0f}")
+                nombre_ticket = str(itm.get('nombre') or '')
+                nombre_lineas = textwrap.wrap(nombre_ticket, width=18) or ['']
+                lineas_ticket.append(f"{int(itm['cantidad']):>2} {nombre_lineas[0]:<18} ${float(itm['total']):,.0f}")
+                for nombre_extra in nombre_lineas[1:]:
+                    lineas_ticket.append(f"    {nombre_extra[:18]}")
+                if itm.get('personalizado') and itm.get('descripcion_personalizada'):
+                    for parrafo in str(itm['descripcion_personalizada']).splitlines():
+                        for detalle_linea in textwrap.wrap(parrafo, width=36) or ['']:
+                            lineas_ticket.append(f" DET: {detalle_linea}")
                 if itm.get('personalizado') and itm.get('imei1'):
                     lineas_ticket.append(f" IMEI 1: {str(itm['imei1'])}")
                 if itm.get('personalizado') and itm.get('imei2'):
