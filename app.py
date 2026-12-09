@@ -2862,6 +2862,74 @@ if st.session_state.modulo_principal_activo == "ventas":
                         })
                     st.rerun()
 
+        # --- VENTA PERSONALIZADA: artículos que no pertenecen al inventario ---
+        st.markdown('<div class="jd-card-inner">', unsafe_allow_html=True)
+        st.markdown('<div class="lbl-amarillo">📱 VENTA PERSONALIZADA — EQUIPO DE SEGUNDA / NO INVENTARIADO</div>', unsafe_allow_html=True)
+        st.caption("Registra celulares u otros artículos que no estén creados en el inventario. No descuenta stock.")
+        with st.form(key=f"form_venta_personalizada_{st.session_state.venta_form_counter}", clear_on_submit=False):
+            vp_c1, vp_c2 = st.columns(2)
+            with vp_c1:
+                vp_tipo = st.selectbox(
+                    "Tipo de artículo",
+                    options=["Celular de segunda", "Tablet de segunda", "Computador de segunda", "Consola de segunda", "Otro artículo"],
+                    key=f"vp_tipo_{st.session_state.venta_form_counter}",
+                )
+                vp_marca_modelo = st.text_input(
+                    "Marca y modelo",
+                    placeholder="Ejemplo: Samsung Galaxy A52",
+                    key=f"vp_marca_modelo_{st.session_state.venta_form_counter}",
+                )
+            with vp_c2:
+                vp_imei = st.text_input(
+                    "IMEI / Serial (opcional)",
+                    placeholder="IMEI, serial o referencia",
+                    key=f"vp_imei_{st.session_state.venta_form_counter}",
+                )
+                vp_precio = st.number_input(
+                    "Precio unitario",
+                    min_value=0.0,
+                    value=0.0,
+                    step=1000.0,
+                    key=f"vp_precio_{st.session_state.venta_form_counter}",
+                )
+            vp_detalle = st.text_input(
+                "Descripción adicional (opcional)",
+                placeholder="Ejemplo: 128 GB, color negro, incluye cargador",
+                key=f"vp_detalle_{st.session_state.venta_form_counter}",
+            )
+            vp_cantidad = st.number_input(
+                "Cantidad",
+                min_value=1,
+                value=1,
+                step=1,
+                key=f"vp_cantidad_{st.session_state.venta_form_counter}",
+            )
+            btn_add_personalizada = st.form_submit_button("➕ AGREGAR VENTA PERSONALIZADA")
+
+        if btn_add_personalizada:
+            nombre_personalizado = " ".join(
+                parte.strip() for parte in (vp_tipo, vp_marca_modelo, vp_detalle) if str(parte or "").strip()
+            )
+            if not vp_marca_modelo.strip():
+                st.warning("Escriba la marca y el modelo del artículo personalizado.")
+            elif vp_precio <= 0:
+                st.warning("Ingrese un precio mayor que cero para la venta personalizada.")
+            else:
+                st.session_state.carrito.append({
+                    "id": None,
+                    "codigo": "VENTA PERSONALIZADA",
+                    "nombre": nombre_personalizado,
+                    "cantidad": int(vp_cantidad),
+                    "precio": float(vp_precio),
+                    "total": float(vp_precio) * int(vp_cantidad),
+                    "personalizado": True,
+                    "imei1": vp_imei.strip(),
+                    "imei2": "",
+                })
+                st.success("Venta personalizada agregada al carrito.")
+                st.rerun()
+        st.markdown('</div>', unsafe_allow_html=True)
+
         st.markdown("<br>", unsafe_allow_html=True)
         
         # --- TABLA DE CARRITO CON PRECIO EDITABLE ---
@@ -2968,9 +3036,12 @@ if st.session_state.modulo_principal_activo == "ventas":
                     telefono_venta = str(v_telefono or "").strip() or "N/A"
 
                     for itm in st.session_state.carrito:
-                        cursor.execute("UPDATE productos SET stock = stock - ? WHERE id = ? AND stock >= ?", (itm['cantidad'], itm['id'], itm['cantidad']))
-                        if getattr(cursor, "rowcount", 1) == 0:
-                            raise ValueError(f"Stock insuficiente para {itm['nombre']}. Actualiza el inventario antes de vender.")
+                        if not itm.get("personalizado", False):
+                            cursor.execute("UPDATE productos SET stock = stock - ? WHERE id = ? AND stock >= ?", (itm['cantidad'], itm['id'], itm['cantidad']))
+                            if getattr(cursor, "rowcount", 1) == 0:
+                                raise ValueError(f"Stock insuficiente para {itm['nombre']}. Actualiza el inventario antes de vender.")
+                        imei1_item = str(itm.get("imei1") or v_imei1 or "")
+                        imei2_item = str(itm.get("imei2") or v_imei2 or "")
                         cursor.execute(
                             "INSERT INTO ventas (codigo, nombre, cantidad, total, imei1, imei2, prestamo, notas, fecha, cliente, cedula, telefono, venta_ref, recibido, vuelto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                             (
@@ -2978,8 +3049,8 @@ if st.session_state.modulo_principal_activo == "ventas":
                                 itm['nombre'],
                                 itm['cantidad'],
                                 itm['total'],
-                                v_imei1,
-                                v_imei2,
+                                imei1_item,
+                                imei2_item,
                                 1 if check_prestamo else 0,
                                 v_notas,
                                 fecha_ahora,
