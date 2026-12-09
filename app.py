@@ -2863,7 +2863,14 @@ if st.session_state.modulo_principal_activo == "ventas":
                     st.rerun()
 
         # --- VENTA PERSONALIZADA: artículos que no pertenecen al inventario ---
-        with st.expander("📱  VENTA PERSONALIZADA · EQUIPO DE SEGUNDA / NO INVENTARIADO", expanded=False):
+        st.markdown(
+            """<div style="display:block;margin:10px 0 6px;padding:10px 15px;border-radius:999px;
+            background:linear-gradient(135deg,#f97316,#c2410c);border:2px solid #fed7aa;
+            color:#fff7ed;font-weight:950;letter-spacing:.02em;box-shadow:0 0 13px #f9731688;
+            text-align:left;">📱 VENTA PERSONALIZADA · EQUIPO DE SEGUNDA / NO INVENTARIADO</div>""",
+            unsafe_allow_html=True,
+        )
+        with st.expander("➕ Abrir / ocultar formulario de venta personalizada", expanded=False):
             st.markdown('<div class="jd-card-inner">', unsafe_allow_html=True)
             st.caption("Registra celulares u otros artículos que no estén creados en el inventario. No descuenta stock.")
             with st.form(key=f"form_venta_personalizada_{st.session_state.venta_form_counter}", clear_on_submit=False):
