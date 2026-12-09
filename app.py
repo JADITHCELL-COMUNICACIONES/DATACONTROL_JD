@@ -4367,9 +4367,11 @@ if cfg['modo_taller'] == 1:
             # Cápsulas reales, como las de los estados del módulo Servicios,
             # pero ocultas hasta que el usuario abra el selector.
             if st.session_state[selector_marcas_key]:
-                for inicio_marcas in range(0, len(marcas_equipo), 6):
+                # Tres cápsulas por fila para mantener una cuadrícula ordenada
+                # en celulares, computadores, tablets y consolas.
+                for inicio_marcas in range(0, len(marcas_equipo), 3):
                     with st.container(horizontal=True, horizontal_alignment="left", gap="small"):
-                        for indice_marca, marca in enumerate(marcas_equipo[inicio_marcas:inicio_marcas + 6], start=inicio_marcas):
+                        for indice_marca, marca in enumerate(marcas_equipo[inicio_marcas:inicio_marcas + 3], start=inicio_marcas):
                             marca_slug = "".join(ch if ch.isalnum() else "_" for ch in marca.lower()).strip("_")
                             with st.container(key=f"marca_capsula_{fc}_{marca_slug}"):
                                 if st.button(
