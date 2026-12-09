@@ -2925,8 +2925,8 @@ if st.session_state.modulo_principal_activo == "ventas":
                 unsafe_allow_html=True,
             )
             with st.form(key=f"form_venta_personalizada_{st.session_state.venta_form_counter}", clear_on_submit=False):
-                vp_c1, vp_c2 = st.columns(2)
-                with vp_c1:
+                fila_tipo = st.columns(2)
+                with fila_tipo[0]:
                     vp_tipo = st.selectbox(
                         "Tipo de artículo",
                         options=["Celular de segunda", "Tablet de segunda", "Computador de segunda", "Consola de segunda", "Otro artículo", "Personalizado / escribir manualmente"],
@@ -2939,22 +2939,29 @@ if st.session_state.modulo_principal_activo == "ventas":
                             placeholder="Ejemplo: iPhone reacondicionado",
                             key=f"vp_tipo_manual_{st.session_state.venta_form_counter}",
                         )
+                with fila_tipo[1]:
                     vp_marca_modelo = st.text_input(
                         "Marca y modelo",
                         placeholder="Ejemplo: Samsung Galaxy A52",
                         key=f"vp_marca_modelo_{st.session_state.venta_form_counter}",
                     )
-                with vp_c2:
+
+                fila_imei = st.columns(2)
+                with fila_imei[0]:
                     vp_imei1 = st.text_input(
                         "IMEI 1 / Serial (opcional)",
                         placeholder="Primer IMEI, serial o referencia",
                         key=f"vp_imei_{st.session_state.venta_form_counter}",
                     )
+                with fila_imei[1]:
                     vp_imei2 = st.text_input(
                         "IMEI 2 (opcional)",
                         placeholder="Segundo IMEI, si el equipo tiene doble SIM",
                         key=f"vp_imei2_{st.session_state.venta_form_counter}",
                     )
+
+                fila_cobro = st.columns(2)
+                with fila_cobro[0]:
                     vp_precio = st.number_input(
                         "Precio unitario",
                         min_value=0.0,
@@ -2962,18 +2969,20 @@ if st.session_state.modulo_principal_activo == "ventas":
                         step=1000.0,
                         key=f"vp_precio_{st.session_state.venta_form_counter}",
                     )
+                with fila_cobro[1]:
+                    vp_cantidad = st.number_input(
+                        "Cantidad",
+                        min_value=1,
+                        value=1,
+                        step=1,
+                        key=f"vp_cantidad_{st.session_state.venta_form_counter}",
+                    )
+
                 vp_detalle = st.text_area(
                     "Descripción adicional (opcional)",
                     placeholder="Ejemplo: 128 GB, color negro, incluye cargador",
                     height=72,
                     key=f"vp_detalle_{st.session_state.venta_form_counter}",
-                )
-                vp_cantidad = st.number_input(
-                    "Cantidad",
-                    min_value=1,
-                    value=1,
-                    step=1,
-                    key=f"vp_cantidad_{st.session_state.venta_form_counter}",
                 )
                 btn_add_personalizada = st.form_submit_button("➕ AGREGAR VENTA PERSONALIZADA")
 
