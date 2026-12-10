@@ -4560,7 +4560,8 @@ if cfg['modo_taller'] == 1:
                                 ):
                                     st.session_state[marca_key] = marca
                                     st.session_state[selector_marcas_key] = False
-                                    st.session_state.pop(f"modelo_eq_{fc}", None)
+                                    modelos_nueva_marca = modelos_por_marca.get(marca, ["Escribir modelo manualmente"])
+                                    st.session_state[f"modelo_eq_{fc}"] = modelos_nueva_marca[0]
                                     st.session_state.pop(f"modelo_manual_{fc}", None)
                                     st.rerun(scope="app")
             marca_seleccionada = st.session_state[marca_key]
@@ -4591,14 +4592,6 @@ if cfg['modo_taller'] == 1:
             modelo_final = modelo_manual.strip() if modelo_manual else modelo_seleccionado
             equipo_base = " ".join(parte for parte in (marca_final, modelo_final) if parte and "manualmente" not in parte.lower()).strip()
             ot_equipo = " - ".join(parte for parte in (tipo_final, equipo_base) if parte).strip()
-            color_marca, fondo_marca = colores_marcas.get(marca_seleccionada, ("#94a3b8", "#e2e8f0"))
-            st.markdown(
-                f'<div style="display:inline-block;margin:4px 0 8px;padding:5px 10px;border-radius:999px;'
-                f'background:{fondo_marca};color:#172033;border:2px solid {color_marca};font-weight:900;'
-                f'box-shadow:0 0 9px {color_marca}88;">{simbolos_marcas.get(marca_seleccionada, "⚪")} '
-                f'Marca seleccionada: {escape(etiquetas_marcas.get(marca_final or marca_seleccionada, marca_final or marca_seleccionada))}</div>',
-                unsafe_allow_html=True,
-            )
 
         with col_b3:
             st.markdown('<div class="lbl-amarillo">COSTOS Y SEGURIDAD</div>', unsafe_allow_html=True)
