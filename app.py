@@ -5741,6 +5741,10 @@ if cfg['modo_taller'] == 1:
                     if st.session_state.get(pin_edit_cargado_key) != valor_pin_inicial:
                         st.session_state[pin_edit_key] = valor_pin_inicial
                         st.session_state[pin_edit_cargado_key] = valor_pin_inicial
+                    if es_pin_guardado and not st.session_state.get(pin_edit_key):
+                        # El valor guardado tiene prioridad sobre un estado vacío
+                        # que pueda devolver el widget después de un rerun.
+                        st.session_state[pin_edit_key] = valor_pin_guardado
                     pin_contrasena_edit = st.text_input(
                         "PIN o contraseña (si no usa patrón)",
                         placeholder="Ejemplo: 2580 o contraseña del equipo",
@@ -5771,9 +5775,10 @@ if cfg['modo_taller'] == 1:
                     patron_no_cambio = nuevo_patron_edit == patron_inicial_edit
                     if pin_escrito_edit:
                         seguridad_final_edit = f"PIN:{pin_escrito_edit}"
-                    elif original_es_textual_legacy and patron_no_cambio:
-                        # Protección para órdenes antiguas: si ya tenían una
-                        # contraseña y no se escribió una nueva, conservarla.
+                    elif seguridad_original_edit and patron_no_cambio:
+                        # Protección general: si ya había PIN/contraseña o
+                        # patrón guardado y no se modificó la cuadrícula,
+                        # conservar exactamente el valor original.
                         seguridad_final_edit = seguridad_original_edit
                     elif nuevo_patron_edit:
                         seguridad_final_edit = f"PATRON:{nuevo_patron_edit}"
