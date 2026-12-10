@@ -5760,11 +5760,25 @@ if cfg['modo_taller'] == 1:
                         )
                         st.session_state[patron_edit_key] = nuevo_patron_edit
                     st.caption(f"Secuencia actual: {nuevo_patron_edit or '—'}")
-                    seguridad_final_edit = (
-                        f"PIN:{pin_contrasena_edit.strip()}"
-                        if pin_contrasena_edit.strip()
-                        else (f"PATRON:{nuevo_patron_edit}" if nuevo_patron_edit else "")
+                    pin_escrito_edit = pin_contrasena_edit.strip()
+                    seguridad_original_edit = patron_guardado_bd.strip()
+                    original_es_textual_legacy = bool(
+                        seguridad_original_edit
+                        and not es_pin_guardado
+                        and not es_patron_guardado
+                        and any(c not in "123456789" for c in seguridad_original_edit)
                     )
+                    patron_no_cambio = nuevo_patron_edit == patron_inicial_edit
+                    if pin_escrito_edit:
+                        seguridad_final_edit = f"PIN:{pin_escrito_edit}"
+                    elif original_es_textual_legacy and patron_no_cambio:
+                        # Protección para órdenes antiguas: si ya tenían una
+                        # contraseña y no se escribió una nueva, conservarla.
+                        seguridad_final_edit = seguridad_original_edit
+                    elif nuevo_patron_edit:
+                        seguridad_final_edit = f"PATRON:{nuevo_patron_edit}"
+                    else:
+                        seguridad_final_edit = ""
                     st.caption("Al guardar, se usará el PIN/contraseña si está escrito; de lo contrario, se guardará el patrón.")
                     if st.button("🧹 Limpiar patrón", key=f"limpiar_patron_edit_{oid}", use_container_width=True):
                         st.session_state[patron_edit_key] = ""
