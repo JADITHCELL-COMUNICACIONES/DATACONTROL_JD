@@ -290,6 +290,16 @@ VALOR_BLOQUE_PUNTOS = 10000.0
 VALOR_POR_PUNTO = 100.0        # 100 puntos = $10.000 de descuento
 
 
+def seguridad_visible(valor):
+    """Quita las marcas internas usadas para distinguir PIN de patrón."""
+    texto = str(valor or "")
+    if texto.startswith("PIN:"):
+        return texto[4:]
+    if texto.startswith("PATRON:"):
+        return texto[7:]
+    return texto
+
+
 def calcular_puntos(valor_pagado):
     """Calcula puntos proporcionalmente sobre el valor efectivamente pagado."""
     try:
@@ -4717,7 +4727,13 @@ if cfg['modo_taller'] == 1:
         col_btn_reg_left, col_btn_reg1, col_btn_reg_right = st.columns([2, 1, 2])
         with col_btn_reg1:
             if st.button("💾  GUARDAR ORDEN", type="secondary", use_container_width=True, key=f"t_btn_save_{fc}"):
-                patron_guardar = ot_patron_txt.strip() if ot_patron_txt else st.session_state.patron_secuencia.strip()
+                patron_escrito = ot_patron_txt.strip() if ot_patron_txt else ""
+                patron_dibujado = st.session_state.patron_secuencia.strip()
+                patron_guardar = (
+                    f"PIN:{patron_escrito}"
+                    if patron_escrito
+                    else (f"PATRON:{patron_dibujado}" if patron_dibujado else "")
+                )
                 firma_guardar = st.session_state.firma_secuencia if isinstance(st.session_state.firma_secuencia, str) else ""
                 
                 def limpiar_monto(val_txt):
@@ -4933,7 +4949,7 @@ if cfg['modo_taller'] == 1:
  EQUIPO:  {rt['equipo']}
 	IMEI:    {rt['imei']}
 	FALLA:   {rt['falla']}
-	SEGURIDAD/PATRÓN: {rt['patron']}
+	SEGURIDAD/PATRÓN: {seguridad_visible(rt['patron'])}
 	NOTAS:   {rt['chequeo']}
 	{bloque_materiales_ticket}
 	------------------------------------------
@@ -5650,7 +5666,19 @@ if cfg['modo_taller'] == 1:
                     patron_edit_key = f"patron_edit_secuencia_{oid}"
                     patron_edit_cargado_key = f"patron_edit_cargado_{oid}"
                     patron_edit_reset_key = f"patron_edit_reset_{oid}"
-                    patron_inicial_edit = "".join(c for c in patron_guardado_bd if c in "123456789")
+                    es_pin_guardado = patron_guardado_bd.startswith("PIN:")
+                    es_patron_guardado = patron_guardado_bd.startswith("PATRON:")
+                    valor_pin_guardado = seguridad_visible(patron_guardado_bd) if es_pin_guardado else ""
+                    valor_patron_guardado = (
+                        seguridad_visible(patron_guardado_bd)
+                        if es_patron_guardado
+                        else patron_guardado_bd
+                    )
+                    patron_inicial_edit = (
+                        ""
+                        if es_pin_guardado
+                        else "".join(c for c in valor_patron_guardado if c in "123456789")
+                    )
                     if st.session_state.get(patron_edit_cargado_key) != patron_inicial_edit:
                         st.session_state[patron_edit_key] = patron_inicial_edit
                         st.session_state[patron_edit_cargado_key] = patron_inicial_edit
@@ -5667,15 +5695,21 @@ if cfg['modo_taller'] == 1:
                     st.caption("Dibuja nuevamente sobre la cuadrícula para modificar el patrón.")
                     pin_edit_key = f"pin_contrasena_edit_{oid}"
                     pin_edit_cargado_key = f"pin_contrasena_cargado_{oid}"
-                    # Las contraseñas textuales o con 0 se muestran aquí; los
-                    # patrones numéricos continúan cargándose en la cuadrícula.
+                    # Los valores marcados como PIN/contraseña se muestran aquí;
+                    # solo las secuencias de patrón se cargan en la cuadrícula.
                     valor_pin_inicial = (
-                        patron_guardado_bd
-                        if patron_guardado_bd and (
-                            any(c not in "123456789" for c in patron_guardado_bd)
-                            or len(patron_guardado_bd) < 3
-                        )
+                        valor_pin_guardado
+                        if es_pin_guardado
                         else ""
+                        if es_patron_guardado
+                        else (
+                            patron_guardado_bd
+                            if patron_guardado_bd and (
+                                any(c not in "123456789" for c in patron_guardado_bd)
+                                or len(patron_guardado_bd) < 3
+                            )
+                            else ""
+                        )
                     )
                     if st.session_state.get(pin_edit_cargado_key) != valor_pin_inicial:
                         st.session_state[pin_edit_key] = valor_pin_inicial
@@ -5699,7 +5733,11 @@ if cfg['modo_taller'] == 1:
                         )
                         st.session_state[patron_edit_key] = nuevo_patron_edit
                     st.caption(f"Secuencia actual: {nuevo_patron_edit or '—'}")
-                    seguridad_final_edit = pin_contrasena_edit.strip() or nuevo_patron_edit
+                    seguridad_final_edit = (
+                        f"PIN:{pin_contrasena_edit.strip()}"
+                        if pin_contrasena_edit.strip()
+                        else (f"PATRON:{nuevo_patron_edit}" if nuevo_patron_edit else "")
+                    )
                     st.caption("Al guardar, se usará el PIN/contraseña si está escrito; de lo contrario, se guardará el patrón.")
                     if st.button("🧹 Limpiar patrón", key=f"limpiar_patron_edit_{oid}", use_container_width=True):
                         st.session_state[patron_edit_key] = ""
