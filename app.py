@@ -5955,7 +5955,9 @@ if cfg['modo_taller'] == 1:
                             }
                             mensaje_estado = mensajes_estado.get(nuevo_estado_edit)
                             telefono_cliente = re.sub(r"\D", "", str(nuevo_telefono_edit or ""))
-                            st.session_state.ficha_orden_id = None
+                            # Mantener la ficha abierta para confirmar visualmente
+                            # que el PIN, contraseña o patrón quedó guardado.
+                            st.session_state.ficha_orden_id = int(oid)
 
                             if mensaje_estado and telefono_cliente:
                                 st.session_state.whatsapp_pendiente = (
