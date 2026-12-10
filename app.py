@@ -4561,13 +4561,34 @@ if cfg['modo_taller'] == 1:
                                     st.session_state[marca_key] = marca
                                     st.session_state[selector_marcas_key] = False
                                     modelos_nueva_marca = modelos_por_marca.get(marca, ["Escribir modelo manualmente"])
-                                    st.session_state[f"modelo_eq_{fc}"] = modelos_nueva_marca[0]
+                                    manual_nuevo = next(
+                                        (opcion for opcion in modelos_nueva_marca if "manual" in str(opcion).lower()),
+                                        None,
+                                    )
+                                    st.session_state[f"modelo_eq_{fc}"] = (
+                                        modelos_nueva_marca[1] if manual_nuevo and len(modelos_nueva_marca) > 1 else modelos_nueva_marca[0]
+                                    )
                                     st.session_state.pop(f"modelo_manual_{fc}", None)
                                     st.rerun(scope="app")
             marca_seleccionada = st.session_state[marca_key]
             modelos_disponibles = modelos_por_marca.get(marca_seleccionada, ["Escribir modelo manualmente"])
+            opciones_manuales_modelo = [
+                opcion for opcion in modelos_disponibles if "manual" in str(opcion).lower()
+            ]
+            opciones_normales_modelo = [
+                opcion for opcion in modelos_disponibles if "manual" not in str(opcion).lower()
+            ]
+            # La opción manual queda siempre visible al inicio de la lista.
+            modelos_disponibles = opciones_manuales_modelo + opciones_normales_modelo
             opciones_modelo_manual = ("Otro modelo / escribir manualmente", "Escribir modelo manualmente")
             modelo_guardado = st.session_state.get(f"modelo_eq_{fc}", "")
+            if modelo_guardado not in modelos_disponibles:
+                st.session_state[f"modelo_eq_{fc}"] = (
+                    opciones_normales_modelo[0]
+                    if opciones_normales_modelo
+                    else (opciones_manuales_modelo[0] if opciones_manuales_modelo else "")
+                )
+                modelo_guardado = st.session_state[f"modelo_eq_{fc}"]
             if modelo_guardado in opciones_modelo_manual:
                 # Al elegir la opción manual, el selector ocupa el mismo lugar
                 # y se convierte directamente en un campo de escritura.
