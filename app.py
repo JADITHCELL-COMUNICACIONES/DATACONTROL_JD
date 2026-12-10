@@ -4560,20 +4560,33 @@ if cfg['modo_taller'] == 1:
                                 ):
                                     st.session_state[marca_key] = marca
                                     st.session_state[selector_marcas_key] = False
+                                    st.session_state.pop(f"modelo_eq_{fc}", None)
+                                    st.session_state.pop(f"modelo_manual_{fc}", None)
                                     st.rerun(scope="app")
             marca_seleccionada = st.session_state[marca_key]
             modelos_disponibles = modelos_por_marca.get(marca_seleccionada, ["Escribir modelo manualmente"])
-            modelo_seleccionado = st.selectbox(
-                "Modelo del equipo *",
-                options=modelos_disponibles,
-                key=f"modelo_eq_{fc}",
-            )
+            opciones_modelo_manual = ("Otro modelo / escribir manualmente", "Escribir modelo manualmente")
+            modelo_guardado = st.session_state.get(f"modelo_eq_{fc}", "")
+            if modelo_guardado in opciones_modelo_manual:
+                # Al elegir la opción manual, el selector ocupa el mismo lugar
+                # y se convierte directamente en un campo de escritura.
+                modelo_seleccionado = modelo_guardado
+                modelo_manual = st.text_input(
+                    "Modelo del equipo *",
+                    placeholder="Escriba aquí el modelo que no aparece en la lista",
+                    key=f"modelo_manual_{fc}",
+                    help="Este campo reemplaza temporalmente la lista para escribir el modelo exacto.",
+                )
+            else:
+                modelo_seleccionado = st.selectbox(
+                    "Modelo del equipo *",
+                    options=modelos_disponibles,
+                    key=f"modelo_eq_{fc}",
+                )
+                modelo_manual = ""
             marca_manual = ""
             if marca_seleccionada == "Otra marca / escribir manualmente":
                 marca_manual = st.text_input("Escriba la marca", placeholder="Marca no incluida", key=f"marca_manual_{fc}")
-            modelo_manual = ""
-            if modelo_seleccionado in ("Otro modelo / escribir manualmente", "Escribir modelo manualmente"):
-                modelo_manual = st.text_input("Escriba el modelo", placeholder="Modelo no incluido", key=f"modelo_manual_{fc}")
             marca_final = marca_manual.strip() if marca_seleccionada == "Otra marca / escribir manualmente" else marca_seleccionada
             modelo_final = modelo_manual.strip() if modelo_manual else modelo_seleccionado
             equipo_base = " ".join(parte for parte in (marca_final, modelo_final) if parte and "manualmente" not in parte.lower()).strip()
