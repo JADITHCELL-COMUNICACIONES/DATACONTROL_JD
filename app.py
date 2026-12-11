@@ -4610,7 +4610,12 @@ if cfg['modo_taller'] == 1:
             if marca_seleccionada == "Otra marca / escribir manualmente":
                 marca_manual = st.text_input("Escriba la marca", placeholder="Marca no incluida", key=f"marca_manual_{fc}")
             marca_final = marca_manual.strip() if marca_seleccionada == "Otra marca / escribir manualmente" else marca_seleccionada
-            modelo_final = modelo_manual.strip() if modelo_manual else modelo_seleccionado
+            modelo_manual_guardado = str(st.session_state.get(f"modelo_manual_{fc}", "") or "").strip()
+            modelo_final = (
+                modelo_manual_guardado or modelo_manual.strip()
+                if modelo_seleccionado in opciones_modelo_manual
+                else modelo_seleccionado
+            )
             equipo_base = " ".join(parte for parte in (marca_final, modelo_final) if parte and "manualmente" not in parte.lower()).strip()
             ot_equipo = " - ".join(parte for parte in (tipo_final, equipo_base) if parte).strip()
 
