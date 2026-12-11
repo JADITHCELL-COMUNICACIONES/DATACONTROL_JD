@@ -5700,6 +5700,18 @@ if cfg['modo_taller'] == 1:
                 st.markdown("##### 📝 Actualizar datos del servicio")
                 edit_col1, edit_col2 = st.columns(2)
                 with edit_col1:
+                    nuevo_nombre_cliente_edit = st.text_input(
+                        "Nombre del cliente",
+                        value=str(ord_data[1] or ""),
+                        placeholder="Nombre completo del cliente",
+                        key=f"edit_nombre_cliente_{oid}",
+                    )
+                    nueva_cedula_cliente_edit = st.text_input(
+                        "Cédula / NIT del cliente",
+                        value=str(ord_data[2] or ""),
+                        placeholder="Déjala vacía si el cliente no tiene cédula",
+                        key=f"edit_cedula_cliente_{oid}",
+                    )
                     nueva_falla_edit = st.text_area(
                         "Falla reportada / diagnóstico actualizado",
                         value=str(ord_data[7] or ""),
@@ -5941,8 +5953,10 @@ if cfg['modo_taller'] == 1:
                                     f"{nueva_novedad_edit.strip()}"
                                 ).strip()
                             cursor.execute(
-                                "UPDATE ordenes_servicio SET falla=?, costo=?, telefono=?, detalles_chequeo=?, pin_patron=?, estado=?, abono=? WHERE id=?",
+                                "UPDATE ordenes_servicio SET cliente=?, cedula=?, falla=?, costo=?, telefono=?, detalles_chequeo=?, pin_patron=?, estado=?, abono=? WHERE id=?",
                                 (
+                                    nuevo_nombre_cliente_edit.strip(),
+                                    nueva_cedula_cliente_edit.strip(),
                                     falla_final,
                                     float(nuevo_costo_edit),
                                     nuevo_telefono_edit.strip(),
@@ -5960,8 +5974,8 @@ if cfg['modo_taller'] == 1:
                             ):
                                 registrar_puntos(
                                     conn,
-                                    ord_data[2],
-                                    ord_data[1],
+                                    nueva_cedula_cliente_edit.strip(),
+                                    nuevo_nombre_cliente_edit.strip(),
                                     nuevo_telefono_edit,
                                     puntos_liquidacion_entrega,
                                     "ORDEN_LIQUIDACION",
@@ -5972,8 +5986,8 @@ if cfg['modo_taller'] == 1:
                                 referencia_abono = f"{oid}-ABONO-{obtener_tiempo_colombia().strftime('%Y%m%d%H%M%S%f')}"
                                 registrar_puntos(
                                     conn,
-                                    ord_data[2],
-                                    ord_data[1],
+                                    nueva_cedula_cliente_edit.strip(),
+                                    nuevo_nombre_cliente_edit.strip(),
                                     nuevo_telefono_edit,
                                     nuevo_abono_suma,
                                     "ORDEN_ABONO",
