@@ -4343,6 +4343,8 @@ if cfg['modo_taller'] == 1:
                 st.session_state[tipo_anterior_key] = tipo_dispositivo
                 st.session_state.pop(marca_key, None)
                 st.session_state.pop(f"modelo_eq_{fc}", None)
+                st.session_state[f"modelo_manual_activo_{fc}"] = False
+                st.session_state.pop(f"modelo_manual_{fc}", None)
 
             marcas_equipo = [
                 "Samsung", "Apple", "Xiaomi", "Motorola", "Huawei", "Oppo",
@@ -4560,6 +4562,7 @@ if cfg['modo_taller'] == 1:
                                 ):
                                     st.session_state[marca_key] = marca
                                     st.session_state[selector_marcas_key] = False
+                                    st.session_state[f"modelo_manual_activo_{fc}"] = False
                                     modelos_nueva_marca = modelos_por_marca.get(marca, ["Escribir modelo manualmente"])
                                     manual_nuevo = next(
                                         (opcion for opcion in modelos_nueva_marca if "manual" in str(opcion).lower()),
@@ -4581,18 +4584,20 @@ if cfg['modo_taller'] == 1:
             # La opción manual queda siempre visible al inicio de la lista.
             modelos_disponibles = opciones_manuales_modelo + opciones_normales_modelo
             opciones_modelo_manual = ("Otro modelo / escribir manualmente", "Escribir modelo manualmente")
+            modelo_manual_activo_key = f"modelo_manual_activo_{fc}"
+            modelo_manual_activo = bool(st.session_state.get(modelo_manual_activo_key, False))
             modelo_guardado = st.session_state.get(f"modelo_eq_{fc}", "")
-            if modelo_guardado not in modelos_disponibles:
-                st.session_state[f"modelo_eq_{fc}"] = (
-                    opciones_normales_modelo[0]
-                    if opciones_normales_modelo
-                    else (opciones_manuales_modelo[0] if opciones_manuales_modelo else "")
-                )
-                modelo_guardado = st.session_state[f"modelo_eq_{fc}"]
             if modelo_guardado in opciones_modelo_manual:
+                st.session_state[modelo_manual_activo_key] = True
+                modelo_manual_activo = True
+                st.session_state[f"modelo_manual_opcion_{fc}"] = modelo_guardado
+            if modelo_manual_activo:
                 # Al elegir la opción manual, el selector ocupa el mismo lugar
                 # y se convierte directamente en un campo de escritura.
-                modelo_seleccionado = modelo_guardado
+                modelo_seleccionado = st.session_state.get(
+                    f"modelo_manual_opcion_{fc}",
+                    opciones_manuales_modelo[0] if opciones_manuales_modelo else "Otro modelo / escribir manualmente",
+                )
                 modelo_manual = st.text_input(
                     "Modelo del equipo *",
                     placeholder="Escriba aquí el modelo que no aparece en la lista",
@@ -4600,11 +4605,22 @@ if cfg['modo_taller'] == 1:
                     help="Este campo reemplaza temporalmente la lista para escribir el modelo exacto.",
                 )
             else:
+                if modelo_guardado not in modelos_disponibles:
+                    st.session_state[f"modelo_eq_{fc}"] = (
+                        opciones_normales_modelo[0]
+                        if opciones_normales_modelo
+                        else (opciones_manuales_modelo[0] if opciones_manuales_modelo else "")
+                    )
                 modelo_seleccionado = st.selectbox(
                     "Modelo del equipo *",
                     options=modelos_disponibles,
                     key=f"modelo_eq_{fc}",
                 )
+                if modelo_seleccionado in opciones_modelo_manual:
+                    st.session_state[modelo_manual_activo_key] = True
+                    st.session_state[f"modelo_manual_opcion_{fc}"] = modelo_seleccionado
+                else:
+                    st.session_state[modelo_manual_activo_key] = False
                 modelo_manual = ""
             marca_manual = ""
             if marca_seleccionada == "Otra marca / escribir manualmente":
