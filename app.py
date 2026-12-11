@@ -1199,6 +1199,48 @@ div[class*="st-key-edit_est_"] {
     box-shadow: 0 0 0 2px rgba(167,139,250,.16), 0 8px 20px rgba(0,0,0,.20) !important;
 }
 
+/* Datos corregibles del cliente en el Banco de Reparación. */
+[class*="st-key-edit_nombre_cliente_"] > div,
+[class*="st-key-edit_cedula_cliente_"] > div {
+    background: linear-gradient(145deg, #10233a, #0c1b2e) !important;
+    border: 1px solid #334155 !important;
+    border-radius: 14px !important;
+    padding: 10px 12px 12px !important;
+    margin: 0 0 12px 0 !important;
+    box-shadow: 0 5px 14px rgba(8, 19, 33, .28) !important;
+}
+[class*="st-key-edit_nombre_cliente_"] > div { border-left: 4px solid #38bdf8 !important; }
+[class*="st-key-edit_cedula_cliente_"] > div { border-left: 4px solid #facc15 !important; }
+[class*="st-key-edit_nombre_cliente_"] label { color: #7dd3fc !important; font-weight: 850 !important; }
+[class*="st-key-edit_cedula_cliente_"] label { color: #fde68a !important; font-weight: 850 !important; }
+[class*="st-key-edit_nombre_cliente_"] div[data-baseweb="input"],
+[class*="st-key-edit_cedula_cliente_"] div[data-baseweb="input"] {
+    background: #0c192a !important;
+    border: 1px solid #475569 !important;
+    border-radius: 10px !important;
+}
+[class*="st-key-edit_nombre_cliente_"] input,
+[class*="st-key-edit_cedula_cliente_"] input {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+div[class*="st-key-edit_nombre_cliente_"],
+div[class*="st-key-edit_cedula_cliente_"] {
+    padding: 8px 10px 10px !important;
+    margin: 8px 0 !important;
+    border-radius: 12px !important;
+}
+div[class*="st-key-edit_nombre_cliente_"] {
+    border: 2px solid #38bdf8 !important;
+    background: linear-gradient(145deg, #164e73, #0c304b) !important;
+    box-shadow: 0 0 0 2px rgba(56,189,248,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+div[class*="st-key-edit_cedula_cliente_"] {
+    border: 2px solid #facc15 !important;
+    background: linear-gradient(145deg, #713f12, #3b240c) !important;
+    box-shadow: 0 0 0 2px rgba(250,204,21,.16), 0 8px 20px rgba(0,0,0,.20) !important;
+}
+
 /* Cápsulas completas del Módulo de Venta: cliente, productos, cobro y
    datos técnicos quedan diferenciados sin modificar el flujo de la venta. */
 div[class*="st-key-v_ced_"],
