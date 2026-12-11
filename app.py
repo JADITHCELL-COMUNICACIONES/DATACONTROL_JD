@@ -3531,11 +3531,23 @@ if st.session_state.modulo_principal_activo == "puntos":
     st.subheader("⭐ Puntos de Clientes")
     st.caption("2 puntos por cada $10.000 efectivamente pagados en ventas y abonos de reparaciones.")
     st.info("Cada punto equivale a $100 de bonificación. Por ejemplo: 100 puntos = $10.000.")
-    busqueda_puntos = st.text_input(
-        "Buscar cliente por cédula o nombre",
-        placeholder="Escribe la cédula o el nombre...",
-        key="buscar_cedula_puntos",
-    ).strip()
+    filtro_puntos_col1, filtro_puntos_col2 = st.columns([1, 2])
+    with filtro_puntos_col1:
+        criterio_busqueda_puntos = st.selectbox(
+            "Filtrar búsqueda por",
+            ["Nombre", "Número de cédula"],
+            key="criterio_busqueda_puntos",
+        )
+    with filtro_puntos_col2:
+        busqueda_puntos = st.text_input(
+            f"Buscar por {criterio_busqueda_puntos.lower()}",
+            placeholder=(
+                "Escribe el nombre del cliente..."
+                if criterio_busqueda_puntos == "Nombre"
+                else "Escribe el número de cédula..."
+            ),
+            key="buscar_cedula_puntos",
+        ).strip()
     conn_puntos_ui = obtener_conexion()
     cur_puntos_ui = conn_puntos_ui.cursor()
     reconstruir_saldos_puntos(conn_puntos_ui)
@@ -3670,14 +3682,18 @@ if st.session_state.modulo_principal_activo == "puntos":
                 grupo_encontrado["telefono"] = telefono_fila
 
     if busqueda_puntos:
-        termino = normalizar_nombre_consulta(busqueda_puntos)
-        digitos_termino = re.sub(r"\D", "", busqueda_puntos)
-        grupos_puntos = [
-            grupo for grupo in grupos_puntos
-            if termino in normalizar_nombre_consulta(grupo["nombre"])
-            or digitos_termino in re.sub(r"\D", "", str(grupo["cedula"]))
-            or digitos_termino in re.sub(r"\D", "", str(grupo["telefono"]))
-        ]
+        if criterio_busqueda_puntos == "Nombre":
+            termino = normalizar_nombre_consulta(busqueda_puntos)
+            grupos_puntos = [
+                grupo for grupo in grupos_puntos
+                if termino in normalizar_nombre_consulta(grupo["nombre"])
+            ]
+        else:
+            digitos_termino = re.sub(r"\D", "", busqueda_puntos)
+            grupos_puntos = [
+                grupo for grupo in grupos_puntos
+                if digitos_termino in re.sub(r"\D", "", str(grupo["cedula"]))
+            ]
 
     if not grupos_puntos:
         st.info("Todavía no hay clientes con puntos acumulados.")
