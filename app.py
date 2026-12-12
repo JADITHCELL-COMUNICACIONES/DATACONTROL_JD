@@ -3083,27 +3083,31 @@ if st.session_state.modulo_principal_activo == "ventas":
                 </style>""",
                 unsafe_allow_html=True,
             )
+            # El selector y su campo dependiente quedan fuera de st.form.
+            # Así Streamlit vuelve a ejecutar inmediatamente al cambiar a
+            # "Personalizado / escribir manualmente" y muestra el campo sin
+            # obligar al usuario a pulsar primero el botón de agregar.
+            fila_tipo = st.columns(2)
+            with fila_tipo[0]:
+                vp_tipo = st.selectbox(
+                    "Tipo de artículo",
+                    options=["Celular de segunda", "Tablet de segunda", "Computador de segunda", "Consola de segunda", "Otro artículo", "Personalizado / escribir manualmente"],
+                    key=f"vp_tipo_{st.session_state.venta_form_counter}",
+                )
+            with fila_tipo[1]:
+                vp_tipo_manual = st.text_input(
+                    "Escriba el tipo de artículo" if vp_tipo == "Personalizado / escribir manualmente" else "Tipo personalizado (opcional)",
+                    placeholder="Ejemplo: iPhone reacondicionado" if vp_tipo == "Personalizado / escribir manualmente" else "Seleccione tipo personalizado si lo necesita",
+                    key=f"vp_tipo_manual_{st.session_state.venta_form_counter}",
+                    disabled=vp_tipo != "Personalizado / escribir manualmente",
+                )
+
             with st.form(key=f"form_venta_personalizada_{st.session_state.venta_form_counter}", clear_on_submit=False):
-                fila_tipo = st.columns(2)
-                with fila_tipo[0]:
-                    vp_tipo = st.selectbox(
-                        "Tipo de artículo",
-                        options=["Celular de segunda", "Tablet de segunda", "Computador de segunda", "Consola de segunda", "Otro artículo", "Personalizado / escribir manualmente"],
-                        key=f"vp_tipo_{st.session_state.venta_form_counter}",
-                    )
-                    vp_tipo_manual = ""
-                    if vp_tipo == "Personalizado / escribir manualmente":
-                        vp_tipo_manual = st.text_input(
-                            "Escriba el tipo de artículo",
-                            placeholder="Ejemplo: iPhone reacondicionado",
-                            key=f"vp_tipo_manual_{st.session_state.venta_form_counter}",
-                        )
-                with fila_tipo[1]:
-                    vp_marca_modelo = st.text_input(
-                        "Marca y modelo",
-                        placeholder="Ejemplo: Samsung Galaxy A52",
-                        key=f"vp_marca_modelo_{st.session_state.venta_form_counter}",
-                    )
+                vp_marca_modelo = st.text_input(
+                    "Marca y modelo",
+                    placeholder="Ejemplo: Samsung Galaxy A52",
+                    key=f"vp_marca_modelo_{st.session_state.venta_form_counter}",
+                )
 
                 fila_imei = st.columns(2)
                 with fila_imei[0]:
