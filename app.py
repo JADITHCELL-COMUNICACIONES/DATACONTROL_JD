@@ -1277,6 +1277,82 @@ div[class*="st-key-v_num_recibido_"] { border-color: #facc15 !important; backgro
 div[class*="st-key-v_imei1_input_"],
 div[class*="st-key-v_imei2_input_"] { border-color: #f97316 !important; background: linear-gradient(145deg, #713315, #3c1d0e) !important; }
 
+/* Crédito integrado al Módulo de Venta. */
+div[class*="st-key-v_modo_pago_"] {
+    border: 2px solid #facc15 !important;
+    background: linear-gradient(145deg, #713f12, #3b240c) !important;
+    box-shadow: 0 0 0 2px rgba(250,204,21,.16), 0 6px 16px rgba(0,0,0,.18) !important;
+}
+div[class*="st-key-v_modo_pago_"] label { color: #fde68a !important; font-weight: 900 !important; }
+div[class*="st-key-v_modo_pago_"] div[data-baseweb="select"] {
+    background: #0c192a !important;
+    border: 1px solid #facc15 !important;
+    border-radius: 10px !important;
+}
+div[class*="st-key-v_num_recibido_"] {
+    border-color: #22c55e !important;
+    background: linear-gradient(145deg, #14532d, #0b3020) !important;
+}
+div[class*="st-key-v_num_recibido_"] input { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+div[class*="st-key-v_fecha_vencimiento_"] {
+    border: 2px solid #f97316 !important;
+    background: linear-gradient(145deg, #713315, #3c1d0e) !important;
+    border-radius: 12px !important;
+    padding: 8px 10px 10px !important;
+    box-shadow: 0 0 0 2px rgba(249,115,22,.16), 0 6px 16px rgba(0,0,0,.18) !important;
+}
+div[class*="st-key-v_fecha_vencimiento_"] label { color: #fed7aa !important; font-weight: 900 !important; }
+div[class*="st-key-v_fecha_vencimiento_"] input {
+    background: #0c192a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-radius: 10px !important;
+}
+div[data-testid="stExpander"]:has(.credito-panel-titulo) {
+    background: linear-gradient(145deg, #172554, #111827) !important;
+    border: 2px solid #8b5cf6 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 0 18px rgba(139,92,246,.35) !important;
+}
+.credito-panel-titulo {
+    display: block;
+    margin: 0 0 10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+    border: 2px solid #c4b5fd;
+    color: #ffffff;
+    font-weight: 950;
+    letter-spacing: .02em;
+    box-shadow: 0 0 12px rgba(139,92,246,.45);
+}
+.credito-recordatorio {
+    display: inline-block;
+    margin: 8px 0 12px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #16a34a, #166534);
+    border: 2px solid #86efac;
+    color: #ffffff !important;
+    font-weight: 900;
+    text-decoration: none !important;
+    box-shadow: 0 0 12px rgba(34,197,94,.35);
+}
+.credito-recordatorio:hover { filter: brightness(1.12); }
+div[class*="st-key-venta_busqueda_credito_"] > div,
+div[class*="st-key-venta_filtro_estado_credito_"] > div,
+div[class*="st-key-venta_credito_seleccionado_"] > div,
+div[class*="st-key-venta_abono_credito_"] > div {
+    border: 2px solid #8b5cf6 !important;
+    background: linear-gradient(145deg, #312e81, #1e1b4b) !important;
+    border-radius: 12px !important;
+    padding: 8px 10px 10px !important;
+}
+div[class*="st-key-venta_busqueda_credito_"] label,
+div[class*="st-key-venta_filtro_estado_credito_"] label,
+div[class*="st-key-venta_credito_seleccionado_"] label,
+div[class*="st-key-venta_abono_credito_"] label { color: #ddd6fe !important; font-weight: 900 !important; }
+
 div[class*="st-key-v_ced_"] input,
 div[class*="st-key-v_nom_"] input,
 div[class*="st-key-v_tel_"] input,
@@ -2651,6 +2727,33 @@ def inicializar_bd():
                         notas TEXT,
                         fecha TEXT)''')
 
+    cursor.execute('''CREATE TABLE IF NOT EXISTS creditos_venta (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        venta_ref TEXT UNIQUE NOT NULL,
+                        cliente TEXT,
+                        cedula TEXT,
+                        telefono TEXT,
+                        total REAL DEFAULT 0,
+                        abonado REAL DEFAULT 0,
+                        saldo REAL DEFAULT 0,
+                        estado TEXT DEFAULT 'PENDIENTE',
+                        fecha TEXT,
+                        actualizado TEXT,
+                        fecha_vencimiento TEXT,
+                        notas TEXT)''')
+
+    cursor.execute('''CREATE TABLE IF NOT EXISTS abonos_credito (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT,
+                        credito_id INTEGER NOT NULL,
+                        venta_ref TEXT NOT NULL,
+                        cliente TEXT,
+                        cedula TEXT,
+                        monto REAL NOT NULL,
+                        fecha TEXT,
+                        detalle TEXT,
+                        UNIQUE(venta_ref, fecha, monto),
+                        FOREIGN KEY (credito_id) REFERENCES creditos_venta(id))''')
+
     cursor.execute('''CREATE TABLE IF NOT EXISTS clientes_puntos (
                         cedula TEXT PRIMARY KEY,
                         cliente TEXT,
@@ -2701,6 +2804,7 @@ def inicializar_bd():
         "ALTER TABLE ventas ADD COLUMN vuelto REAL DEFAULT 0",
         "ALTER TABLE ventas ADD COLUMN orden_id INTEGER",
         "ALTER TABLE ventas ADD COLUMN tipo_venta TEXT DEFAULT 'VENTA DIRECTA'",
+        "ALTER TABLE creditos_venta ADD COLUMN fecha_vencimiento TEXT",
         "ALTER TABLE ordenes_servicio ADD COLUMN firma_path TEXT",
         "ALTER TABLE ordenes_servicio ADD COLUMN seguimiento_token TEXT"
     ]:
@@ -2722,6 +2826,9 @@ def inicializar_bd():
         "CREATE INDEX IF NOT EXISTS idx_ventas_orden_tipo ON ventas(orden_id, tipo_venta)",
         "CREATE INDEX IF NOT EXISTS idx_evidencias_orden ON evidencias_orden(orden_id)",
         "CREATE INDEX IF NOT EXISTS idx_movimientos_puntos_cedula ON movimientos_puntos(cedula)",
+        "CREATE INDEX IF NOT EXISTS idx_creditos_estado_fecha ON creditos_venta(estado, fecha)",
+        "CREATE INDEX IF NOT EXISTS idx_creditos_cliente ON creditos_venta(cliente, cedula)",
+        "CREATE INDEX IF NOT EXISTS idx_abonos_credito ON abonos_credito(credito_id, fecha)",
     ]
     for indice_sql in indices_sql:
         try:
@@ -3144,8 +3251,39 @@ if st.session_state.modulo_principal_activo == "ventas":
         st.markdown('<div class="lbl-amarillo" style="font-size: 15px; margin-top: 10px;">Total</div>', unsafe_allow_html=True)
         st.markdown(f'<div class="val-total">${subtotal_calc:,.2f}</div>', unsafe_allow_html=True)
 
-        st.markdown("<br>**Recibido (Opcional)**", unsafe_allow_html=True)
-        v_recibido = st.number_input("Recibido", min_value=0.0, value=0.0, step=1000.0, label_visibility="collapsed", key=f"v_num_recibido_{st.session_state.venta_form_counter}")
+        st.markdown(
+            '<div class="lbl-amarillo" style="font-size:15px;margin-top:10px;">💳 Forma de pago</div>',
+            unsafe_allow_html=True,
+        )
+        modo_pago_venta = st.selectbox(
+            "Forma de pago",
+            ["Pago completo", "Venta a crédito"],
+            key=f"v_modo_pago_{st.session_state.venta_form_counter}",
+            label_visibility="collapsed",
+        )
+        es_venta_credito = modo_pago_venta == "Venta a crédito"
+        st.markdown(
+            "<br>**Abono inicial / recibido (opcional)**" if es_venta_credito else "<br>**Recibido (opcional)**",
+            unsafe_allow_html=True,
+        )
+        v_recibido = st.number_input(
+            "Abono inicial" if es_venta_credito else "Recibido",
+            min_value=0.0,
+            value=0.0,
+            step=1000.0,
+            label_visibility="collapsed",
+            key=f"v_num_recibido_{st.session_state.venta_form_counter}",
+        )
+        if es_venta_credito:
+            st.caption(f"Saldo que quedará pendiente: ${max(subtotal_calc - v_recibido, 0):,.0f}")
+            fecha_vencimiento_credito = st.date_input(
+                "Fecha acordada de pago",
+                value=obtener_tiempo_colombia().date() + datetime.timedelta(days=30),
+                min_value=obtener_tiempo_colombia().date(),
+                key=f"v_fecha_vencimiento_{st.session_state.venta_form_counter}",
+            )
+        else:
+            fecha_vencimiento_credito = None
 
         if cfg['modo_taller'] == 1:
             st.markdown('<div class="jd-card-inner">', unsafe_allow_html=True)
@@ -3171,6 +3309,14 @@ if st.session_state.modulo_principal_activo == "ventas":
                     cliente_venta = str(v_nombre_cliente or "").strip() or "CONSUMIDOR FINAL"
                     cedula_venta = str(v_cedula or "").strip() or "N/A"
                     telefono_venta = str(v_telefono or "").strip() or "N/A"
+                    fecha_vencimiento_iso = fecha_vencimiento_credito.isoformat() if fecha_vencimiento_credito else None
+                    recibido_operacion = float(v_recibido or 0.0) if es_venta_credito else (float(v_recibido or 0.0) if v_recibido > 0 else float(subtotal_calc))
+                    if es_venta_credito and cliente_venta == "CONSUMIDOR FINAL":
+                        raise ValueError("Para una venta a crédito debes indicar el nombre del cliente.")
+                    if recibido_operacion > float(subtotal_calc):
+                        raise ValueError("El abono o recibido no puede ser mayor que el total de la venta.")
+                    if not es_venta_credito and recibido_operacion < float(subtotal_calc):
+                        raise ValueError("El recibido es menor que el total. Selecciona 'Venta a crédito' para registrar el saldo pendiente.")
 
                     for itm in st.session_state.carrito:
                         if not itm.get("personalizado", False):
@@ -3180,7 +3326,7 @@ if st.session_state.modulo_principal_activo == "ventas":
                         imei1_item = str(itm.get("imei1") or v_imei1 or "")
                         imei2_item = str(itm.get("imei2") or v_imei2 or "")
                         cursor.execute(
-                            "INSERT INTO ventas (codigo, nombre, cantidad, total, imei1, imei2, prestamo, notas, fecha, cliente, cedula, telefono, venta_ref, recibido, vuelto) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                            "INSERT INTO ventas (codigo, nombre, cantidad, total, imei1, imei2, prestamo, notas, fecha, cliente, cedula, telefono, venta_ref, recibido, vuelto, tipo_venta) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                             (
                                 itm['codigo'],
                                 itm['nombre'],
@@ -3188,35 +3334,56 @@ if st.session_state.modulo_principal_activo == "ventas":
                                 itm['total'],
                                 imei1_item,
                                 imei2_item,
-                                1 if check_prestamo else 0,
+                                1 if (check_prestamo or es_venta_credito) else 0,
                                 v_notas,
                                 fecha_ahora,
                                 cliente_venta,
                                 cedula_venta,
                                 telefono_venta,
                                 venta_ref,
-                                v_recibido if v_recibido > 0 else subtotal_calc,
-                                max((v_recibido if v_recibido > 0 else subtotal_calc) - subtotal_calc, 0.0),
+                                recibido_operacion,
+                                max(recibido_operacion - subtotal_calc, 0.0),
+                                "VENTA CREDITO" if es_venta_credito else "VENTA DIRECTA",
                             ),
                         )
-                    valor_pagado_puntos = min(
-                        v_recibido if v_recibido > 0 else subtotal_calc,
-                        subtotal_calc,
-                    )
-                    registrar_puntos(
-                        conn,
-                        cedula_venta,
-                        cliente_venta,
-                        telefono_venta,
-                        valor_pagado_puntos,
-                        "VENTA",
-                        venta_ref,
-                        f"Compra de {len(st.session_state.carrito)} artículo(s)",
-                    )
+                    saldo_credito = max(float(subtotal_calc) - recibido_operacion, 0.0)
+                    if es_venta_credito:
+                        estado_credito = "PAGADO" if saldo_credito <= 0 else ("ABONO PARCIAL" if recibido_operacion > 0 else "PENDIENTE")
+                        cursor.execute(
+                            "INSERT INTO creditos_venta (venta_ref, cliente, cedula, telefono, total, abonado, saldo, estado, fecha, actualizado, fecha_vencimiento, notas) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                            (
+                                venta_ref, cliente_venta, cedula_venta, telefono_venta,
+                                float(subtotal_calc), recibido_operacion, saldo_credito,
+                                estado_credito, fecha_ahora, fecha_ahora, fecha_vencimiento_iso, v_notas,
+                            ),
+                        )
+                        credito_id_nuevo = cursor.lastrowid
+                        if recibido_operacion > 0:
+                            cursor.execute(
+                                "INSERT INTO abonos_credito (credito_id, venta_ref, cliente, cedula, monto, fecha, detalle) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                                (
+                                    credito_id_nuevo, venta_ref, cliente_venta, cedula_venta,
+                                    recibido_operacion, fecha_ahora, "Abono inicial de venta a crédito",
+                                ),
+                            )
+                        referencia_puntos_venta = f"{venta_ref}-ABONO-INICIAL"
+                    else:
+                        referencia_puntos_venta = venta_ref
+                    if recibido_operacion > 0:
+                        registrar_puntos(
+                            conn,
+                            cedula_venta,
+                            cliente_venta,
+                            telefono_venta,
+                            recibido_operacion,
+                            "VENTA",
+                            referencia_puntos_venta,
+                            f"Compra de {len(st.session_state.carrito)} artículo(s)" + (" - abono inicial" if es_venta_credito else ""),
+                        )
                     conn.commit()
                     conn.close()
 
-                    recibido_final = v_recibido if v_recibido > 0 else subtotal_calc
+                    recibido_final = recibido_operacion
                     vuelto_calc = recibido_final - subtotal_calc
                     
                     st.session_state.recibo_generado = {
@@ -3231,6 +3398,8 @@ if st.session_state.modulo_principal_activo == "ventas":
                         "imei1": v_imei1,
                         "imei2": v_imei2,
                         "notas": v_notas,
+                        "tipo_pago": "VENTA A CRÉDITO" if es_venta_credito else "PAGO COMPLETO",
+                        "saldo": saldo_credito,
                         "puntos_acumulados": obtener_puntos_cliente(cedula_venta, cliente_venta),
                     }
                     st.session_state.carrito = []
@@ -3238,6 +3407,167 @@ if st.session_state.modulo_principal_activo == "ventas":
                     st.rerun()
                 except Exception as ex:
                     st.error(f"Error procesando venta: {ex}")
+
+        st.markdown("<br>", unsafe_allow_html=True)
+        with st.expander("💳 Créditos y abonos pendientes", expanded=False):
+            st.markdown(
+                "<div class='credito-panel-titulo'>💳 CONSULTAR CRÉDITOS Y REGISTRAR ABONOS</div>",
+                unsafe_allow_html=True,
+            )
+            st.caption("Busca al cliente, selecciona una deuda pendiente y registra el abono sin salir del Módulo de Venta.")
+            credito_f1, credito_f2 = st.columns(2)
+            with credito_f1:
+                busqueda_credito = st.text_input(
+                    "Nombre o cédula del cliente",
+                    placeholder="Ejemplo: Juan o 123456",
+                    key="venta_busqueda_credito",
+                ).strip()
+            with credito_f2:
+                filtro_estado_credito = st.selectbox(
+                    "Mostrar créditos",
+                    ["Pendientes", "Todos"],
+                    key="venta_filtro_estado_credito",
+                )
+
+            conn_creditos_ui = obtener_conexion()
+            cur_creditos_ui = conn_creditos_ui.cursor()
+            hoy_credito_ui = obtener_tiempo_colombia().date().isoformat()
+            cur_creditos_ui.execute(
+                "UPDATE creditos_venta SET estado = 'VENCIDO', actualizado = ? WHERE saldo > 0 AND fecha_vencimiento IS NOT NULL AND fecha_vencimiento < ? AND estado NOT IN ('PAGADO', 'VENCIDO')",
+                (obtener_tiempo_colombia().strftime("%Y-%m-%d %H:%M:%S"), hoy_credito_ui),
+            )
+            conn_creditos_ui.commit()
+            query_creditos = "SELECT id, venta_ref, cliente, cedula, telefono, total, abonado, saldo, estado, fecha, fecha_vencimiento FROM creditos_venta WHERE 1=1"
+            params_creditos = []
+            if filtro_estado_credito == "Pendientes":
+                query_creditos += " AND saldo > 0"
+            if busqueda_credito:
+                query_creditos += " AND (LOWER(COALESCE(cliente, '')) LIKE LOWER(?) OR REPLACE(REPLACE(COALESCE(cedula, ''), ' ', ''), '-', '') LIKE ?)"
+                params_creditos.extend([f"%{busqueda_credito}%", f"%{busqueda_credito.replace('-', '').replace(' ', '')}%"])
+            query_creditos += " ORDER BY CASE WHEN saldo > 0 THEN 0 ELSE 1 END, fecha DESC"
+            cur_creditos_ui.execute(query_creditos, tuple(params_creditos))
+            creditos_ui = cur_creditos_ui.fetchall()
+            conn_creditos_ui.close()
+
+            if not creditos_ui:
+                st.info("No hay créditos que coincidan con la búsqueda.")
+            else:
+                opciones_creditos_ui = {
+                    f"{fila[2] or 'Sin nombre'} · {fila[3] or 'Sin cédula'} · Saldo ${float(fila[7] or 0):,.0f} · {fila[8]}" + (f" · Vence: {fila[10]}" if fila[10] else ""): fila
+                    for fila in creditos_ui
+                }
+                etiqueta_credito_ui = st.selectbox(
+                    "Seleccione el crédito",
+                    list(opciones_creditos_ui.keys()),
+                    key="venta_credito_seleccionado",
+                )
+                credito_seleccionado_ui = opciones_creditos_ui[etiqueta_credito_ui]
+                credito_id_ui, venta_ref_ui, cliente_ui, cedula_ui, telefono_ui, total_ui, abonado_ui, saldo_ui, estado_ui, fecha_ui, fecha_vencimiento_ui = credito_seleccionado_ui
+                resumen_c1, resumen_c2, resumen_c3 = st.columns(3)
+                with resumen_c1:
+                    st.metric("Total", f"${float(total_ui or 0):,.0f}")
+                with resumen_c2:
+                    st.metric("Abonado", f"${float(abonado_ui or 0):,.0f}")
+                with resumen_c3:
+                    st.metric("Saldo", f"${float(saldo_ui or 0):,.0f}")
+                if fecha_vencimiento_ui:
+                    etiqueta_vencimiento = "Vencido" if estado_ui == "VENCIDO" else "Fecha de pago"
+                    st.caption(f"📅 {etiqueta_vencimiento}: **{fecha_vencimiento_ui}**")
+                if float(saldo_ui or 0) > 0 and re.sub(r"\D", "", str(telefono_ui or "")):
+                    mensaje_recordatorio = (
+                        f"Hola {cliente_ui or 'cliente'}, le recordamos que tiene un saldo pendiente de "
+                        f"${float(saldo_ui):,.0f} correspondiente a su compra. "
+                        + (f"La fecha acordada de pago fue el {fecha_vencimiento_ui}. " if estado_ui == "VENCIDO" else f"La fecha acordada de pago es el {fecha_vencimiento_ui}. ")
+                        + "Gracias por preferirnos."
+                    )
+                    telefono_recordatorio = re.sub(r"\D", "", str(telefono_ui))
+                    url_recordatorio = f"https://api.whatsapp.com/send?phone=57{telefono_recordatorio}&text={quote(mensaje_recordatorio)}"
+                    st.markdown(
+                        f"<a href='{escape(url_recordatorio, quote=True)}' target='_blank' rel='noopener' class='credito-recordatorio'>📲 Preparar recordatorio por WhatsApp</a>",
+                        unsafe_allow_html=True,
+                    )
+                if float(saldo_ui or 0) > 0:
+                    abono_credito_ui = st.number_input(
+                        "Nuevo abono",
+                        min_value=0.0,
+                        max_value=float(saldo_ui),
+                        value=0.0,
+                        step=1000.0,
+                        key=f"venta_abono_credito_{credito_id_ui}",
+                    )
+                    if st.button("💰 Registrar abono", type="primary", use_container_width=True, key=f"btn_abono_credito_{credito_id_ui}"):
+                        if abono_credito_ui <= 0:
+                            st.warning("Indica un valor de abono mayor que cero.")
+                        else:
+                            conn_abono = obtener_conexion()
+                            try:
+                                cur_abono = conn_abono.cursor()
+                                cur_abono.execute(
+                                    "SELECT saldo, abonado, total, cliente, cedula, telefono FROM creditos_venta WHERE id = ?",
+                                    (credito_id_ui,),
+                                )
+                                credito_actual = cur_abono.fetchone()
+                                if not credito_actual:
+                                    raise ValueError("El crédito ya no está disponible.")
+                                saldo_actual = float(credito_actual[0] or 0)
+                                abonado_actual = float(credito_actual[1] or 0)
+                                total_actual = float(credito_actual[2] or 0)
+                                monto_abono = float(abono_credito_ui)
+                                if monto_abono <= 0 or monto_abono > saldo_actual:
+                                    raise ValueError("El abono debe ser mayor que cero y no superar el saldo pendiente.")
+                                fecha_abono = obtener_tiempo_colombia().strftime("%Y-%m-%d %H:%M:%S")
+                                nuevo_abonado = abonado_actual + monto_abono
+                                nuevo_saldo = max(total_actual - nuevo_abonado, 0.0)
+                                nuevo_estado = "PAGADO" if nuevo_saldo <= 0 else "ABONO PARCIAL"
+                                cur_abono.execute(
+                                    "INSERT INTO abonos_credito (credito_id, venta_ref, cliente, cedula, monto, fecha, detalle) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                                    (credito_id_ui, venta_ref_ui, credito_actual[3], credito_actual[4], monto_abono, fecha_abono, "Abono registrado desde Módulo de Venta"),
+                                )
+                                cur_abono.execute(
+                                    "UPDATE creditos_venta SET abonado=?, saldo=?, estado=?, actualizado=? WHERE id=?",
+                                    (nuevo_abonado, nuevo_saldo, nuevo_estado, fecha_abono, credito_id_ui),
+                                )
+                                cur_abono.execute(
+                                    "UPDATE ventas SET recibido = COALESCE(recibido, 0) + ? WHERE venta_ref = ?",
+                                    (monto_abono, venta_ref_ui),
+                                )
+                                referencia_abono_credito = f"{venta_ref_ui}-ABONO-{fecha_abono.replace('-', '').replace(':', '').replace(' ', '')}"
+                                registrar_puntos(
+                                    conn_abono,
+                                    credito_actual[4], credito_actual[3], credito_actual[5],
+                                    monto_abono, "VENTA", referencia_abono_credito,
+                                    f"Abono de crédito de la venta {venta_ref_ui}",
+                                )
+                                conn_abono.commit()
+                                st.session_state.recibo_generado = {
+                                    "fecha": fecha_abono,
+                                    "cliente": credito_actual[3] or "CONSUMIDOR FINAL",
+                                    "cedula": credito_actual[4] or "N/A",
+                                    "telefono": credito_actual[5] or "N/A",
+                                    "items": [{
+                                        "nombre": f"ABONO DE CRÉDITO · {venta_ref_ui}",
+                                        "cantidad": 1,
+                                        "total": monto_abono,
+                                    }],
+                                    "subtotal": total_actual,
+                                    "recibido": monto_abono,
+                                    "vuelto": 0.0,
+                                    "imei1": "",
+                                    "imei2": "",
+                                    "notas": "Abono aplicado a una venta a crédito.",
+                                    "tipo_pago": "ABONO DE CRÉDITO",
+                                    "saldo": nuevo_saldo,
+                                    "puntos_acumulados": obtener_puntos_cliente(credito_actual[4], credito_actual[3]),
+                                }
+                                st.success(f"Abono registrado. Nuevo saldo: ${nuevo_saldo:,.0f}.")
+                                st.rerun()
+                            except Exception as ex_abono:
+                                conn_abono.rollback()
+                                st.error(f"No se pudo registrar el abono: {ex_abono}")
+                            finally:
+                                conn_abono.close()
+                else:
+                    st.success("Este crédito ya está completamente pagado.")
 
         st.markdown("<br>", unsafe_allow_html=True)
         if st.button("📊 Cierre de Caja", use_container_width=True, key="v_btn_cierre_caja"):
@@ -3271,6 +3601,7 @@ if st.session_state.modulo_principal_activo == "ventas":
                 f"==========================================",
                 f" TICKET DE VENTA",
                 f" FECHA: {fecha_actual_ticket}",
+                f" TIPO: {rg.get('tipo_pago', 'PAGO COMPLETO')}",
                 f"------------------------------------------",
                 f" CLIENTE: {rg['cliente']}",
                 f" CÉDULA:  {rg['cedula']} | TEL: {rg['telefono']}",
@@ -3294,9 +3625,10 @@ if st.session_state.modulo_principal_activo == "ventas":
                     lineas_ticket.append(f" IMEI 2: {str(itm['imei2'])}")
             lineas_ticket.extend([
                 f"------------------------------------------",
-                f" TOTAL: ${rg['subtotal']:,.0f}",
-                f" RECIBIDO: ${rg['recibido']:,.0f}",
+                f" TOTAL: ${rg['subtotal']:,.0f}" if rg.get('tipo_pago') != "ABONO DE CRÉDITO" else f" TOTAL ORIGINAL: ${rg['subtotal']:,.0f}",
+                f" RECIBIDO: ${rg['recibido']:,.0f}" if rg.get('tipo_pago') != "ABONO DE CRÉDITO" else f" ABONO REALIZADO: ${rg['recibido']:,.0f}",
                 f" CAMBIO: ${rg['vuelto']:,.0f}",
+                f" SALDO PENDIENTE: ${float(rg.get('saldo', 0) or 0):,.0f}" if rg.get('tipo_pago') in ("VENTA A CRÉDITO", "ABONO DE CRÉDITO") else "",
                 f" PUNTOS ACUMULADOS: {obtener_puntos_cliente(rg['cedula'], rg['cliente'])}",
                 f"==========================================",
                 f" IMEI 1: {rg['imei1']}" if rg['imei1'] else "",
