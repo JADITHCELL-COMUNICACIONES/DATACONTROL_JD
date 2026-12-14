@@ -6508,12 +6508,14 @@ if cfg['modo_taller'] == 1:
 ------------------------------------------
  COSTO TOTAL: ${c_tot:,.2f}
  TOTAL ABONADO: ${c_abo:,.2f}
-	 SALDO PENDIENTE: ${saldo_copia:,.2f}
-	 ESTADO ACTUAL: {nuevo_estado_edit}
-	 PUNTOS ACUMULADOS: {puntos_orden_copia}
-	==========================================
+ SALDO PENDIENTE: ${saldo_copia:,.2f}
+ ESTADO ACTUAL: {nuevo_estado_edit}
+ PUNTOS ACUMULADOS: {puntos_orden_copia}
+==========================================
 {cfg['garantia_taller']}
 ------------------------------------------
+ COPIA PARA EL CLIENTE
+ ¡GRACIAS POR PREFERIRNOS!
 """.strip()
                         
                         firma_bd_url = ord_data[14] if len(ord_data) > 14 and ord_data[14] else ""
@@ -6521,9 +6523,9 @@ if cfg['modo_taller'] == 1:
                         if firma_bd_url and str(firma_bd_url).startswith('data:image'):
                             firma_html = f'<div style="margin-top: 10px; margin-bottom: 10px; text-align: center;"><p style="font-size: 12px; margin: 0 0 4px 0;">Firma del Cliente:</p><img src="{firma_bd_url}" style="max-width: 130px; height: auto; border-bottom: 1px solid #000;" /></div>'
                         else:
-                            firma_html = '<div style="margin-top: 18px; text-align: center; font-size: 12px;">Firma del Cliente:<br><br><span style="display: inline-block; width: 62mm; border-bottom: 1px solid #000; height: 8mm;"></span><br>Firma manual</div>'
+                            firma_html = '<div style="margin-top: 8px; text-align: center; font-size: 12px;">Firma del Cliente:<br><br><span style="display: inline-block; width: 62mm; border-bottom: 1px solid #000; height: 8mm;"></span><br>Firma manual</div>'
 
-                        cierre_html = '<div style="width: 78mm; max-width: 78mm; box-sizing: border-box; overflow-wrap: anywhere; text-align: center; font-family: Courier New, monospace; font-size: 4.6mm !important; line-height: 1.1 !important; font-weight: 900 !important; margin: 5px auto 2mm;">COPIA PARA EL CLIENTE<br>¡GRACIAS POR PREFERIRNOS!</div>'
+                        cierre_html = ""
 
                         components.html(f"""
                             <html lang="es">
@@ -6531,16 +6533,14 @@ if cfg['modo_taller'] == 1:
                             <meta charset="utf-8">
                             <meta name="viewport" content="width=80mm, initial-scale=1, maximum-scale=1, user-scalable=no">
                             <style>
-                                @page {{
-                                    size: 80mm 300mm;
+								@page {{
+									size: 80mm auto;
                                     margin: 0;
                                 }}
                                 html, body {{
                                     margin: 0;
                                     padding: 0;
-                                    width: 80mm !important;
-                                    min-width: 80mm !important;
-                                    max-width: 80mm !important;
+									width: 80mm !important;
                                     background-color: #ffffff;
                                     height: auto !important;
                                     overflow-x: hidden;
@@ -6548,31 +6548,27 @@ if cfg['modo_taller'] == 1:
                                     text-size-adjust: 100%;
                                 }}
                                 .print-wrapper {{
-                                    width: 78mm;
-                                    min-width: 78mm;
-                                    max-width: 78mm;
+									width: 76mm;
+									max-width: 76mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
-                                    padding-bottom: 0; page-break-before: avoid; page-break-after: avoid; page-break-inside: avoid; break-before: avoid; break-after: avoid; break-inside: avoid; display: block;
+									padding: 0 0 1mm 0; display: block;
                                 }}
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-                                    font-size: 4.8mm;
-                                    line-height: 1.1;
+									font-size: 3.2mm;
+									line-height: 1.18;
                                     font-weight: bold;
                                     color: #000000;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
                                     word-break: break-word;
                                     display: block;
-                                    page-break-inside: avoid;
-                                    break-inside: avoid;
-                                    width: 100%;
-                                    max-width: 100%;
-                                    max-width: 78mm;
-                                    overflow: hidden;
+									width: 76mm;
+									max-width: 76mm;
+									overflow: visible;
                                     box-sizing: border-box;
                                     letter-spacing: 0;
                                 }}
@@ -6583,7 +6579,7 @@ if cfg['modo_taller'] == 1:
                                     {logo_copia_html}
                                     <div class="ticket-container">{ticket_copia_cliente}</div>
                                     {firma_html}
-                                    {cierre_html}
+									
                                 </div>
                             </body>
                             </html>
