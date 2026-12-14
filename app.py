@@ -5526,9 +5526,10 @@ if cfg['modo_taller'] == 1:
                                     overflow-x: hidden;
                                     -webkit-text-size-adjust: 100%;
                                     text-size-adjust: 100%;
-                                    display: inline-block !important;
-                                    vertical-align: top;
-                                    height: fit-content !important;
+                                    display: block !important;
+                                    position: relative;
+                                    top: 0;
+                                    height: auto !important;
                                     min-height: 0 !important;
                                 }}
                                 @media print {{
@@ -5542,7 +5543,7 @@ if cfg['modo_taller'] == 1:
                                     height: auto !important;
                                     min-height: 0 !important;
                                     padding: 0;
-                                    display: inline-block;
+                                    display: block;
                                     vertical-align: top;
                                 }}
                                 .ticket-container {{
@@ -5573,8 +5574,8 @@ if cfg['modo_taller'] == 1:
                                     const altoMm = Math.max(60, Math.min(250, (altoPx * 25.4 / 96) + 1));
                                     document.getElementById('dynamic-page-style').textContent =
                                         '@page {{ size: 80mm ' + altoMm + 'mm; margin: 0; }}';
-                                    document.documentElement.style.height = altoPx + 'px';
-                                    document.body.style.height = altoPx + 'px';
+                                    document.documentElement.style.height = 'auto';
+                                    document.body.style.height = 'auto';
                                     setTimeout(function() {{ window.print(); }}, 100);
                                 }}
                             </script>
@@ -6568,9 +6569,10 @@ if cfg['modo_taller'] == 1:
                                     overflow-x: hidden;
                                     -webkit-text-size-adjust: 100%;
                                     text-size-adjust: 100%;
-                                    display: inline-block !important;
-                                    vertical-align: top;
-                                    height: fit-content !important;
+                                    display: block !important;
+                                    position: relative;
+                                    top: 0;
+                                    height: auto !important;
                                     min-height: 0 !important;
                                 }}
                                 @media print {{
@@ -6582,7 +6584,7 @@ if cfg['modo_taller'] == 1:
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
-									padding: 0; display: inline-block; vertical-align: top;
+									padding: 0; display: block;
                                 }}
                                 .ticket-container {{
                                     text-align: left;
@@ -6611,8 +6613,8 @@ if cfg['modo_taller'] == 1:
                                     const altoMm = Math.max(60, Math.min(250, (altoPx * 25.4 / 96) + 1));
                                     document.getElementById('dynamic-page-style').textContent =
                                         '@page {{ size: 80mm ' + altoMm + 'mm; margin: 0; }}';
-                                    document.documentElement.style.height = altoPx + 'px';
-                                    document.body.style.height = altoPx + 'px';
+                                    document.documentElement.style.height = 'auto';
+                                    document.body.style.height = 'auto';
                                     setTimeout(function() {{ window.print(); }}, 100);
                                 }}
                             </script>
