@@ -5565,8 +5565,21 @@ if cfg['modo_taller'] == 1:
                                     break-inside: auto;
                                 }}
                             </style>
+                            <style id="dynamic-page-style"></style>
+                            <script>
+                                function ajustarPaginaYImprimir() {{
+                                    const contenido = document.querySelector('.print-wrapper');
+                                    const altoPx = Math.ceil(contenido.getBoundingClientRect().height + 2);
+                                    const altoMm = Math.max(60, Math.min(250, (altoPx * 25.4 / 96) + 1));
+                                    document.getElementById('dynamic-page-style').textContent =
+                                        '@page {{ size: 80mm ' + altoMm + 'mm; margin: 0; }}';
+                                    document.documentElement.style.height = altoPx + 'px';
+                                    document.body.style.height = altoPx + 'px';
+                                    setTimeout(function() {{ window.print(); }}, 100);
+                                }}
+                            </script>
                             </head>
-                            <body onload="window.print()">
+                            <body onload="ajustarPaginaYImprimir()">
                                 <div class="print-wrapper">
                                     {logo_html}
                                     <div class="ticket-container">{ticket_cliente_impresion}</div>
@@ -6590,8 +6603,21 @@ if cfg['modo_taller'] == 1:
                                     margin: 0;
                                 }}
                             </style>
+                            <style id="dynamic-page-style"></style>
+                            <script>
+                                function ajustarPaginaYImprimir() {{
+                                    const contenido = document.querySelector('.print-wrapper');
+                                    const altoPx = Math.ceil(contenido.getBoundingClientRect().height + 2);
+                                    const altoMm = Math.max(60, Math.min(250, (altoPx * 25.4 / 96) + 1));
+                                    document.getElementById('dynamic-page-style').textContent =
+                                        '@page {{ size: 80mm ' + altoMm + 'mm; margin: 0; }}';
+                                    document.documentElement.style.height = altoPx + 'px';
+                                    document.body.style.height = altoPx + 'px';
+                                    setTimeout(function() {{ window.print(); }}, 100);
+                                }}
+                            </script>
                             </head>
-                            <body onload="setTimeout(function() {{ window.print(); }}, 250)">
+                            <body onload="ajustarPaginaYImprimir()">
                                 <div class="print-wrapper">
                                     {logo_copia_html}
                                     <div class="ticket-container">{ticket_copia_cliente}</div>
