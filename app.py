@@ -5471,6 +5471,8 @@ if cfg['modo_taller'] == 1:
 ==========================================
 {cfg['garantia_taller']}
 ------------------------------------------
+ COPIA PARA EL CLIENTE
+ ¡GRACIAS POR PREFERIRNOS!
 """
 
                 st.text_area("Ticket Taller", value=ticket_taller_str.strip(), height=260, disabled=True, key="txt_ticket_tall_gen")
@@ -5486,7 +5488,7 @@ if cfg['modo_taller'] == 1:
                 col_imp1, col_imp2 = st.columns(2)
                 with col_imp1:
                     if st.button("🖨️ Imprimir Recibo de Orden", type="primary", use_container_width=True, key="btn_imprimir_recibo_taller_directo"):
-                        logo_html = f'<div style="text-align: center; margin-top: 1mm; margin-bottom: 6px;"><img src="data:image/png;base64,{logo_base64_str}" style="width: 90px; height: 90px; object-fit: contain; display: block; margin: 0 auto;" /></div>' if logo_base64_str else ''
+                        logo_html = f'<div style="text-align: center; margin-top: 1mm; margin-bottom: 6px;"><img src="data:image/png;base64,{logo_base64_str}" style="width: 65px; height: 65px; object-fit: contain; display: block; margin: 0 auto;" /></div>' if logo_base64_str else ''
                         
                         conn_f = obtener_conexion()
                         cur_f = conn_f.cursor()
@@ -5500,7 +5502,7 @@ if cfg['modo_taller'] == 1:
                         if firma_url_final and str(firma_url_final).startswith('data:image'):
                             firma_html = f'<div style="margin-top: 10px; margin-bottom: 10px; text-align: center;"><p style="font-size: 12px; margin: 0 0 4px 0;">Firma del Cliente:</p><img src="{firma_url_final}" style="max-width: 130px; height: auto; border-bottom: 1px solid #000;" /></div>'
                         else:
-                            firma_html = '<div style="margin-top: 18px; text-align: center; font-size: 12px;">Firma del Cliente:<br><br><span style="display: inline-block; width: 62mm; border-bottom: 1px solid #000; height: 8mm;"></span><br>Firma manual</div>'
+                            firma_html = '<div style="margin-top: 8px; text-align: center; font-size: 12px;">Firma del Cliente:<br><br><span style="display: inline-block; width: 62mm; border-bottom: 1px solid #000; height: 8mm;"></span><br>Firma manual</div>'
 
                         cierre_html = '<div style="width: 78mm; max-width: 78mm; box-sizing: border-box; overflow-wrap: anywhere; text-align: center; font-family: Courier New, monospace; font-size: 3.2mm !important; line-height: 1.18 !important; font-weight: 900 !important; margin: 5px auto 2mm;">COPIA PARA EL CLIENTE<br>¡GRACIAS POR PREFERIRNOS!</div>'
 
@@ -5560,7 +5562,7 @@ if cfg['modo_taller'] == 1:
                                     {logo_html}
                                     <div class="ticket-container">{ticket_cliente_impresion}</div>
                                     {firma_html}
-                                    {cierre_html}
+                                    
                                 </div>
                             </body>
                             </html>
