@@ -5505,8 +5505,10 @@ if cfg['modo_taller'] == 1:
                         cierre_html = '<div style="width: 78mm; max-width: 78mm; box-sizing: border-box; overflow-wrap: anywhere; text-align: center; font-family: Courier New, monospace; font-size: 4.6mm !important; line-height: 1.1 !important; font-weight: 900 !important; margin: 5px auto 2mm;">COPIA PARA EL CLIENTE<br>¡GRACIAS POR PREFERIRNOS!</div>'
 
                         components.html(f"""
-                            <html>
+                            <html lang="es">
                             <head>
+                            <meta charset="utf-8">
+                            <meta name="viewport" content="width=80mm, initial-scale=1, maximum-scale=1, user-scalable=no">
                             <style>
                                 @page {{
                                     size: 80mm 300mm;
@@ -5515,12 +5517,19 @@ if cfg['modo_taller'] == 1:
                                 html, body {{
                                     margin: 0;
                                     padding: 0;
-                                    width: 80mm;
+                                    width: 80mm !important;
+                                    min-width: 80mm !important;
+                                    max-width: 80mm !important;
                                     background-color: #ffffff;
                                     height: auto !important;
+                                    overflow-x: hidden;
+                                    -webkit-text-size-adjust: 100%;
+                                    text-size-adjust: 100%;
                                 }}
                                 .print-wrapper {{
                                     width: 78mm;
+                                    min-width: 78mm;
+                                    max-width: 78mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -6517,8 +6526,10 @@ if cfg['modo_taller'] == 1:
                         cierre_html = '<div style="width: 78mm; max-width: 78mm; box-sizing: border-box; overflow-wrap: anywhere; text-align: center; font-family: Courier New, monospace; font-size: 4.6mm !important; line-height: 1.1 !important; font-weight: 900 !important; margin: 5px auto 2mm;">COPIA PARA EL CLIENTE<br>¡GRACIAS POR PREFERIRNOS!</div>'
 
                         components.html(f"""
-                            <html>
+                            <html lang="es">
                             <head>
+                            <meta charset="utf-8">
+                            <meta name="viewport" content="width=80mm, initial-scale=1, maximum-scale=1, user-scalable=no">
                             <style>
                                 @page {{
                                     size: 80mm 300mm;
@@ -6527,12 +6538,19 @@ if cfg['modo_taller'] == 1:
                                 html, body {{
                                     margin: 0;
                                     padding: 0;
-                                    width: 80mm;
+                                    width: 80mm !important;
+                                    min-width: 80mm !important;
+                                    max-width: 80mm !important;
                                     background-color: #ffffff;
                                     height: auto !important;
+                                    overflow-x: hidden;
+                                    -webkit-text-size-adjust: 100%;
+                                    text-size-adjust: 100%;
                                 }}
                                 .print-wrapper {{
                                     width: 78mm;
+                                    min-width: 78mm;
+                                    max-width: 78mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
