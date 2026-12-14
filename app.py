@@ -5526,6 +5526,13 @@ if cfg['modo_taller'] == 1:
                                     overflow-x: hidden;
                                     -webkit-text-size-adjust: 100%;
                                     text-size-adjust: 100%;
+                                    display: inline-block !important;
+                                    vertical-align: top;
+                                    height: fit-content !important;
+                                    min-height: 0 !important;
+                                }}
+                                @media print {{
+                                    html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
                                     width: 76mm;
@@ -5535,7 +5542,8 @@ if cfg['modo_taller'] == 1:
                                     height: auto !important;
                                     min-height: 0 !important;
                                     padding: 0;
-                                    display: block;
+                                    display: inline-block;
+                                    vertical-align: top;
                                 }}
                                 .ticket-container {{
                                     text-align: left;
@@ -6547,6 +6555,13 @@ if cfg['modo_taller'] == 1:
                                     overflow-x: hidden;
                                     -webkit-text-size-adjust: 100%;
                                     text-size-adjust: 100%;
+                                    display: inline-block !important;
+                                    vertical-align: top;
+                                    height: fit-content !important;
+                                    min-height: 0 !important;
+                                }}
+                                @media print {{
+                                    html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
 									width: 76mm;
@@ -6554,7 +6569,7 @@ if cfg['modo_taller'] == 1:
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
-									padding: 0; display: block;
+									padding: 0; display: inline-block; vertical-align: top;
                                 }}
                                 .ticket-container {{
                                     text-align: left;
