@@ -25,6 +25,25 @@ import textwrap
 from html import escape
 
 
+def ajustar_lineas_ticket(texto, ancho=39):
+    """Envuelve líneas largas de recibos sin reducir la fuente ni cortar caracteres."""
+    resultado = []
+    for linea in str(texto).splitlines():
+        limpia = linea.strip()
+        if not limpia:
+            resultado.append("")
+        elif set(limpia) <= {"-", "="}:
+            resultado.append(limpia)
+        else:
+            partes = textwrap.wrap(
+                limpia, width=ancho, break_long_words=True,
+                break_on_hyphens=False, replace_whitespace=False,
+                drop_whitespace=True
+            ) or [""]
+            resultado.extend(partes)
+    return "\n".join(resultado)
+
+
 # --- COMPONENTE DE PATRÓN SEGURO ---
 _COMPONENT_DIR = Path(__file__).resolve().parent / "pattern_drawer"
 _COMPONENT_DIR.mkdir(parents=True, exist_ok=True)
