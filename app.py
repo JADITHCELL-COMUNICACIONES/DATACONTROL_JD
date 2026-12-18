@@ -5488,7 +5488,7 @@ if cfg['modo_taller'] == 1:
                 col_imp1, col_imp2 = st.columns(2)
                 with col_imp1:
                     if st.button("🖨️ Imprimir Recibo de Orden", type="primary", use_container_width=True, key="btn_imprimir_recibo_taller_directo"):
-                        logo_html = f'<div style="text-align: center; margin: 0; padding: 0; line-height: 0;"><img src="data:image/png;base64,{logo_base64_str}" style="width: 55px; height: 55px; object-fit: contain; display: block; margin: 0 auto;" /></div>' if logo_base64_str else ''
+                        logo_html = f'<div style="text-align: center; margin: 0; padding: 0; line-height: 0;"><img src="data:image/png;base64,{logo_base64_str}" style="width: 65px; height: 65px; object-fit: contain; display: block; margin: 0 auto;" /></div>' if logo_base64_str else ''
                         
                         conn_f = obtener_conexion()
                         cur_f = conn_f.cursor()
@@ -5513,7 +5513,7 @@ if cfg['modo_taller'] == 1:
                             <meta name="viewport" content="width=80mm, initial-scale=1, maximum-scale=1, user-scalable=no">
                             <style>
                                 @page {{
-                                    size: 80mm 130mm;
+                                    size: 80mm 175mm;
                                     margin: 0;
                                 }}
                                 html, body {{
@@ -5536,8 +5536,8 @@ if cfg['modo_taller'] == 1:
                                     html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
-                                    width: 74mm;
-                                    max-width: 74mm;
+                                    width: 76mm;
+                                    max-width: 76mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -5549,16 +5549,16 @@ if cfg['modo_taller'] == 1:
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-                                    font-size: 3mm;
-                                    line-height: 1.12;
+                                    font-size: 3.2mm;
+                                    line-height: 1.18;
                                     font-weight: bold;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
-                                    word-break: break-all;
+                                    word-break: break-word;
                                     display: block;
                                     width: 74mm;
-                                    max-width: 74mm;
-                                    overflow: hidden;
+                                    max-width: 76mm;
+                                    overflow: visible;
                                     box-sizing: border-box;
                                     letter-spacing: 0;
                                     margin: 0;
@@ -6549,7 +6549,7 @@ if cfg['modo_taller'] == 1:
                             <meta name="viewport" content="width=80mm, initial-scale=1, maximum-scale=1, user-scalable=no">
                             <style>
 								@page {{
-									size: 80mm 130mm;
+									size: 80mm 175mm;
                                     margin: 0;
                                 }}
                                 html, body {{
@@ -6571,8 +6571,8 @@ if cfg['modo_taller'] == 1:
                                     html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
-									width: 74mm;
-									max-width: 74mm;
+									width: 76mm;
+									max-width: 76mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -6581,17 +6581,17 @@ if cfg['modo_taller'] == 1:
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-									font-size: 3mm;
-									line-height: 1.12;
+									font-size: 3.2mm;
+									line-height: 1.18;
                                     font-weight: bold;
                                     color: #000000;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
-                                    word-break: break-all;
+                                    word-break: break-word;
                                     display: block;
 									width: 76mm;
-									max-width: 74mm;
-									overflow: hidden;
+									max-width: 76mm;
+									overflow: visible;
                                     box-sizing: border-box;
                                     letter-spacing: 0;
                                     margin: 0;
