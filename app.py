@@ -5536,8 +5536,8 @@ if cfg['modo_taller'] == 1:
                                     html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
-                                    width: 76mm;
-                                    max-width: 76mm;
+                                    width: 74mm;
+                                    max-width: 74mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -5554,11 +5554,11 @@ if cfg['modo_taller'] == 1:
                                     font-weight: bold;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
-                                    word-break: break-word;
+                                    word-break: break-all;
                                     display: block;
                                     width: 74mm;
-                                    max-width: 76mm;
-                                    overflow: visible;
+                                    max-width: 74mm;
+                                    overflow: hidden;
                                     box-sizing: border-box;
                                     letter-spacing: 0;
                                     margin: 0;
@@ -6571,8 +6571,8 @@ if cfg['modo_taller'] == 1:
                                     html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
-									width: 76mm;
-									max-width: 76mm;
+									width: 74mm;
+									max-width: 74mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -6587,11 +6587,11 @@ if cfg['modo_taller'] == 1:
                                     color: #000000;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
-                                    word-break: break-word;
+                                    word-break: break-all;
                                     display: block;
 									width: 76mm;
-									max-width: 76mm;
-									overflow: visible;
+									max-width: 74mm;
+									overflow: hidden;
                                     box-sizing: border-box;
                                     letter-spacing: 0;
                                     margin: 0;
