@@ -25,7 +25,7 @@ import textwrap
 from html import escape
 
 
-def ajustar_lineas_ticket(texto, ancho=39):
+def ajustar_lineas_ticket(texto, ancho=34):
     """Envuelve líneas largas de recibos sin reducir la fuente ni cortar caracteres."""
     resultado = []
     for linea in str(texto).splitlines():
@@ -5463,7 +5463,7 @@ if cfg['modo_taller'] == 1:
 
                 fecha_ingreso_taller = str(rt.get("fecha") or fecha_taller_actual).replace("T", " ")[:16]
 
-                def ajustar_lineas_ticket(texto, ancho=39):
+                def ajustar_lineas_ticket(texto, ancho=34):
                     """Envuelve líneas largas sin reducir la fuente ni cortar caracteres."""
                     resultado = []
                     for linea in str(texto).splitlines():
