@@ -5443,6 +5443,25 @@ if cfg['modo_taller'] == 1:
                 """
 
                 fecha_ingreso_taller = str(rt.get("fecha") or fecha_taller_actual).replace("T", " ")[:16]
+
+                def ajustar_lineas_ticket(texto, ancho=39):
+                    """Envuelve líneas largas sin reducir la fuente ni cortar caracteres."""
+                    resultado = []
+                    for linea in str(texto).splitlines():
+                        limpia = linea.strip()
+                        if not limpia:
+                            resultado.append("")
+                        elif set(limpia) <= {"-", "="}:
+                            resultado.append(limpia)
+                        else:
+                            partes = textwrap.wrap(
+                                limpia, width=ancho, break_long_words=True,
+                                break_on_hyphens=False, replace_whitespace=False,
+                                drop_whitespace=True
+                            ) or [""]
+                            resultado.extend(partes)
+                    return "\n".join(resultado)
+
                 ticket_cliente_impresion = f"""
 ==========================================
    {cfg['empresa']}
@@ -5474,6 +5493,7 @@ if cfg['modo_taller'] == 1:
  COPIA PARA EL CLIENTE
  ¡GRACIAS POR PREFERIRNOS!
 """.strip()
+                ticket_cliente_impresion = ajustar_lineas_ticket(ticket_cliente_impresion)
 
                 st.text_area("Ticket Taller", value=ticket_taller_str.strip(), height=260, disabled=True, key="txt_ticket_tall_gen")
                 
@@ -5536,8 +5556,8 @@ if cfg['modo_taller'] == 1:
                                     html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
-                                    width: 70mm;
-                                    max-width: 70mm;
+                                    width: 74mm;
+                                    max-width: 74mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -5549,18 +5569,18 @@ if cfg['modo_taller'] == 1:
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-                                    font-size: 2.6mm;
-                                    line-height: 1.1;
+                                    font-size: 3.2mm;
+                                    line-height: 1.18;
                                     font-weight: bold;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
-                                    word-break: break-all;
+                                    word-break: normal;
                                     display: block;
                                     width: 74mm;
-                                    max-width: 70mm;
-                                    overflow: hidden;
+                                    max-width: 74mm;
+                                    overflow: visible;
                                     box-sizing: border-box;
-                                    letter-spacing: -0.12mm;
+                                    letter-spacing: 0;
                                     margin: 0;
                                     page-break-inside: auto;
                                     break-inside: auto;
@@ -6532,6 +6552,7 @@ if cfg['modo_taller'] == 1:
  COPIA PARA EL CLIENTE
  ¡GRACIAS POR PREFERIRNOS!
 """.strip()
+                        ticket_copia_cliente = ajustar_lineas_ticket(ticket_copia_cliente)
                         
                         firma_bd_url = ord_data[14] if len(ord_data) > 14 and ord_data[14] else ""
                         firma_html = ""
@@ -6571,8 +6592,8 @@ if cfg['modo_taller'] == 1:
                                     html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
-									width: 70mm;
-									max-width: 70mm;
+									width: 74mm;
+									max-width: 74mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -6581,19 +6602,19 @@ if cfg['modo_taller'] == 1:
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-									font-size: 2.6mm;
-									line-height: 1.1;
+									font-size: 3.2mm;
+									line-height: 1.18;
                                     font-weight: bold;
                                     color: #000000;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
-                                    word-break: break-all;
+                                    word-break: normal;
                                     display: block;
 									width: 76mm;
-									max-width: 70mm;
-									overflow: hidden;
+									max-width: 74mm;
+									overflow: visible;
                                     box-sizing: border-box;
-                                    letter-spacing: -0.12mm;
+                                    letter-spacing: 0;
                                     margin: 0;
                                 }}
                             </style>
