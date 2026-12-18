@@ -5536,8 +5536,8 @@ if cfg['modo_taller'] == 1:
                                     html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
-                                    width: 74mm;
-                                    max-width: 74mm;
+                                    width: 70mm;
+                                    max-width: 70mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -5549,18 +5549,18 @@ if cfg['modo_taller'] == 1:
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-                                    font-size: 3mm;
-                                    line-height: 1.12;
+                                    font-size: 2.6mm;
+                                    line-height: 1.1;
                                     font-weight: bold;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
                                     word-break: break-all;
                                     display: block;
                                     width: 74mm;
-                                    max-width: 74mm;
+                                    max-width: 70mm;
                                     overflow: hidden;
                                     box-sizing: border-box;
-                                    letter-spacing: 0;
+                                    letter-spacing: -0.12mm;
                                     margin: 0;
                                     page-break-inside: auto;
                                     break-inside: auto;
@@ -6571,8 +6571,8 @@ if cfg['modo_taller'] == 1:
                                     html, body {{ height: fit-content !important; min-height: 0 !important; }}
                                 }}
                                 .print-wrapper {{
-									width: 74mm;
-									max-width: 74mm;
+									width: 70mm;
+									max-width: 70mm;
                                     margin: 0 auto;
                                     text-align: center;
                                     height: auto !important;
@@ -6581,8 +6581,8 @@ if cfg['modo_taller'] == 1:
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-									font-size: 3mm;
-									line-height: 1.12;
+									font-size: 2.6mm;
+									line-height: 1.1;
                                     font-weight: bold;
                                     color: #000000;
                                     white-space: pre-wrap;
@@ -6590,10 +6590,10 @@ if cfg['modo_taller'] == 1:
                                     word-break: break-all;
                                     display: block;
 									width: 76mm;
-									max-width: 74mm;
+									max-width: 70mm;
 									overflow: hidden;
                                     box-sizing: border-box;
-                                    letter-spacing: 0;
+                                    letter-spacing: -0.12mm;
                                     margin: 0;
                                 }}
                             </style>
