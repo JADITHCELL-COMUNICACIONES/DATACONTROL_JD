@@ -5549,8 +5549,8 @@ if cfg['modo_taller'] == 1:
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-                                    font-size: 3.2mm;
-                                    line-height: 1.18;
+                                    font-size: 3mm;
+                                    line-height: 1.12;
                                     font-weight: bold;
                                     white-space: pre-wrap;
                                     overflow-wrap: anywhere;
@@ -6581,8 +6581,8 @@ if cfg['modo_taller'] == 1:
                                 .ticket-container {{
                                     text-align: left;
                                     font-family: 'Courier New', Courier, monospace;
-									font-size: 3.2mm;
-									line-height: 1.18;
+									font-size: 3mm;
+									line-height: 1.12;
                                     font-weight: bold;
                                     color: #000000;
                                     white-space: pre-wrap;
