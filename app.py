@@ -943,7 +943,7 @@ div[data-testid="stForm"]:has(input[type="password"]) button[kind="primaryFormSu
     display: inline-block;
     color: #bff7ff;
     text-align: center;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 900;
     letter-spacing: .04em;
     background: linear-gradient(135deg, rgba(22,78,99,.9), rgba(12,46,59,.9));
@@ -3252,10 +3252,10 @@ if st.session_state.modulo_principal_activo == "ventas":
 
             for idx, item in enumerate(st.session_state.carrito):
                 r_c1, r_c2, r_c3, r_c4, r_c5, r_c6, r_c7 = st.columns([0.6, 1.8, 2.8, 0.8, 1.8, 1.6, 1.4])
-                with r_c1: st.markdown(f"<span style='font-size: 12px; color:#e2e8f0; padding-top:8px; display:inline-block;'>{idx+1}</span>", unsafe_allow_html=True)
-                with r_c2: st.markdown(f"<span style='font-size: 12px; color:#38bdf8; padding-top:8px; display:inline-block;'>{item['codigo']}</span>", unsafe_allow_html=True)
-                with r_c3: st.markdown(f"<span style='font-size: 12px; color:#ffffff; padding-top:8px; display:inline-block;'><b>{item['nombre']}</b></span>", unsafe_allow_html=True)
-                with r_c4: st.markdown(f"<span style='font-size: 12px; color:#00ffcc; padding-top:8px; display:inline-block;'><b>{item['cantidad']}</b></span>", unsafe_allow_html=True)
+                with r_c1: st.markdown(f"<span style='font-size: 10px; color:#e2e8f0; padding-top:8px; display:inline-block;'>{idx+1}</span>", unsafe_allow_html=True)
+                with r_c2: st.markdown(f"<span style='font-size: 10px; color:#38bdf8; padding-top:8px; display:inline-block;'>{item['codigo']}</span>", unsafe_allow_html=True)
+                with r_c3: st.markdown(f"<span style='font-size: 10px; color:#ffffff; padding-top:8px; display:inline-block;'><b>{item['nombre']}</b></span>", unsafe_allow_html=True)
+                with r_c4: st.markdown(f"<span style='font-size: 10px; color:#00ffcc; padding-top:8px; display:inline-block;'><b>{item['cantidad']}</b></span>", unsafe_allow_html=True)
                 
                 with r_c5:
                     nuevo_precio_input = st.number_input(
@@ -4564,8 +4564,8 @@ if st.session_state.modulo_principal_activo == "inventario":
 
         st.markdown(f"""
             <div style="background-color: #161b22; padding: 10px; border-radius: 6px; margin-top: 10px;">
-                <div style="color: #ffcc00; font-weight: bold; font-size: 12px;">Invertido: ${total_invertido:,.2f}</div>
-                <div style="color: #00ffcc; font-weight: bold; font-size: 12px; margin-top: 4px;">VALOR TOTAL : ${total_valor_venta:,.2f}</div>
+                <div style="color: #ffcc00; font-weight: bold; font-size: 10px;">Invertido: ${total_invertido:,.2f}</div>
+                <div style="color: #00ffcc; font-weight: bold; font-size: 10px; margin-top: 4px;">VALOR TOTAL : ${total_valor_venta:,.2f}</div>
             </div>
         """, unsafe_allow_html=True)
         st.markdown('</div>', unsafe_allow_html=True)
@@ -5539,9 +5539,9 @@ if cfg['modo_taller'] == 1:
                         
                         firma_html = ""
                         if firma_url_final and str(firma_url_final).startswith('data:image'):
-                            firma_html = f'<div style="margin: 3px 0 0 0; padding: 0; line-height: 1.05; text-align: center;"><p style="font-size: 12px; margin: 0 0 2px 0;">Firma del Cliente:</p><img src="{firma_url_final}" style="max-width: 130px; max-height: 14mm; height: auto; display: inline-block; border-bottom: 1px solid #000;" /></div>'
+                            firma_html = f'<div style="margin: 0; padding: 0; line-height: 0.95; text-align: center;"><p style="font-size: 10px; margin: 0 0 2px 0;">Firma del Cliente:</p><img src="{firma_url_final}" style="max-width: 130px; max-height: 14mm; height: auto; display: inline-block; border-bottom: 1px solid #000;" /></div>'
                         else:
-                            firma_html = '<div style="margin: 3px 0 0 0; padding: 0; line-height: 1.05; text-align: center; font-size: 12px;">Firma del Cliente:<br><span style="display: inline-block; width: 62mm; border-bottom: 1px solid #000; height: 6mm;"></span><br>Firma manual</div>'
+                            firma_html = '<div style="margin: 0; padding: 0; line-height: 0.95; text-align: center; font-size: 10px;">Firma del Cliente:<br><span style="display: inline-block; width: 62mm; border-bottom: 1px solid #000; height: 4mm;"></span><br>Firma manual</div>'
 
                         cierre_html = '<div style="width: 78mm; max-width: 78mm; box-sizing: border-box; overflow-wrap: anywhere; text-align: center; font-family: Courier New, monospace; font-size: 3.2mm !important; line-height: 1.18 !important; font-weight: 900 !important; margin: 5px auto 2mm;">COPIA PARA EL CLIENTE<br>¡GRACIAS POR PREFERIRNOS!</div>'
 
@@ -6060,9 +6060,9 @@ if cfg['modo_taller'] == 1:
 
                 st.markdown(f"""
                     <div style="background-color: #162032; padding: 12px; border-radius: 8px; border: 1px solid #1f293d; margin-top: 10px; display: flex; justify-content: space-around; text-align: center;">
-                        <div><span style="color: #94a3b8; font-size: 12px;">COSTO TOTAL</span><br><span style="color: #00ffcc; font-size: 18px; font-weight: bold;">${c_tot:,.2f}</span></div>
-                        <div><span style="color: #94a3b8; font-size: 12px;">ABONADO</span><br><span style="color: #38bdf8; font-size: 18px; font-weight: bold;">${c_abo:,.2f}</span></div>
-                        <div><span style="color: #94a3b8; font-size: 12px;">SALDO PENDIENTE</span><br><span style="color: #facc15; font-size: 18px; font-weight: bold;">${c_pen:,.2f}</span></div>
+                        <div><span style="color: #94a3b8; font-size: 10px;">COSTO TOTAL</span><br><span style="color: #00ffcc; font-size: 18px; font-weight: bold;">${c_tot:,.2f}</span></div>
+                        <div><span style="color: #94a3b8; font-size: 10px;">ABONADO</span><br><span style="color: #38bdf8; font-size: 18px; font-weight: bold;">${c_abo:,.2f}</span></div>
+                        <div><span style="color: #94a3b8; font-size: 10px;">SALDO PENDIENTE</span><br><span style="color: #facc15; font-size: 18px; font-weight: bold;">${c_pen:,.2f}</span></div>
                     </div>
                 """, unsafe_allow_html=True)
 
@@ -6576,9 +6576,9 @@ if cfg['modo_taller'] == 1:
                         firma_bd_url = ord_data[14] if len(ord_data) > 14 and ord_data[14] else ""
                         firma_html = ""
                         if firma_bd_url and str(firma_bd_url).startswith('data:image'):
-                            firma_html = f'<div style="margin: 3px 0 0 0; padding: 0; line-height: 1.05; text-align: center;"><p style="font-size: 12px; margin: 0 0 2px 0;">Firma del Cliente:</p><img src="{firma_bd_url}" style="max-width: 130px; max-height: 14mm; height: auto; display: inline-block; border-bottom: 1px solid #000;" /></div>'
+                            firma_html = f'<div style="margin: 0; padding: 0; line-height: 0.95; text-align: center;"><p style="font-size: 10px; margin: 0 0 2px 0;">Firma del Cliente:</p><img src="{firma_bd_url}" style="max-width: 130px; max-height: 14mm; height: auto; display: inline-block; border-bottom: 1px solid #000;" /></div>'
                         else:
-                            firma_html = '<div style="margin: 3px 0 0 0; padding: 0; line-height: 1.05; text-align: center; font-size: 12px;">Firma del Cliente:<br><span style="display: inline-block; width: 62mm; border-bottom: 1px solid #000; height: 6mm;"></span><br>Firma manual</div>'
+                            firma_html = '<div style="margin: 0; padding: 0; line-height: 0.95; text-align: center; font-size: 10px;">Firma del Cliente:<br><span style="display: inline-block; width: 62mm; border-bottom: 1px solid #000; height: 4mm;"></span><br>Firma manual</div>'
 
                         cierre_html = ""
 
