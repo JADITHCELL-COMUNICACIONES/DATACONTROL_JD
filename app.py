@@ -5756,12 +5756,13 @@ if cfg['modo_taller'] == 1:
             filtro_activo = st.session_state.servicios_filtro_activo
             filtros_superiores = [
                 ("proceso", "🔴  EN PROCESO", "Órdenes pendientes, en revisión o esperando repuesto"),
+                ("sin_solucion", "🟠  SIN SOLUCIÓN", "Órdenes que no pudieron ser reparadas"),
                 ("reparadas", "🔵  REPARADAS", "Órdenes reparadas"),
                 ("entregadas", "🟢  ENTREGADAS", "Órdenes entregadas, incluidas las sin solución"),
                 ("garantias", "🟣  GARANTÍAS", "Órdenes en garantía"),
                 ("todas", "⚪  TODAS", "Mostrar todas las órdenes"),
             ]
-            # La clave del contenedor permite colorear únicamente estos cinco
+            # La clave del contenedor permite colorear únicamente estos seis
             # botones, sin alterar los botones de Ventas o Inventario.
             with st.container(
                 key="barra_filtros_servicios",
@@ -5806,7 +5807,9 @@ if cfg['modo_taller'] == 1:
                         st.markdown("<hr style='margin: 2px 0 6px 0; border-color: #1f293d;'>", unsafe_allow_html=True)
 
             if filtro_activo == "proceso":
-                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'].isin(["PENDIENTE", "EN REVISIÓN", "ESPERANDO REPUESTO", "SIN SOLUCIÓN"])], "proceso")
+                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'].isin(["PENDIENTE", "EN REVISIÓN", "ESPERANDO REPUESTO"])], "proceso")
+            elif filtro_activo == "sin_solucion":
+                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "SIN SOLUCIÓN"], "sin_solucion")
             elif filtro_activo == "reparadas":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "REPARADO"], "reparadas")
             elif filtro_activo == "entregadas":
