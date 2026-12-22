@@ -757,7 +757,7 @@ def mostrar_seguimiento_publico(token):
     if resultado:
         oid, cliente, cedula, telefono, equipo, estado, fecha, falla, notas = resultado
         estado_texto = str(estado or "PENDIENTE").upper()
-        if estado_texto == "ENTREGADO":
+        if estado_texto in ("ENTREGADO", "SIN SOLUCIÓN - ENTREGADO"):
             st.warning("Esta orden ya fue entregada. El enlace de seguimiento ya no está disponible.")
             st.session_state.pop("seguimiento_resultado", None)
             st.session_state.pop("seguimiento_consultado_id", None)
@@ -767,6 +767,8 @@ def mostrar_seguimiento_publico(token):
         estados = ["PENDIENTE", "EN REVISIÓN", "ESPERANDO REPUESTO", "EN PROCESO", "REPARADO", "ENTREGADO"]
         if estado_texto == "SIN SOLUCIÓN":
             estados = ["PENDIENTE", "EN REVISIÓN", "SIN SOLUCIÓN"]
+        elif estado_texto == "SIN SOLUCIÓN - ENTREGADO":
+            estados = ["PENDIENTE", "EN REVISIÓN", "SIN SOLUCIÓN", "SIN SOLUCIÓN - ENTREGADO"]
         indice = estados.index(estado_texto) if estado_texto in estados else 0
         estado_publico_html = etiqueta_estado_html(estado_texto)
         st.markdown(f'<div class="tracking-card"><div style="color:#08783c;font-size:12px;font-weight:800;letter-spacing:1px">ORDEN DE SERVICIO</div><h2 style="margin:8px 0">#{int(oid):04d}</h2>{estado_publico_html}<hr><p><b>Cliente:</b> {escape(str(cliente or ""))}</p><p><b>Equipo:</b> {escape(str(equipo or ""))}</p><p><b>Fecha de ingreso:</b> {escape(str(fecha or ""))}</p></div>', unsafe_allow_html=True)
@@ -2579,7 +2581,8 @@ def asegurar_tokens_seguimiento(df_ordenes):
 
 def construir_enlace_reenvio_seguimiento(orden_id, cliente, telefono, equipo, cedula, estado, token):
     """Construye WhatsApp usando los datos ya cargados, sin consultar Turso por cada fila."""
-    if str(estado or "").strip().upper() == "ENTREGADO":
+    if str(estado or "").strip().upper() in ("ENTREGADO", "SIN SOLUCIÓN - ENTREGADO"):
+
         return "<span style='color:#94a3b8;font-size:11px;'>Seguimiento cerrado</span>"
     numero = re.sub(r"\D", "", str(telefono or ""))
     if not numero:
@@ -2620,6 +2623,7 @@ COLORES_ESTADOS = {
     "ENTREGADO": ("#1cab7a", "#103d31", "#8be8c5"),
     "GARANTÍA": ("#a78bfa", "#30205e", "#d8c9ff"),
     "SIN SOLUCIÓN": ("#ed6573", "#4b1821", "#ffb0b8"),
+    "SIN SOLUCIÓN - ENTREGADO": ("#f59e0b", "#4a2a05", "#fde68a"),
 }
 
 
@@ -2648,6 +2652,7 @@ def formatear_estado_selector(estado):
         "ENTREGADO": "🟢",
         "GARANTÍA": "🟪",
         "SIN SOLUCIÓN": "🔴",
+        "SIN SOLUCIÓN - ENTREGADO": "🟠",
     }
     estado_limpio = str(estado or "").strip().upper()
     return f"{simbolos.get(estado_limpio, '⚪')} {estado_limpio}"
@@ -5752,7 +5757,7 @@ if cfg['modo_taller'] == 1:
             filtros_superiores = [
                 ("proceso", "🔴  EN PROCESO", "Órdenes pendientes, en revisión o esperando repuesto"),
                 ("reparadas", "🔵  REPARADAS", "Órdenes reparadas"),
-                ("entregadas", "🟢  ENTREGADAS", "Órdenes entregadas"),
+                ("entregadas", "🟢  ENTREGADAS", "Órdenes entregadas, incluidas las sin solución"),
                 ("garantias", "🟣  GARANTÍAS", "Órdenes en garantía"),
                 ("todas", "⚪  TODAS", "Mostrar todas las órdenes"),
             ]
@@ -5805,7 +5810,7 @@ if cfg['modo_taller'] == 1:
             elif filtro_activo == "reparadas":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "REPARADO"], "reparadas")
             elif filtro_activo == "entregadas":
-                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "ENTREGADO"], "entregadas")
+                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'].isin(["ENTREGADO", "SIN SOLUCIÓN - ENTREGADO"])], "entregadas")
             elif filtro_activo == "garantias":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "GARANTÍA"], "garantias")
             else:
@@ -6334,7 +6339,7 @@ if cfg['modo_taller'] == 1:
                     # Estos controles quedan debajo del teléfono, sin depender
                     # de la altura de la cuadrícula del patrón.
                     st.markdown("##### ⚙️ Estado y abono")
-                    estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "ESPERANDO REPUESTO"]
+                    estados_pos = ["PENDIENTE", "EN REVISIÓN", "REPARADO", "ENTREGADO", "GARANTÍA", "SIN SOLUCIÓN", "SIN SOLUCIÓN - ENTREGADO", "ESPERANDO REPUESTO"]
                     est_actual_idx = estados_pos.index(ord_data[10]) if ord_data[10] in estados_pos else 0
                     nuevo_estado_edit = st.selectbox(
                         "Estado Actual",
@@ -6412,6 +6417,11 @@ if cfg['modo_taller'] == 1:
                             total_final_abono = c_abo + nuevo_abono_suma
                             puntos_liquidacion_entrega = 0.0
                             estado_anterior_orden = str(ord_data[10] or "").strip().upper()
+                            estado_para_guardar = (
+                                "SIN SOLUCIÓN - ENTREGADO"
+                                if nuevo_estado_edit == "ENTREGADO" and estado_anterior_orden == "SIN SOLUCIÓN"
+                                else nuevo_estado_edit
+                            )
                             if nuevo_estado_edit == "ENTREGADO" and estado_anterior_orden == "REPARADO":
                                 # Al entregar el equipo se considera cancelado el saldo
                                 # restante, aunque no se registre como abono manual.
@@ -6438,7 +6448,7 @@ if cfg['modo_taller'] == 1:
                                     nuevo_telefono_edit.strip(),
                                     nuevas_notas_edit.strip(),
                                     seguridad_final_edit,
-                                    nuevo_estado_edit,
+                                    estado_para_guardar,
                                     total_final_abono,
                                     oid,
                                 ),
@@ -6493,13 +6503,18 @@ if cfg['modo_taller'] == 1:
                                     "un repuesto necesario para continuar con la reparación. "
                                     "Le avisaremos cuando tengamos novedades. Gracias por su comprensión."
                                 ),
+                                "SIN SOLUCIÓN - ENTREGADO": (
+                                    f"Apreciado(a) {ord_data[1]}, confirmamos que su equipo "
+                                    f"{ord_data[5]} (Orden #{oid:04d}) fue entregado sin reparación, "
+                                    "porque no se encontró una solución técnica. Gracias por preferirnos."
+                                ),
                                 "ENTREGADO": (
                                     f"Apreciado(a) {ord_data[1]}, confirmamos que su equipo "
                                     f"{ord_data[5]} (Orden #{oid:04d}) fue entregado correctamente. "
                                     "Gracias por preferirnos."
                                 ),
                             }
-                            mensaje_estado = mensajes_estado.get(nuevo_estado_edit)
+                            mensaje_estado = mensajes_estado.get(estado_para_guardar)
                             telefono_cliente = re.sub(r"\D", "", str(nuevo_telefono_edit or ""))
                             # Mantener la ficha abierta para confirmar visualmente
                             # que el PIN, contraseña o patrón quedó guardado.
@@ -6516,7 +6531,7 @@ if cfg['modo_taller'] == 1:
                             st.session_state.mensaje_actualizacion = (
                                 "¡Ficha actualizada correctamente!"
                                 if not mensaje_estado
-                                else f"¡Estado actualizado a {nuevo_estado_edit}!"
+                                else f"¡Estado actualizado a {estado_para_guardar}!"
                             )
                             st.rerun()
                         except Exception as ex:
