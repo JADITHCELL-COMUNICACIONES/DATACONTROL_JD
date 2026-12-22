@@ -5756,9 +5756,9 @@ if cfg['modo_taller'] == 1:
             filtro_activo = st.session_state.servicios_filtro_activo
             filtros_superiores = [
                 ("proceso", "🔴  EN PROCESO", "Órdenes pendientes, en revisión o esperando repuesto"),
-                ("sin_solucion", "🟠  SIN SOLUCIÓN", "Órdenes que no pudieron ser reparadas"),
+                ("sin_solucion", "🟠  SIN SOLUCIÓN", "Órdenes sin solución, incluso si ya fueron entregadas"),
                 ("reparadas", "🔵  REPARADAS", "Órdenes reparadas"),
-                ("entregadas", "🟢  ENTREGADAS", "Órdenes entregadas, incluidas las sin solución"),
+                ("entregadas", "🟢  ENTREGADAS", "Órdenes entregadas normalmente"),
                 ("garantias", "🟣  GARANTÍAS", "Órdenes en garantía"),
                 ("todas", "⚪  TODAS", "Mostrar todas las órdenes"),
             ]
@@ -5809,11 +5809,11 @@ if cfg['modo_taller'] == 1:
             if filtro_activo == "proceso":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'].isin(["PENDIENTE", "EN REVISIÓN", "ESPERANDO REPUESTO"])], "proceso")
             elif filtro_activo == "sin_solucion":
-                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "SIN SOLUCIÓN"], "sin_solucion")
+                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'].isin(["SIN SOLUCIÓN", "SIN SOLUCIÓN - ENTREGADO"])], "sin_solucion")
             elif filtro_activo == "reparadas":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "REPARADO"], "reparadas")
             elif filtro_activo == "entregadas":
-                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'].isin(["ENTREGADO", "SIN SOLUCIÓN - ENTREGADO"])], "entregadas")
+                mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "ENTREGADO"], "entregadas")
             elif filtro_activo == "garantias":
                 mostrar_tabla_con_seleccion(df_ordenes_tabla[df_ordenes_tabla['Estado'] == "GARANTÍA"], "garantias")
             else:
